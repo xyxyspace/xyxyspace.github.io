@@ -42,7 +42,7 @@
     media:[pic('latrobe-billboard.jpg',1600,1067,'The billboard beside a road')], caseUrl:'latrobe-campus.html' },
 
   { id:'evoto', title:'Your Standard, Our Standard', client:'Evoto', year:2026, type:['Film & TVC'], where:'United States', place:[2,0,52,0],
-    cover:[pic('home/evoto.webp',1141,642,'Film still: Your Standard, Our Standard')], pair:['AI','a community of photographers'],
+    cover:[pic('home/evoto.webp',1141,642,'Film still: Your Standard, Our Standard')], pair:['AI','the photography community'],
     about:'A launch film for photographers, with photographers. It speaks to their standard first, because saving time should never mean lowering it. Shown at Evoto’s product launch.',
     did:'Art direction and copywriting, from concept to delivery in two weeks.',
     by:'With Peter Hurley, Mark Wallace and Lindsay Adler.',
@@ -82,7 +82,7 @@
     did:'Everything.',
     media:book('2501','Xiangyi and 2501'), caseUrl:'2501.html', links:[['Five years earlier: Xiangyi and Her Window','#her-window']] },
   { id:'vans', title:'Check, Double Check', client:'Vans Family', year:2022, type:['Interactive','Branding & graphics'], where:'China', place:[4,54,42,0],
-    cover:[pic('home/vans.jpg',1300,731,'Round stickers, one for each day of the week')], pair:['the Vans checkerboard','a Chinese pun'],
+    cover:[pic('home/vans.jpg',1300,731,'Round stickers, one for each day of the week')], pair:['a classic pattern','a playful game'],
     about:'The Chinese name, 格局翻一番, is one long pun: think bigger, flip the checks, double your luck. So the Vans checkerboard became a memory game, and its characters moved out into gifts and chat stickers.',
     did:'Led the look and designed the UI/UX. Came up with the chat sticker ideas, and directed all the illustrations from sketches to final artwork.',
     by:'All illustrations drawn by the external illustrator.',

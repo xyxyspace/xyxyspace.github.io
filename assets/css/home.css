@@ -108,9 +108,9 @@ a,button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;
   .grid:not(.sorted) .card.small.right{margin-left:22%}
   .grid:not(.sorted) .card.half{width:47.5%}.half .cap{grid-template-columns:1fr}
   .card .name{font-size:18px}.card.half .name{font-size:16px}.card.half .cap{display:flex;flex-wrap:wrap;gap:3px 0}.card.half .name{width:100%}.card.half .sub{order:1}.card.half .year{order:2}.card.half .year::before{content:", ";white-space:pre}.card .cap{font-size:15px}
-  .end{padding-block:80px 28px;font-size:15px}
+  .end{flex-wrap:wrap;gap:6px 16px;padding-block:80px 28px;font-size:15px}
   .panel{padding-block:14px}
-  .bar{flex-wrap:wrap;padding-block:12px;position:sticky;top:-14px;z-index:2;background:#fff;padding-right:92px}.bar h2{font-size:20px;width:100%}.what{font-size:15px}
+  .bar{flex-wrap:wrap;padding-block:12px;position:sticky;top:-14px;z-index:2;padding-right:92px}.scrolled>.bar{background:#fff}.bar h2{font-size:20px;width:100%}.what{font-size:15px}
   .bar .close{position:absolute;right:var(--side);top:8px}
   .rail{--h:52dvh;--mw:82vw}
   .info{grid-template-columns:1fr;gap:1.4em;font-size:16px;padding-top:16px}

@@ -51,6 +51,7 @@ window.XYViewer = function(projects, hooks){
     progress();
   }
   function progress(){ var over = rail.scrollWidth - rail.clientWidth; $('.progress').hidden = over < 4; $('.progress i').style.width = 100 * (rail.scrollLeft + rail.clientWidth) / rail.scrollWidth + '%'; }
+  panel.addEventListener('scroll', function(){ panel.classList.toggle('scrolled', panel.scrollTop > 14); }, { passive:true });
   rail.addEventListener('scroll', progress, { passive:true }); addEventListener('resize', function(){ if (dlg.open) progress(); });
 
   // ---- growing out of the page, and back into it

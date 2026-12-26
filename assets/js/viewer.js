@@ -1,11 +1,13 @@
 /* Every project opens here, on top of the homepage: the picture grows out of its place,
-   and you drag, scroll or swipe sideways through the rest. Links look like #outdoors. */
+   and you drag, scroll or swipe sideways through the rest. The address becomes /work/<slug>/, a real page of its own.
+   Old links like #outdoors still open here. */
 window.XYViewer = function(projects, hooks){
   var dlg = document.getElementById('viewer'), $ = function(s){ return dlg.querySelector(s); }, rail = $('.rail'), panel = $('.panel');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)'), EASE = 'cubic-bezier(.2,.8,.2,1)';
   var project = null, zoomed = null, pushed = false, closing = false, leavingPage = false, queued = null, raf = 0, turning = [];
   function make(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
-  function find(){ var id = decodeURIComponent(location.hash.slice(1)); return projects.filter(function(p){ return p.id === id; })[0] || null; }
+  var HOME = location.pathname + location.search, TITLE = document.title;
+  function find(){ var id = decodeURIComponent(location.hash.slice(1)), here = location.href.split(/[?#]/)[0]; return projects.filter(function(p){ return p.id === id || p.url === here; })[0] || null; }
 
   // ---- what goes on the rail
   function stopTurning(){ turning.forEach(clearInterval); turning = []; }
@@ -46,7 +48,8 @@ window.XYViewer = function(projects, hooks){
     var links = p.links || [];
     $('.links').replaceChildren.apply($('.links'), links.map(function(l){ var a = make('a', '', l[0]); a.href = l[1];
       if (/^https/.test(l[1])){ a.target = '_blank'; a.rel = 'noopener'; a.append(' ↗'); }
-      if (l[1][0] === '#') a.onclick = function(e){ e.preventDefault(); history.replaceState(history.state, '', l[1]); sync(); };
+      var other = l[1][0] === '#' && projects.filter(function(x){ return x.id === l[1].slice(1); })[0];
+      if (other){ a.href = other.url; a.onclick = function(e){ if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.replaceState(history.state, '', other.url); sync(); }; }
       return a; }));
     progress();
   }
@@ -91,10 +94,10 @@ window.XYViewer = function(projects, hooks){
     fly(img || src, best.getBoundingClientRect(), to, 340, function(){ closing = false; shut(); }, !home);
   }
   function shut(){   // tidy up right away: the browser's own `close` event can arrive after the next click
-    dlg.close(); stopTurning();
+    dlg.close(); stopTurning(); document.title = TITLE;
     var p = project; dlg.classList.remove('leaving'); panel.getAnimations().forEach(function(a){ a.cancel(); }); rail.replaceChildren(); project = null;
     projects.forEach(function(x){ x.card.classList.remove('away'); });
-    if (find()){ if (pushed){ leavingPage = true; history.back(); } else history.replaceState(null, '', location.pathname + location.search); }
+    if (find()){ if (pushed){ leavingPage = true; history.back(); } else history.replaceState(null, '', HOME); }
     pushed = false; hooks.closed(p);
     if (queued && !leavingPage){ var q = queued; queued = null; open(q); }
   }
@@ -108,14 +111,15 @@ window.XYViewer = function(projects, hooks){
     var p = find();
     if (!p){ if (project) close(); return; }
     if (p === project) return;
-    var fresh = !dlg.open; if (project) project.card.classList.remove('away'); project = p; fill(p, clicked === true);
+    var fresh = !dlg.open; if (project) project.card.classList.remove('away'); project = p; fill(p, clicked === true); document.title = p.title + ' · Xiangyi Xu (xyxy)';
+    if (location.hash && p.url[0] !== '#') history.replaceState(history.state, '', p.url);   // an old #link: show the new address
     if (fresh) dlg.showModal(); rail.scrollLeft = 0; rail.focus({ preventScroll:true }); panel.scrollTop = 0; progress(); hooks.opened(p);
     if (clicked === true && fresh) grow();
     hint();
   }
   function open(p){
     if (leavingPage || closing){ queued = p; return; }   // still going back from the last one: wait for it
-    history.pushState({ viewer:true }, '', '#' + p.id); pushed = true; sync(true); }
+    history.pushState({ viewer:true }, '', p.url); pushed = true; sync(true); }
 
   // ---- enlarge one picture
   function zoom(box){

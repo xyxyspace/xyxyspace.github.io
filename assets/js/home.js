@@ -16,7 +16,7 @@
   }
   ALL.forEach(function(p, i){
     var a = p.card = el('a', 'card'), art = el('span', 'art'), cap = el('span', 'cap'), moving = p.cover.filter(function(c){ return c.motion; })[0];
-    a.href = '#' + p.id; a.id = 'card-' + p.id; a.dataset.k = p.id; a.setAttribute('aria-haspopup', 'dialog');
+    a.href = p.url; a.id = 'card-' + p.id; a.dataset.k = p.id; a.setAttribute('aria-haspopup', 'dialog');
     ['row', 'col', 'span', 'drop'].forEach(function(k, n){ a.style.setProperty('--' + k, p.place[n] + (k === 'col' ? 1 : 0)); });
     if (p.half) a.classList.add('half'); else if (p.place[2] < 36) a.classList.add('small'); if (p.place[1] > 30) a.classList.add('right');
     p.cover.forEach(function(c){ art.append(picture(c, i)); });
@@ -103,6 +103,7 @@
   if (location.hash === '#awards') prizes.showModal();
   document.querySelectorAll('[href="#top"]').forEach(function(a){ a.onclick = function(e){ e.preventDefault(); scrollTo({ top:0, behavior:reduce.matches ? 'auto' : 'smooth' }); }; });
 
+  var icon = document.querySelector('link[rel=icon]'); if (icon) icon.href = icon.href;   // a full path, so it survives the address changing
   arrange(); reserve();
   var w = innerWidth; addEventListener('resize', function(){ if (innerWidth !== w){ w = innerWidth; reserve(); follow(); } });
   var viewer = window.XYViewer(ALL, {

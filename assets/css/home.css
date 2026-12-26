@@ -11,17 +11,17 @@ a,button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;
 
 .top{display:flex;align-items:center;gap:5vw;padding-block:38px 31px}
 .top .logo{margin-right:auto;font-size:30px;font-weight:700;letter-spacing:.11em}
-.role{white-space:nowrap}
 .top [aria-current]{color:var(--dot)}
 .top a:hover,.top button:hover,.end a:hover,.sort:hover{color:var(--dot)}
 
 .pin{position:sticky;top:0;z-index:2;background:#fff}
 .line{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding-block:18px}
 .line h1{flex:1;margin:0;font-weight:400;font-size:clamp(22px,2.5vw,36px);line-height:1.18;letter-spacing:-.035em}
-.line h1 em{font-style:normal}
+.line h1 button{white-space:nowrap}
+.line h1 button:hover{color:var(--dot)}
 .line h1 span{color:var(--dot)}
-.line h1 span,.line h1 em{transition:opacity .2s}
-.line h1.swap span,.line h1.swap em{opacity:0}
+.line h1 span{transition:opacity .2s}
+.line h1.swap span{opacity:0}
 .sort{flex:none;padding-block:6px}
 .options{display:flex;gap:8px clamp(36px,6vw,96px);padding-block:6px 22px;font-size:16px}
 .options .col{display:flex;flex-direction:column;align-items:flex-start}
@@ -45,7 +45,7 @@ a,button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;
 .grid.sorted{grid-template-columns:1fr 1fr;gap:80px clamp(24px,5vw,72px)}
 .grid.sorted .card{grid-row:auto;grid-column:auto;margin-top:0}
 
-.end{display:flex;align-items:baseline;gap:28px;padding-block:120px 40px;font-size:16px;color:var(--soft)}
+.end{display:flex;align-items:baseline;justify-content:space-between;gap:28px;padding-block:120px 40px;font-size:16px;color:var(--soft)}
 .end i{font-style:normal}
 
 #Mouse{position:fixed;z-index:5;pointer-events:none;white-space:nowrap;font-size:12px;letter-spacing:0;color:var(--dot);display:none}
@@ -97,7 +97,8 @@ a,button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;
 
 @media (max-width:760px){
   body{font-size:16px}
-  .top{flex-wrap:wrap;gap:6px 20px;padding-block:22px 12px}.role{order:1;width:100%}
+  .line h1 br{display:none}
+  .top{gap:20px;padding-block:22px 12px}
   .top .logo{font-size:23px}
   .line{align-items:flex-end;padding-block:12px;gap:16px}
   .options{flex-wrap:wrap;gap:14px 28px;font-size:15px}.options .col:nth-child(-n+2){flex:1 1 40%}
@@ -116,7 +117,7 @@ a,button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;
   .prizes{grid-template-columns:1fr;gap:40px;padding-block:24px}
 }
 @media (max-height:560px){.rail{--h:62dvh}}
-@media (prefers-reduced-motion:reduce){.line h1 span,.line h1 em{transition:none}}
+@media (prefers-reduced-motion:reduce){.line h1 span{transition:none}}
 
 /* High five */
 .hi{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:7vh 80px}
@@ -125,3 +126,11 @@ a,button{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none;
 .hi .whole{white-space:nowrap}
 .hi p a{color:var(--dot);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 @media (max-width:760px){.hi{grid-template-columns:1fr;gap:20px;padding-block:8px 48px}.hi img{width:66%}}
+
+/* A single piece on its own page */
+.piece{padding-block:18px 0}
+.piece h1{margin:0;font-weight:400;font-size:clamp(22px,2.5vw,36px);line-height:1.18;letter-spacing:-.035em}
+.piece p{margin:10px 0 0;color:var(--soft)}
+.piece img{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;object-position:left;margin-top:36px}
+.piece .back{display:inline-block;margin-top:24px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.piece .back:hover{color:var(--dot)}

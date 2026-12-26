@@ -1,6 +1,6 @@
 (function(){
   var ALL = window.XY_PROJECTS, $ = function(id){ return document.getElementById(id); };
-  var grid = $('grid'), line = $('line'), HAT = $('xy-hat'), X = $('xy-x'), Y = $('xy-y'), pin = $('xy-pin'), sort = $('sort'), options = $('options');
+  var grid = $('grid'), line = $('line'), X = $('xy-x'), Y = $('xy-y'), pin = $('xy-pin'), sort = $('sort'), options = $('options');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)'), touch = matchMedia('(hover: none)');
   var saved = (function(){ try { return JSON.parse(sessionStorage.getItem('xy-sort-by')) || {}; } catch(e){ return {}; } })();
   var type = saved.type || '', where = saved.where || '', byYear = !!saved.byYear, rows = [], shown = null, held = false, swapping = 0;
@@ -35,7 +35,7 @@
   var loops = []; ALL.forEach(function(p){ p.card.querySelectorAll('video').forEach(function(v){ loops.push(v); watch.observe(v); }); });
 
   // ---- the sentence
-  function set(p){ HAT.textContent = p.hat || 'a creative'; X.textContent = p.pair[0]; Y.textContent = p.pair[1]; line.classList.remove('swap'); }
+  function set(p){ X.textContent = p.pair[0]; Y.textContent = p.pair[1]; line.classList.remove('swap'); }
   function show(p, quick){
     if (!p || p === shown) return; shown = p; clearTimeout(swapping);
     if (quick || reduce.matches) return set(p);
@@ -45,7 +45,7 @@
     var ghost = line.cloneNode(true), max = 0; ghost.style.cssText = 'position:absolute;visibility:hidden;min-height:0;width:' + line.clientWidth + 'px';
     [].forEach.call(ghost.querySelectorAll('[id]'), function(n){ n.dataset.g = n.id; n.removeAttribute('id'); }); ghost.removeAttribute('id'); ghost.setAttribute('aria-hidden', 'true');
     line.parentNode.append(ghost);
-    ALL.forEach(function(p){ ghost.querySelector('[data-g=xy-hat]').textContent = p.hat || 'a creative'; ghost.querySelector('[data-g=xy-x]').textContent = p.pair[0]; ghost.querySelector('[data-g=xy-y]').textContent = p.pair[1]; max = Math.max(max, ghost.offsetHeight); });
+    ALL.forEach(function(p){ ghost.querySelector('[data-g=xy-x]').textContent = p.pair[0]; ghost.querySelector('[data-g=xy-y]').textContent = p.pair[1]; max = Math.max(max, ghost.offsetHeight); });
     ghost.remove(); line.style.minHeight = max + 'px';
   }
   function follow(){   // phones: the project passing just under the sentence

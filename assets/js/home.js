@@ -59,7 +59,7 @@
   setInterval(function(){
     if (held || touch.matches || reduce.matches || document.hidden || viewerOpen() || rows.length < 2) return;
     show(rows[(rows.indexOf(shown) + 1) % rows.length]);
-  }, 2800);
+  }, 4500);
 
   // ---- sort by: one choice in each column
   function fits(p, t, w){ return (!t || p.type.indexOf(t) > -1) && (!w || p.where === w); }

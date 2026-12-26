@@ -40,7 +40,7 @@ window.XYViewer = function(projects, hooks){
     rail.classList.toggle('one', p.media.length === 1); rail.classList.toggle('little', !!p.small); rail.scrollLeft = 0;
     $('h2').textContent = p.title; $('.what').textContent = [p.client, p.city, p.year].filter(Boolean).join(', ');
     $('.about').textContent = p.about || ''; $('.about').hidden = !p.about;
-    $('.result span').textContent = p.result || ''; $('.result').hidden = !p.result;
+    $('.result b').textContent = p.resultTitle || 'What happened'; $('.result span').textContent = p.result || ''; $('.result').hidden = !p.result;
     $('.award').textContent = p.note || ''; $('.award').hidden = !p.note;
     $('.did span').textContent = p.did || ''; $('.did').hidden = !p.did; $('.by').textContent = p.by || ''; $('.by').hidden = !p.by;
     var links = p.links || [];
@@ -98,6 +98,11 @@ window.XYViewer = function(projects, hooks){
     if (queued && !leavingPage){ var q = queued; queued = null; open(q); }
   }
 
+  function hint(){   // the first time only: a small nudge, to show the row can be dragged
+    var seen; try { seen = sessionStorage.getItem('xy-dragged'); sessionStorage.setItem('xy-dragged', '1'); } catch(e){}
+    if (seen || reduce.matches) return; if (rail.scrollWidth - rail.clientWidth < 60){ try { sessionStorage.removeItem('xy-dragged'); } catch(e){} return; }
+    [].forEach.call(rail.children, function(n){ n.animate([{ transform:'none' }, { transform:'translateX(-64px)', offset:.45 }, { transform:'none' }], { duration:1000, delay:800, easing:'ease-in-out' }); });
+  }
   function sync(clicked){
     var p = find();
     if (!p){ if (project) close(); return; }
@@ -105,6 +110,7 @@ window.XYViewer = function(projects, hooks){
     var fresh = !dlg.open; if (project) project.card.classList.remove('away'); project = p; fill(p, clicked === true);
     if (fresh) dlg.showModal(); rail.scrollLeft = 0; rail.focus({ preventScroll:true }); panel.scrollTop = 0; progress(); hooks.opened(p);
     if (clicked === true && fresh) grow();
+    hint();
   }
   function open(p){
     if (leavingPage || closing){ queued = p; return; }   // still going back from the last one: wait for it

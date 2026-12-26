@@ -43,7 +43,7 @@
 
   { id:'evoto', title:'Your Standard, Our Standard', client:'Evoto', year:2026, type:['Film & TVC'], where:'United States', place:[2,0,52,-36],
     cover:[pic('home/evoto.webp',1141,642,'Film still: Your Standard, Our Standard')], pair:['AI','the photography community'],
-    about:'A launch film for photographers, made with photographers. Because saving time shouldn’t mean lowering your standards. Shown at Evoto’s product launch.',
+    about:'A launch film for photographers, made with photographers. Because saving time shouldn’t mean lowering your standards. Premiered at Evoto’s product launch.',
     did:'Art direction and copywriting, from concept to delivery in two weeks.',
     by:'With Peter Hurley, Mark Wallace and Lindsay Adler.',
     media:[{ youtube:'A3onoKCc_N8', w:1280, h:720, alt:'Your Standard, Our Standard: the film' }], caseUrl:'evoto.html' },

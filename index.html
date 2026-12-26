@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
@@ -13,18 +13,9 @@
     <meta property="og:url" content="https://xyxyspace.github.io/">
     <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Xiangyi Xu", "alternateName": "xyxy", "url": "https://xyxyspace.github.io/", "email": "mailto:xyxyspace@gmail.com", "jobTitle": "Creative Director, Art Director & Designer", "knowsAbout": ["Creative direction", "Art direction", "Graphic design", "Illustration", "Brand campaigns", "Creative technology"], "sameAs": ["https://www.instagram.com/xyxy_kon/", "https://www.tiktok.com/@xyxy20264", "https://devpost.com/software/rehearsal"]}</script>
     <link rel="icon" href="favicon.ico">
-    <link rel="stylesheet" href="assets/css/aurora-pack.min.css">
-    <link rel="stylesheet" href="assets/css/aurora-theme-base.min.css">
-    <link rel="stylesheet" href="assets/css/urku.css">
+    <link rel="stylesheet" href="assets/css/home.css">
     <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-134998086-1"></script>
-
-<style>
- body{ margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; font-size:12px;}
- #Mouse{ position:fixed; pointer-events:none; white-space:nowrap; z-index: 100; display:none;color:#ff5e00;}
- #Mouse strong{ color:#ff5e00;}
- </style>
-
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -32,201 +23,63 @@
 
   gtag('config', 'UA-134998086-1');
 </script>
-
-  <style>
- /* (x,y) homepage: the headline stays under the fixed header while the projects scroll */
- .xy-pin{position:sticky;top:var(--xy-top,136px);z-index:4;background:#fff;padding:6px 0 22px;margin-bottom:6px}
- .xy-pair{font-size:36px;line-height:1.2;font-weight:900;margin:0}
- .xy-between{display:block;min-height:1.2em}
- .xy-hl{background-color:#ff5e00;color:#fff;padding:0 .08em;transition:opacity .22s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
- .xy-pair.swap .xy-hl{opacity:0}
- .xy-intro{font-size:21px;font-weight:700;line-height:1.3;margin:6px 0 24px}
- .xy-award{position:absolute;left:8px;bottom:8px;z-index:2;background:#ff5e00;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 7px}
- .rk-item--flex{position:relative}
- @media (max-width:64em){ .xy-pair{font-size:30px} .xy-between{min-height:2.4em} }
- @media (max-width:40em){ .rk-portfolio{padding-left:12px!important;padding-right:12px!important} .xy-pair{font-size:24px} .xy-between{min-height:2.4em} .xy-intro{font-size:16px} }
- @media (prefers-reduced-motion: reduce){ .xy-hl{transition:none} }
-</style>
   </head>
-
-   <body class="top-fixed">
-
-
-    <header class="ae-container-fluid ae-container-fluid--full rk-header ">
-      <input type="checkbox" id="mobile-menu" class="rk-mobile-menu">
-      <label for="mobile-menu">
-        <svg>
-          <use xlink:href="assets/img/symbols.svg#bar"></use>
-        </svg>
-        <svg>
-          <use xlink:href="assets/img/symbols.svg#bar"></use>
-        </svg>
-        <svg>
-          <use xlink:href="assets/img/symbols.svg#bar"></use>
-        </svg>
-      </label>
-      <div class="ae-container-fluid rk-topbar">
-        <h1 class="rk-logo"><a href="index.html">(x,y)</a></h1>
-        <nav class="rk-navigation">
-          <ul class="rk-menu">
-            <li class="rk-menu__item"><a href="about.html" class="rk-menu__link">xyxy</a>
-            </li>
-            <li class="rk-menu__item"><a href="works.html" class="rk-menu__link">Works</a>
-            </li>
-            <li class="rk-menu__item"><a href="concept.html" class="rk-menu__link">For dreams,</a>
-            </li>
-            <li class="rk-menu__item"><a href="contact.html" class="rk-menu__link">High five?</a>
-            </li>
-          </ul>
-
-        </nav>
-      </div>
+  <body id="top">
+    <header class="top wrap">
+      <a class="logo" href="#top" aria-label="(X,Y), back to the top">(X,Y)</a>
+      <button type="button" id="awards" aria-haspopup="dialog">Award-winning*</button>
+      <a href="about.html">xyxy</a>
+      <a href="contact.html">High five?</a>
     </header>
-    <section class="ae-container-fluid rk-main">
-      <section class="ae-container-fluid ae-container-fluid--inner loading rk-portfolio ">
 
-</span>
-          <div class="xy-pin" id="xy-pin">
-            <h2 class="xy-pair">I connect the dots between<span class="xy-between"><span class="xy-hl" id="xy-x">Google Maps</span> and <span class="xy-hl" id="xy-y">language learners</span>.</span></h2>
-          </div>
-
-          <div class="rk-portfolio__items">
-            <a href="https://devpost.com/software/rehearsal" target="_blank" rel="noopener" data-k="rehearsal" class="rk-item rk-item--flex  rk-size-4 rk-tosize-3 rk-square " style="background-image:url('assets/img/home-rehearsal.webp')">
-              <span class="xy-award">Best of AI Studio · Google</span>
-              <div class="item-meta">
-                <h2>Rehearsal</h2>
-                <p>AI Language Playground</p>
-              </div></a>
-            <a href="Fly-lineBangs.html" data-k="flyline" class="rk-item rk-item--flex item-5-1 rk-size-4 rk-tosize-3 rk-square ">
-              <div class="item-meta">
-                <h2>Porsche</h2>
-                <p>Campaign</p>
-              </div></a>
-            <a href="elephant.html" data-k="ellie" class="rk-item rk-item--flex item-6-1 rk-size-4 rk-tosize-3 rk-square ">
-              <div class="item-meta">
-                <h2>Ellie Slide</h2>
-                <p>Brand System</p>
-              </div></a>
-            <a href="tiger.html" data-k="hufu" class="rk-item rk-item--flex item-9 rk-size-4 rk-tosize-3 rk-square ">
-              <div class="item-meta">
-                <h2>Porsche</h2>
-                <p>Social Game + Gift Packaging</p>
-              </div></a>
-            <a href="vans.html" data-k="vans" class="rk-item rk-item--flex item-1-1 rk-size-4 rk-tosize-3 rk-square ">
-              <div class="item-meta">
-                <h2>Vans Family</h2>
-                <p>H5 Game + Gift + Digital Stickers</p>
-              </div></a>
-            <a href="slim.html" data-k="infinix" class="rk-item rk-item--flex  rk-size-4 rk-tosize-3 rk-square " style="background-image:url('assets/img/home-infinix.webp')">
-              <div class="item-meta">
-                <h2>Infinix HOT 60 Series</h2>
-                <p>Social Videos</p>
-              </div></a>
-            <a href="evoto.html" data-k="evoto" class="rk-item rk-item--flex  rk-size-4 rk-tosize-3 rk-square " style="background-image:url('https://i.ytimg.com/vi/A3onoKCc_N8/maxresdefault.jpg')">
-              <div class="item-meta">
-                <h2>Evoto</h2>
-                <p>Brand Film</p>
-              </div></a>
-            <a href="Happiness.html" data-k="happiness" class="rk-item rk-item--flex item-18 rk-size-4 rk-tosize-3 rk-square ">
-              <div class="item-meta">
-                <h2>Happiness</h2>
-                <p>Film</p>
-              </div></a>
-            <a href="FeelTheSame.html" data-k="dbgh" class="rk-item rk-item--flex item-10 rk-size-4 rk-tosize-3 rk-square ">
-              <div class="item-meta">
-                <h2>Days Before Getting Hired</h2>
-                <p>Zine</p>
-              </div></a>
-
-          </div>
-
-          <br><br><br>
-          <h2><span style="font-weight: 900;">
-            By the way, I’m <a href="about.html"><span style="background-color:#ff5e00;color: white;">xyxy</span></a>, a creative working across cultures, brands and tech.
-          <br><br>Also make <a href="PostDigitalBook.html"><span style="background-color:#ff5e00;color: white;">books</span></a>,
-          <a href="TheWorstIntern.html"><span style="background-color:#ff5e00;color: white;">jokes</span></a>
-          and <a href="contact.html"><span style="background-color:#ff5e00;color: white;">friends</span></a>.
-          <br><br>Let's make something big
-          <span style="font-size: .5em">(Or small, as long as we are having fun)</span> together!
-        </span></h2>
-        <!--  <a target=_blank; href="https://youtu.be/S4kg-kKSL5k"><img src="assets/img/mv.gif" style="width:100%; height:auto;"></a>-->
-      </section>
-    </section>
-
-    <footer class="ae-container-fluid rk-footer ">
-      <div class="ae-grid ae-grid--collapse">
-        <div class="ae-grid__item item-lg-4 au-xs-ta-center au-lg-ta-left">
-          <ul class="rk-menu rk-footer-menu">
-            <li class="rk-menu__item"><a href="works.html" class="rk-menu__link">Works</a>
-            </li>
-            <li class="rk-menu__item"><a href="https://www.instagram.com/xyxy_kon/" class="rk-menu__link">Plays</a>
-            </li>
-            <li class="rk-menu__item"><a href="https://www.tiktok.com/@xyxy20264" class="rk-menu__link">Diaries</a>
-            </li>
-          </ul>
-          <p class="rk-footer__text rk-footer__copy "> <span class="ae-u-bold">© </span><span class="ae-u-bolder"><span class="js-year">2026</span> xyxy and her space. </span><br>All rights reserved.</p>
+    <div class="pin" id="xy-pin">
+      <div class="wrap">
+        <div class="line">
+          <h1 id="line">As <em id="xy-hat">a creative</em>, I connect the dots between <span id="xy-x">Google Maps</span> and <span id="xy-y">the fear of speaking</span>.</h1>
+          <button type="button" class="sort" id="sort" aria-expanded="false" aria-controls="options"><span>Sort by </span><span aria-hidden="true">+</span></button>
         </div>
-        <div class="ae-grid__item item-lg-4 au-xs-ta-center"></div>
-        <div class="ae-grid__item item-lg-4 au-xs-ta-center au-lg-ta-right">
-          <p class="rk-footer__text rk-footer__contact "><span class="ae-u-bolder"><a href="mailto:xyxyspace@gmail.com" class="rk-dark-color ">High five?</a></span></p>
-          <p class="rk-footer__text rk-footer__by">Theme by <a href="http://pixeden.com" class="ae-u-bolder">Pixeden.</a></p>
+        <div class="options" id="options" role="group" aria-label="Sort by" hidden></div>
+        <span id="status" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></span>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div class="grid" id="grid"></div>
+      <noscript><p>The work needs JavaScript to show up. Or just <a href="mailto:xyxyspace@gmail.com">say hi</a>.</p></noscript>
+    </main>
+
+    <footer class="end wrap">
+      <span>© <i>2026</i> xyxy and her space</span>
+      <a href="https://www.instagram.com/xyxy_kon/" target="_blank" rel="noopener">Instagram</a>
+    </footer>
+    <script>document.querySelector('.end i').textContent = new Date().getFullYear();</script>
+
+    <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+      <div class="panel">
+        <div class="bar head"><h2 id="viewer-title"></h2><span class="what"></span><button type="button" class="close">Close ×</button></div>
+        <div class="rail" tabindex="0" role="group" aria-label="Project pictures. Drag, scroll or use the arrow keys."></div>
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <div class="info">
+          <div><p class="about"></p><p class="award"></p><p class="result"><b>What happened</b> <span></span></p></div>
+          <div class="mine"><p class="did"><b>What I did</b> <span></span></p><p class="by"></p></div>
+          <div class="links"></div>
         </div>
       </div>
-    </footer>
-    <div id="Mouse">(<strong id="XXX"></strong>, <strong id="YYY"></strong>)</div>
-    <div id="x_div"></div>
-    <div id="y_div"></div>
-    <script>
-    function mouseMove(event){
-       var event = window.event || event;
-        var x_div = document.getElementById("x_div"),
-            y_div = document.getElementById("y_div"),
-            Mouse = document.getElementById("Mouse"),
-            top = event.clientY > (window.innerHeight - 40) ? -26 : 14,
-            left = event.clientX > (window.innerWidth - 120) ? -(Mouse.offsetWidth || 90) - 12 : 16;
+    </dialog>
 
-        document.getElementById("XXX").innerHTML = Math.round(event.clientX);
-        document.getElementById("YYY").innerHTML = Math.round(event.clientY);
+    <dialog class="viewer" id="prizes" aria-labelledby="prizes-title">
+      <div class="panel">
+        <div class="bar head"><h2 id="prizes-title">* And the award goes to…</h2><button type="button" class="close">Close ×</button></div>
+        <div class="prizes">
+          <section><h3>From the judges</h3><a href="https://devpost.com/software/rehearsal" target="_blank" rel="noopener">Best of AI Studio ↗<small>Rehearsal, Google Cloud Run Hackathon, 2025</small></a></section>
+          <section><h3>From life</h3><a href="TheWorstIntern.html">The Worst Intern<small>W+K Shanghai, 2020</small></a></section>
+        </div>
+      </div>
+    </dialog>
 
-        Mouse.style.top = event.clientY + top + "px";
-        Mouse.style.left = event.clientX + left + "px";
-        Mouse.style.display = "block";
-
-        //x_div.style.top = event.clientY + "px";
-        //y_div.style.left = event.clientX + "px";
-    }
-
-    document.onmousemove = mouseMove;
-    </script>
-    <script src="assets/js/svg4everybody.min.js"></script>
-    <script>svg4everybody();</script>
-    <script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
-<script>
-(function(){
-  var P = {"rehearsal": ["Google Maps", "language learners"], "flyline": ["the classic 911", "young fashion"], "ellie": ["an elephant slide", "Xinyang, a city in China"], "hufu": ["a German sports car", "Chinese New Year"], "vans": ["the checkerboard", "Vans Family players"], "infinix": ["an ultra-thin phone", "the feel of paper"], "evoto": ["AI tools", "the photographer community"], "happiness": ["gender equality", "the loudest premiere"], "dbgh": ["my job hunt", "every international student"]};
-  var pair = document.querySelector('.xy-pair'), X = document.getElementById('xy-x'), Y = document.getElementById('xy-y'), pin = document.getElementById('xy-pin');
-  var tiles = [].slice.call(document.querySelectorAll('.rk-portfolio__items [data-k]')), shown = 'rehearsal', hovering = false, i = 0;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function setTop(){ var h = document.querySelector('.rk-header'); if (h) document.documentElement.style.setProperty('--xy-top', h.getBoundingClientRect().height + 'px'); }
-  setTop(); addEventListener('resize', setTop);
-  function show(k, quick){ if (k === shown || !P[k]) return; shown = k;
-    var set = function(){ X.textContent = P[k][0]; Y.textContent = P[k][1]; pair.classList.remove('swap'); };
-    if (quick || reduce) return set(); pair.classList.add('swap'); setTimeout(set, 200); }
-  var keys = tiles.map(function(t){ return t.dataset.k; });
-  setInterval(function(){ if (hovering) return; i = (keys.indexOf(shown) + 1) % keys.length; show(keys[i]); }, 2800);
-  tiles.forEach(function(t){
-    t.addEventListener('mouseenter', function(){ hovering = true; show(t.dataset.k, true); });
-    t.addEventListener('mouseleave', function(){ hovering = false; });
-  });
-  // phones have no hover: follow the project passing just under the headline
-  if (window.matchMedia && matchMedia('(hover: none)').matches){
-    var raf = 0;
-    addEventListener('scroll', function(){ if (raf) return; raf = requestAnimationFrame(function(){ raf = 0;
-      var line = pin.getBoundingClientRect().bottom + 40, best = null, bd = 1e9;
-      tiles.forEach(function(t){ var r = t.getBoundingClientRect(), d = Math.abs(r.top - line); if (r.bottom > line && d < bd){ bd = d; best = t; } });
-      if (best && scrollY > 60){ hovering = true; show(best.dataset.k); } else hovering = false; }); }, { passive:true });
-  }
-})();
-</script>
-</body>
-  </html>
+    <div id="Mouse" aria-hidden="true"></div>
+    <script src="assets/js/projects.js"></script>
+    <script src="assets/js/viewer.js"></script>
+    <script src="assets/js/home.js"></script>
+  </body>
+</html>

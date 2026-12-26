@@ -1,22 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <meta name="description" content="Meet Xiangyi Xu (xyxy): a creative director, art director and designer with a #lifelongkindergarten spirit. Play five small games to get to know her.">
     <title>About · Xiangyi Xu (xyxy)</title>
     <link rel="icon" href="favicon.ico">
-    <link rel="stylesheet" href="assets/css/aurora-pack.min.css">
-    <link rel="stylesheet" href="assets/css/aurora-theme-base.min.css">
-    <link rel="stylesheet" href="assets/css/urku.css">
+    <link rel="stylesheet" href="assets/css/home.css">
     <style>
-     body{ margin:0; padding:0; font-family:Arial, Helvetica, sans-serif; font-size:12px; }
-     #Mouse{ position:fixed; pointer-events:none; white-space:nowrap; z-index: 100; display:none;color:#ff5e00;}
-     #Mouse strong{ color:#ff5e00;}
+     #Mouse{ position:fixed; pointer-events:none; white-space:nowrap; z-index: 100; display:none;color:#ec540b;}
+     #Mouse strong{ color:#ec540b;}
 
-/* layout: site header, a short intro, then five sections; each section states one thing about xyxy and proves it with a small game. Site system: white, bold Arial, #ff5e00. Single light theme by choice, like the live site. */
+/* layout: site header, a short intro, then five sections; each section states one thing about xyxy and proves it with a small game. Site system: white, bold Arial, #ec540b. Single light theme by choice, like the live site. */
 .meet{
-  --bg:#ffffff; --ink:#202020; --muted:#a0a0a0; --rule:#e6e2dc; --accent:#ff5e00; --on-accent:#ffffff;
+  --bg:#ffffff; --ink:#202020; --muted:#a0a0a0; --rule:#e6e2dc; --accent:#ec540b; --on-accent:#ffffff;
   --sans:Arial,Helvetica,sans-serif;
   color-scheme:light;
 }
@@ -72,11 +69,11 @@
 #kd{display:block;width:100%;height:380px;border:2px dashed var(--rule);touch-action:none;cursor:pointer}
 #sn{display:block;width:100%;aspect-ratio:3/2;border:2px dashed var(--rule);touch-action:none;outline:none}
 #sn:focus-visible{border-color:var(--accent)}
-.bar{display:flex;justify-content:space-between;gap:12px;font-size:14px;letter-spacing:.5px;margin-top:8px}
-.bar button{font:inherit;font-weight:700;letter-spacing:inherit;color:var(--ink);background:none;border:0;padding:0 .1em;cursor:pointer}
-.bar button:hover,.bar button:focus-visible{background:var(--accent);color:var(--on-accent);outline:none}
+.sbar{display:flex;justify-content:space-between;gap:12px;font-size:14px;letter-spacing:.5px;margin-top:8px}
+.sbar button{font:inherit;font-weight:700;letter-spacing:inherit;color:var(--ink);background:none;border:0;padding:0 .1em;cursor:pointer}
+.sbar button:hover,.sbar button:focus-visible{background:var(--accent);color:var(--on-accent);outline:none}
 
-.end{border-top:2px solid var(--ink);padding-top:28px;font-size:28px;font-weight:900}
+.bye{border-top:2px solid var(--ink);padding-top:28px;font-size:28px;font-weight:900}
 .note{margin-top:30px;font-size:12px;font-weight:400;color:var(--muted);line-height:1.6;max-width:72ch}
 @media (max-width:640px){
   .meet h1{font-size:24px} .meet .intro{font-size:24px}
@@ -84,7 +81,7 @@
   .match{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)} .item{font-size:13px;padding:9px 10px}
   .yn button{width:96px;font-size:18px}
   #kd{height:340px} #sn{aspect-ratio:1}
-  .end{font-size:21px}
+  .bye{font-size:21px}
 }
 @media (prefers-reduced-motion: reduce){ .answer .w,.yn #no,.item .place,.answer .more{transition:none!important} .item.bad{animation:none} }
 
@@ -93,6 +90,27 @@
 @media (max-width:640px){ .meet{padding-left:12px;padding-right:12px} }
 .meet .answer .w a{pointer-events:auto}
 
+
+/* 2026: same voice as the homepage */
+.meet{--accent:#ec540b;--ink:#161615;--muted:#686863;max-width:none;margin:0;padding:40px 0 80px;font-weight:400;letter-spacing:-.03em}
+.meet h1,.meet h2,.meet p{letter-spacing:inherit}
+.meet .intro{font-size:clamp(22px,2.5vw,36px);line-height:1.18;font-weight:400;color:var(--ink);margin:0 0 .7em}
+.meet .play-line{margin-bottom:72px}
+.meet .hl,.meet .lk{background:none;color:var(--accent);padding:0}
+.meet .lk{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;column-gap:clamp(28px,6vw,96px);border-top:1px solid #d9d9d6;padding:28px 0 64px}
+.sec h2{font-size:24px;font-weight:400;gap:12px}
+.sec h2 .n{display:inline;width:auto;height:auto;border-radius:0;background:none;color:var(--accent);font-size:inherit;transform:none}
+.how{grid-column:1;margin:0;font-size:16px;letter-spacing:inherit;line-height:1.4;max-width:34ch}
+.play{grid-column:2;grid-row:1/span 3;margin:0}
+.answer{grid-column:2;margin:20px 0 0;font-size:20px;border-bottom:0;padding:0}
+.item{font-weight:400;border-width:1px}
+.yn,#kd,#sn{border-width:1px}.yn button{font-weight:400;border-width:1px}
+.sbar{letter-spacing:inherit}.sbar button{font-weight:400}
+.dots,.bye{font-size:clamp(22px,2.5vw,36px);line-height:1.18;font-weight:400}
+.meet .dots{border-top:1px solid #d9d9d6;margin:0;padding:40px 0 0}
+.bye{border:0;padding:0;margin:.7em 0 0}
+@media (max-width:760px){.meet{padding:20px 0 48px}.sec{display:block;padding-bottom:44px}.sec h2{font-size:20px}.how{margin:6px 0 18px;max-width:none}.answer{font-size:17px}.meet .play-line{margin-bottom:44px}}
      </style>
     <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-134998086-1"></script>
@@ -105,38 +123,14 @@
 </script>
 
   </head>
-  <body class="top-fixed">
-    <header class="ae-container-fluid ae-container-fluid--full rk-header ">
-      <input type="checkbox" id="mobile-menu" class="rk-mobile-menu">
-      <label for="mobile-menu">
-        <svg>
-          <use xlink:href="assets/img/symbols.svg#bar"></use>
-        </svg>
-        <svg>
-          <use xlink:href="assets/img/symbols.svg#bar"></use>
-        </svg>
-        <svg>
-          <use xlink:href="assets/img/symbols.svg#bar"></use>
-        </svg>
-      </label>
-      <div class="ae-container-fluid rk-topbar">
-        <h1 class="rk-logo"><a href="index.html">(x,y)</a></h1>
-        <nav class="rk-navigation">
-          <ul class="rk-menu">
-            <li class="rk-menu__item"><a href="about.html" class="rk-menu__link"><span style="background-color:#ff5e00;color: white;">xyxy</span></a>
-            </li>
-            <li class="rk-menu__item"><a href="works.html" class="rk-menu__link">Works</a>
-            </li>
-            <li class="rk-menu__item"><a href="concept.html" class="rk-menu__link">For dreams,</a>
-            </li>
-            <li class="rk-menu__item"><a href="contact.html" class="rk-menu__link">High five?</a>
-            </li>
-          </ul>
-
-        </nav>
-      </div>
+  <body>
+    <header class="top wrap">
+      <a class="logo" href="index.html" aria-label="(X,Y), home">(X,Y)</a>
+      <a href="index.html#awards">Award-winning*</a>
+      <a href="about.html" aria-current="page">xyxy</a>
+      <a href="contact.html">High five?</a>
     </header>
-    <div class="ae-container-fluid ae-container-fluid--inner rk-main">
+    <main class="wrap">
       <div class="meet">
     <h1 class="intro">xyxy, say it like she-she, and yes, she/her.<br>A&nbsp;creative problem solver with a&nbsp;#lifelongkindergarten spirit.</h1>
     <p class="intro play-line">Play a little, <span class="hl">meet me a&nbsp;little.</span></p>
@@ -174,33 +168,20 @@
       <h2><span class="n">5</span>I eat almost anything.</h2>
       <p class="how">Steer with the arrow keys, or swipe. Eat whatever you like.</p>
       <div class="play"><canvas id="sn" tabindex="0" aria-label="Snake game: arrow keys or swipe to steer"></canvas>
-        <div class="bar"><span id="eaten">eaten: 0</span><button type="button" id="again" hidden>play again</button></div></div>
+        <div class="sbar"><span id="eaten">eaten: 0</span><button type="button" id="again" hidden>play again</button></div></div>
       <p class="answer" id="a5"><span class="w">Almost. I don’t drink coffee, but I’m always up for a coffee chat.</span></p>
     </section>
 
-    <p class="end">That’s me, more or less. <a class="lk" href="contact.html">High five?</a></p>
+    <p class="dots">Everything is a dot. Dots make lines. Lines make space.<br>That is my passion, and my job.</p>
+
+    <p class="bye">That’s me, more or less. <a class="lk" href="contact.html">High five?</a></p>
       </div>
-    </div>
-    <footer class="ae-container-fluid rk-footer ">
-      <div class="ae-grid ae-grid--collapse">
-        <div class="ae-grid__item item-lg-4 au-xs-ta-center au-lg-ta-left">
-          <ul class="rk-menu rk-footer-menu">
-            <li class="rk-menu__item"><a href="works.html" class="rk-menu__link">Works</a>
-            </li>
-            <li class="rk-menu__item"><a href="https://www.instagram.com/xyxy_kon/" class="rk-menu__link">Plays</a>
-            </li>
-            <li class="rk-menu__item"><a href="https://www.tiktok.com/@xyxy20264" class="rk-menu__link">Diaries</a>
-            </li>
-          </ul>
-          <p class="rk-footer__text rk-footer__copy "> <span class="ae-u-bold">© </span><span class="ae-u-bolder"><span class="js-year">2026</span> xyxy and her space. </span><br>All rights reserved.</p>
-        </div>
-        <div class="ae-grid__item item-lg-4 au-xs-ta-center"></div>
-        <div class="ae-grid__item item-lg-4 au-xs-ta-center au-lg-ta-right">
-          <p class="rk-footer__text rk-footer__contact "><span class="ae-u-bolder"><a href="mailto:xyxyspace@gmail.com" class="rk-dark-color ">High five?</a></span></p>
-          <p class="rk-footer__text rk-footer__by">Theme by <a href="http://pixeden.com" class="ae-u-bolder">Pixeden.</a></p>
-        </div>
-      </div>
+    </main>
+    <footer class="end wrap">
+      <span>© <i>2026</i> xyxy and her space</span>
+      <a href="https://www.instagram.com/xyxy_kon/" target="_blank" rel="noopener">Instagram</a>
     </footer>
+    <script>document.querySelector('.end i').textContent = new Date().getFullYear();</script>
     <div id="Mouse">(<strong id="XXX"></strong>, <strong id="YYY"></strong>)</div>
     <div id="x_div"></div>
     <div id="y_div"></div>
@@ -226,9 +207,6 @@
 
     document.onmousemove = mouseMove;
     </script>
-    <script src="assets/js/svg4everybody.min.js"></script>
-    <script>svg4everybody();</script>
-  <script>document.querySelectorAll(".js-year").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 <script>
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -248,8 +226,8 @@ const mk = (txt, i, row, side) => { const b = document.createElement('button'); 
 const L = PAIRS.map((p, i) => mk(p.l, i, i, 'l')), R = ORD.map((pi, row) => mk(PAIRS[pi].r, pi, row, 'r')), ALL = L.concat(R);
 let sel = null, drag = null, matched = 0; const done = [];
 const dotOf = b => { const m = match.getBoundingClientRect(), r = b.getBoundingClientRect(); return [b.classList.contains('l') ? r.right - m.left + 2 : r.left - m.left - 2, r.top + r.height / 2 - m.top]; };
-function redraw(t){ let h = done.map(([a, b]) => { const p = dotOf(a), q = dotOf(b); return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#ff5e00" stroke-width="3" stroke-linecap="round"/>`; }).join('');
-  if (t) h += `<line x1="${t[0]}" y1="${t[1]}" x2="${t[2]}" y2="${t[3]}" stroke="#ff5e00" stroke-width="2" stroke-linecap="round" opacity=".5"/>`; svg.innerHTML = h; }
+function redraw(t){ let h = done.map(([a, b]) => { const p = dotOf(a), q = dotOf(b); return `<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="#ec540b" stroke-width="3" stroke-linecap="round"/>`; }).join('');
+  if (t) h += `<line x1="${t[0]}" y1="${t[1]}" x2="${t[2]}" y2="${t[3]}" stroke="#ec540b" stroke-width="2" stroke-linecap="round" opacity=".5"/>`; svg.innerHTML = h; }
 function pair(a, b){
   if (a.dataset.i === b.dataset.i){ a.classList.add('ok'); b.classList.add('ok'); done.push([a, b]); if (++matched === PAIRS.length) show('a1'); }
   else [a, b].forEach(x => { x.classList.remove('bad'); void x.offsetWidth; x.classList.add('bad'); });
@@ -266,6 +244,7 @@ addEventListener('pointerup', e => { if (!drag) return; const from = drag; drag 
   const t = document.elementFromPoint(e.clientX, e.clientY), to = t && t.closest && t.closest('.item');
   if (to && to !== from && !to.classList.contains('ok') && to.classList.contains('l') !== from.classList.contains('l')){ const fl = from.classList.contains('l'); pair(fl ? from : to, fl ? to : from); } else redraw(); });
 addEventListener('resize', () => redraw());
+const grew = new ResizeObserver(() => { if (!drag) redraw(); }); ALL.forEach(b => grew.observe(b));   // cards grow when matched: keep the lines on their dots
 
 // ---------- 2 · yes person: "No" gets out of the way ----------
 const yn = document.getElementById('yn'), yes = document.getElementById('yes'), no = document.getElementById('no');
@@ -303,16 +282,16 @@ cd.addEventListener('pointerleave', () => { mx = my = -1e4; });
 function draw3(t){
   cx.clearRect(0, 0, CW, CH); cx.lineCap = cx.lineJoin = 'round';
   const Q = PTS.map(PX);
-  cx.strokeStyle = '#ff5e00'; cx.lineWidth = 3;
+  cx.strokeStyle = '#ec540b'; cx.lineWidth = 3;
   SHAPES.forEach((sh, k) => { const a = STARTS[k], b = a + sh.p.length, upto = Math.min(n, b); if (upto - a < 2) return;
     cx.beginPath(); for (let i = a; i < upto; i++) i > a ? cx.lineTo(...Q[i]) : cx.moveTo(...Q[i]); if (upto === b && sh.close) cx.closePath(); cx.stroke(); });
   if (!fin && n > 0 && !STARTS.includes(n) && mx > -1e3){ cx.globalAlpha = .4; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(...Q[n - 1]); cx.lineTo(mx, my); cx.stroke(); cx.globalAlpha = 1; }
   if (fin) return;
   cx.font = '700 11px Arial, Helvetica, sans-serif';
   Q.forEach((q, i) => { const next = i === n;
-    if (next){ cx.strokeStyle = '#ff5e00'; cx.lineWidth = 2; cx.beginPath(); cx.arc(q[0], q[1], 8 + Math.sin(t * .008) * 2.5, 0, 6.2832); cx.stroke(); }
-    cx.fillStyle = i < n ? '#ff5e00' : '#202020'; cx.beginPath(); cx.arc(q[0], q[1], 3.5, 0, 6.2832); cx.fill();
-    cx.fillStyle = next ? '#ff5e00' : '#a0a0a0'; cx.fillText(String(i + 1), q[0] + 6, q[1] - 6); });
+    if (next){ cx.strokeStyle = '#ec540b'; cx.lineWidth = 2; cx.beginPath(); cx.arc(q[0], q[1], 8 + Math.sin(t * .008) * 2.5, 0, 6.2832); cx.stroke(); }
+    cx.fillStyle = i < n ? '#ec540b' : '#202020'; cx.beginPath(); cx.arc(q[0], q[1], 3.5, 0, 6.2832); cx.fill();
+    cx.fillStyle = next ? '#ec540b' : '#a0a0a0'; cx.fillText(String(i + 1), q[0] + 6, q[1] - 6); });
 }
 
 // ---------- 4 · play: one pull, one catch ----------
@@ -370,11 +349,11 @@ function step4(){
   kx.fillStyle = '#9f7848'; kx.beginPath(); kx.ellipse(sx, ken.y - 4.3 * U, 2.3 * U, .55 * U, 0, 0, 6.2832); kx.fill(); kx.stroke();   // the big cup's mouth
   kx.beginPath(); kx.ellipse(sx, ken.y + 4.0 * U, 1.8 * U, .45 * U, 0, 0, 6.2832); kx.fill(); kx.stroke();                            // the small cup's mouth
   // ball, with its hole
-  kx.fillStyle = '#ff5e00'; kx.beginPath(); kx.arc(ball.x, ball.y, BR * U, 0, 6.2832); kx.fill(); kx.stroke();
+  kx.fillStyle = '#ec540b'; kx.beginPath(); kx.arc(ball.x, ball.y, BR * U, 0, 6.2832); kx.fill(); kx.stroke();
   kx.fillStyle = '#b84200'; kx.beginPath(); kx.ellipse(ball.x - BR * U * .35, ball.y - BR * U * .45, BR * U * .26, BR * U * .18, -.6, 0, 6.2832); kx.fill();
   kx.fillStyle = 'rgba(255,255,255,.5)'; kx.beginPath(); kx.ellipse(ball.x + BR * U * .38, ball.y - BR * U * .42, BR * U * .2, BR * U * .12, 0, 0, 6.2832); kx.fill();
   kx.textAlign = 'center';
-  if (flash > 0){ flash--; kx.fillStyle = '#ff5e00'; kx.font = '900 21px Arial, Helvetica, sans-serif'; kx.fillText(catches > 1 ? 'again!' : 'nice catch', sx, cy0 - BR * U - 16 - (70 - flash) * .3); }
+  if (flash > 0){ flash--; kx.fillStyle = '#ec540b'; kx.font = '900 21px Arial, Helvetica, sans-serif'; kx.fillText(catches > 1 ? 'again!' : 'nice catch', sx, cy0 - BR * U - 16 - (70 - flash) * .3); }
   if (hint){ kx.fillStyle = '#a0a0a0'; kx.font = '700 14px Arial, Helvetica, sans-serif'; kx.fillText(hint, KW / 2, KH - 16); }
   kx.textAlign = 'start';
 }
@@ -405,8 +384,8 @@ function draw5(t){
   sx2.textAlign = 'center'; sx2.textBaseline = 'middle'; sx2.font = `${Math.round(cell * .82)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
   sx2.fillText(food.e, (food.p[0] + .5) * cell, (food.p[1] + .55) * cell);
   if (coffee) sx2.fillText('☕', (coffee[0] + .5) * cell, (coffee[1] + .55) * cell);
-  snake.forEach((s, i) => { sx2.fillStyle = i ? '#ff5e00' : '#202020'; sx2.beginPath(); sx2.arc((s[0] + .5) * cell, (s[1] + .5) * cell, cell * (i ? .4 : .45), 0, 6.2832); sx2.fill(); });
-  sx2.font = '900 21px Arial, Helvetica, sans-serif'; sx2.fillStyle = '#ff5e00';
+  snake.forEach((s, i) => { sx2.fillStyle = i ? '#ec540b' : '#202020'; sx2.beginPath(); sx2.arc((s[0] + .5) * cell, (s[1] + .5) * cell, cell * (i ? .4 : .45), 0, 6.2832); sx2.fill(); });
+  sx2.font = '900 21px Arial, Helvetica, sans-serif'; sx2.fillStyle = '#ec540b';
   if (state === 'ready') { sx2.fillStyle = '#a0a0a0'; sx2.font = '700 14px Arial, Helvetica, sans-serif'; sx2.fillText('press an arrow key or swipe to start', SW / 2, SH - 18); }
   if (state === 'over') sx2.fillText(over, SW / 2, SH / 2);
   sx2.textAlign = 'start'; sx2.textBaseline = 'alphabetic';

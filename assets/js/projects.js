@@ -137,7 +137,7 @@
     about:'I was learning how to relax. On the ferry to Geelong, I met some people who told me the secret: put your head in the water. It’s different, it’s totally different. But I couldn’t swim. So I made a sea on land. You don’t have to look good in it. Just swim, swim, swim, any way you like.',
     did:'Idea, design and build.', resultTitle:'Since then', result:'I learned to swim this year. For real, in water.',
     by:'Inspired by BTS’s “SWIM” video too. It asks for your camera, and the picture stays on your own device.',
-    media:[{ video:'assets/cases/swim-loop.mp4', poster:'assets/cases/swim-poster.jpg', loop:true, w:1280, h:720, alt:'xyxy as a figure made of dots, swimming in a sea of dots as small birds fly by' }], links:[['Go for a swim','swim.html'], ['Watch me swim, on Instagram','https://www.instagram.com/reel/DWTSQ_rjUCm/']] },
+    media:[{ video:'assets/cases/swim-dive.mp4', poster:'assets/cases/swim-dive.jpg', loop:true, w:1280, h:720, alt:'An empty sea made of dots. xyxy wades in, swims, puts her head under and is gone' }], links:[['Go for a swim','swim.html'], ['Watch me swim, on Instagram','https://www.instagram.com/reel/DWTSQ_rjUCm/']] },
 
   { id:'infinix', slug:'infinix-hot-60', fit:['launch','cultures','overseas'],
     title:'HOT 60 Series', client:'Infinix', year:2025, type:['Film & TVC'], where:'Everywhere else', place:[7,5,22,120],

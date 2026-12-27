@@ -130,7 +130,7 @@
     title:'Type Instrument', client:'A letter you can hear', year:2026, type:['Interactive'], where:'Everywhere else', place:[6,6,46,0],
     cover:[{ video:'assets/cases/type-loop.mp4', poster:'assets/cases/type-poster.jpg', w:1188, h:750, alt:'A letter being typed, every key turning into a chord below it' }], pair:['typing','composing'],
     about:'I wanted to give my friends songs, so I made typing feel like playing the piano. Every keystroke becomes a chord. Every pause leaves a little space. Even the words you delete leave a trace. Your friend hears the song first, and sees the message at the end.',
-    did:'Concept, interaction design and development.',
+    did:'Concept, interaction design and development.', by:'Built with Codex.',
     media:[{ video:'assets/cases/type-loop.mp4', poster:'assets/cases/type-poster.jpg', loop:true, w:1188, h:750, alt:'A letter being typed, every key turning into a chord below it' }], links:[['Write a letter','type_instrument.html'], ['How it started, on Instagram','https://www.instagram.com/reel/Ddx1hzvNVYv/']] },
   { id:'air-swimming', slug:'air-swimming', own:true, app:true,
     title:'Air Swimming', client:'Put your head in the water', year:2026, type:['Interactive'], where:'Everywhere else', place:[6,62,34,96],

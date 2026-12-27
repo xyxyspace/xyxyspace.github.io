@@ -168,6 +168,8 @@ I wanted to give my friends songs, so I made typing feel like playing the piano.
 
 What I did: Concept, interaction design and development.
 
+Built with Codex.
+
 ### Air Swimming
 
 https://xyxyspace.github.io/work/air-swimming/

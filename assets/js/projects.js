@@ -134,7 +134,7 @@
   { id:'air-swimming', slug:'air-swimming', own:true, app:true, fit:['culture','play'],
     title:'Air Swimming', client:'No water needed', year:2026, type:['Interactive'], where:'Everywhere else', place:[6,62,34,96],
     cover:[{ video:'assets/cases/swim-loop.mp4', poster:'assets/cases/swim-poster.jpg', w:1280, h:720, alt:'A swimmer made of dots, moving their arms through a sea of dots as birds fly by' }], pair:['swimming','staying dry'],
-    about:'Stand up, step back, and swim. Your camera turns you into a swimmer made of dots, in a sea made of dots. Inspired by the video for BTS’s “SWIM”.',
+    about:'BTS’s “SWIM” video is very simple, but nice. So I made a sea you can swim in, at home. Warm up a little, step back, and enjoy the swim.',
     did:'Idea, design and build.', by:'It asks for your camera. The picture stays on your own device.',
     media:[{ video:'assets/cases/swim-loop.mp4', poster:'assets/cases/swim-poster.jpg', loop:true, w:1280, h:720, alt:'A swimmer made of dots, moving their arms through a sea of dots as birds fly by' }], links:[['Go for a swim','swim.html'], ['Watch me swim, on Instagram','https://www.instagram.com/reel/DWTSQ_rjUCm/']] },
 

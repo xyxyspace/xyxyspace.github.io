@@ -23,12 +23,15 @@ const client = p => p.own || p.personal || p.concept ? '' : p.org || p.client ||
 const what = p => [p.client, p.city, p.year].filter(Boolean).join(', ');
 
 // ---- stop on mistakes that would publish something broken
-const known = [...needs.flatMap(g => g.list), ...site.markets].map(n => n.key), slugs = new Set();
+const slugs = new Set();
 for (const p of projects) {
   if (!/^[a-z0-9-]+$/.test(p.slug || '')) throw Error(`${p.id}: needs a slug, small letters, numbers and dashes`);
   if (slugs.has(p.slug)) throw Error(`${p.id}: slug "${p.slug}" is already used`); slugs.add(p.slug);
-  for (const k of p.fit || []) if (!known.includes(k)) throw Error(`${p.id}: "${k}" is not in the needs list in tools/site.mjs`);
   for (const m of p.cover.concat(p.media).flatMap(m => m.stack || [m])) for (const f of [m.src, m.video, m.poster, m.motion, ...(m.flip || [])]) if (f && !existsSync(join(ROOT, f))) throw Error(`${p.id}: no such file ${f}`);
+}
+for (const n of needs.flatMap(g => g.list)) {
+  if (!n.cases.length || n.cases.length > 3) throw Error(`"${n.text}" needs one to three cases`);
+  for (const id of n.cases) if (id !== 'about' && !byId(id)) throw Error(`"${n.text}": no project called "${id}"`);
 }
 
 // ---- sharing pictures, 1200 x 630, made once from the cover (delete one to have it made again; needs a Mac)
@@ -140,7 +143,7 @@ function projectPage(p) {
       <div class="progress" aria-hidden="true" hidden><i></i></div>
       <div class="info">
         <div><p>${esc(p.about)}</p>${p.note ? `<p class="award">${esc(p.note)}</p>` : ''}${p.result ? `<p class="result"><b>${esc(p.resultTitle || 'What happened')}</b> ${esc(p.result)}</p>` : ''}</div>
-        <div>${p.did ? `<p class="did"><b>What I did</b> ${esc(p.did)}</p>` : ''}${p.by ? `<p class="by">${esc(p.by)}</p>` : ''}</div>
+        <div>${p.did ? `<p class="did"><b>What I did</b> ${esc(p.did)}</p>` : ''}${p.by ? `<p class="by">${esc(p.by)}</p>` : ''}${p.tip ? `<p class="by">${esc(p.tip)}</p>` : ''}</div>
         <div class="links">${links.join('')}<span class="by">${esc(facts)}</span></div>
       </div>
       <div class="info more">
@@ -163,14 +166,14 @@ function card(p, i) {
 // ---- /for-ai/
 const linkTo = (p, up) => `<a href="${up}${workPath(p)}${END}">${esc(client(p) ? client(p) + ', ' + p.title : p.title)}</a>${p.concept ? ` (${esc(p.client)})` : ''}`;
 function forAI() {
-  const up = '../', fits = k => projects.filter(p => (p.fit || []).includes(k)), list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const up = '../', list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const row = (title, html) => `      <section><h2>${title}</h2><div>${html}</div></section>`;
   const table = (heads, rows) => `<table>${heads ? `<thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   const body = `    <main class="wrap brief">
       <h1>For your AI, and anyone in a hurry.</h1>
-      <p class="lead">Looking for a human? Here’s what I do.</p>
+      <p class="lead">Looking for a creative human? Here’s what I do.</p>
 ${row('Who', site.profile.map(t => `<p>${esc(t)}</p>`).join(''))}
-${row('When xyxy might be a good fit', needs.map(g => `<h3>${esc(g.title)}</h3>` + g.list.map(n => `<p>${esc(n.text)}</p>` + list([...fits(n.key).map(p => linkTo(p, up)), ...(n.about ? [`<a href="${up}about.html">Playable About, five small games</a>`] : [])])).join('')).join('') + `<h3>Across markets</h3>` + site.markets.map(m => `<p>${esc(m.text)}</p>` + list(fits(m.key).map(p => linkTo(p, up)))).join(''))}
+${row('When xyxy might be a good fit', needs.map(g => `<h3>${esc(g.title)}</h3>` + g.list.map(n => `<p>${esc(n.text)}</p>` + list(n.cases.map(id => id === 'about' ? `<a href="${up}about.html">Playable About, five small games</a>` : linkTo(byId(id), up)))).join('')).join(''))}
 ${row('What are you trying to connect?', table(['X', 'Y', 'Project'], projects.map(p => [esc(cap(p.pair[0])), esc(cap(p.pair[1])), linkTo(p, up)])))}
 ${row('Experience', table(null, site.experience.map(r => r.map(esc))))}
 ${row('Education', table(null, site.education.map(([u, w, d]) => [esc(d), esc(`${u}, ${w}`)])))}

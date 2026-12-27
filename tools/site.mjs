@@ -15,9 +15,9 @@ export const profile = [
   'She works in English and Mandarin Chinese and is open to freelance projects, creative collaborations, contract roles and full-time opportunities.',
 ];
 
-// Titles and dates as in the CV of March 2026
+// Dates as in the CV of March 2026. La Trobe is kept simple here on purpose; the CV says Senior Creative
 export const experience = [
-  ['La Trobe University, Melbourne', 'Senior Creative (casual)', '2025 to now'],
+  ['La Trobe University, Melbourne', 'Creative (casual)', '2025 to now'],
   ['Transsion / Infinix, Shanghai and Africa', 'Graphic Design Manager', '2024 to 2025'],
   ['Saatchi & Saatchi Shanghai', 'Art Director', '2021 to 2024'],
   ['Wieden+Kennedy Shanghai', 'Junior Creative', '2020'],
@@ -30,28 +30,28 @@ export const award = { text: 'Best of AI Studio, Google Cloud Run Hackathon, 202
 
 export const does = ['Creative concept development', 'art direction', 'advertising campaigns', 'brand storytelling', 'copywriting and scriptwriting', 'product launch campaigns', 'interactive experiences', 'creative technology', 'AI-assisted creative development', 'rapid prototyping', 'illustration and editorial design', 'cross-cultural creative adaptation'];
 
-// What someone might need. A project answers one by listing its key in `fit`. about:true adds the Playable About page.
+// What someone might need, and the work that proves it. Chosen by hand: project ids from projects.js, or 'about' for Playable About.
+// Three at most. One good one is enough. If nothing fits, leave the need out.
 export const needs = [
-  { title: 'Brand & Campaign', list: [
-    { key: 'campaign', text: 'When a brand needs a campaign idea and a visual direction.' },
-    { key: 'artcopy', text: 'When a creative team needs someone who can contribute to both art direction and copywriting.' },
-    { key: 'launch', text: 'When a company is preparing a product launch and needs a compelling creative story.' },
-    { key: 'cultures', text: 'When a brand needs an idea that can travel across countries, languages and cultures.' },
+  { title: 'Creative Concepts & Art Direction', list: [
+    { text: 'When a team needs a creative idea, a visual direction, or both.', cases: ['latrobe-campus', 'summer', 'evoto'] },
+    { text: 'When a brand needs a story for a campaign, a product launch or a film.', cases: ['yifei', 'evoto'] },
+    { text: 'When a creative team needs an art director who can also write.', cases: ['yifei', 'summer'] },
   ] },
-  { title: 'Learning & Culture', list: [
-    { key: 'education', text: 'When an education provider needs creative campaigns for student recruitment or international audiences.' },
-    { key: 'learning', text: 'When a team wants to make learning more engaging through storytelling, play or interaction.', about: true },
-    { key: 'culture', text: 'When a cultural or educational organisation is exploring an interactive concept or an early-stage prototype.', about: true },
+  { title: 'Audiences & Markets', list: [
+    { text: 'When a global brand needs an idea that feels local.', cases: ['hufu', 'yifei'] },
+    { text: 'When a campaign needs to work across different markets and languages.', cases: ['infinix'] },
+    { text: 'When a brand or organisation wants to reach a new audience.', cases: ['liene', 'latrobe-students'] },
   ] },
-  { title: 'AI & Creative Technology', list: [
-    { key: 'ai', text: 'When a team wants to explore an AI-powered experience through a working prototype.' },
-    { key: 'play', text: 'When a brand wants to turn a campaign idea into a playful digital experience.' },
-    { key: 'product', text: 'When a product or innovation team needs a creative collaborator to explore what a new experience could become.', about: true },
+  { title: 'Interactive Experiences & Creative Technology', list: [
+    { text: 'When a brand wants to turn a campaign into something people can play with.', cases: ['vans', 'hufu'] },
+    { text: 'When a team wants to explore an AI-powered experience through a working prototype.', cases: ['rehearsal'] },
+    { text: 'When a team wants to make learning more engaging through play, interaction or AI.', cases: ['rehearsal'] },
+    { text: 'When an idea needs to become a playful digital experience, designed and coded.', cases: ['type-instrument', 'air-swimming', 'about'] },
   ] },
-];
-export const markets = [
-  { key: 'china', text: 'xyxy also has experience helping international brands connect with Chinese audiences.' },
-  { key: 'overseas', text: 'She has also supported Asian consumer brands in overseas markets.' },
+  { title: 'Illustration & Visual Storytelling', list: [
+    { text: 'When a story could be told through illustration, print or an unexpected format.', cases: ['days-before', 'outdoors', 'google-earth'] },
+  ] },
 ];
 
 // The hand-written pages: only their titles and search descriptions live here

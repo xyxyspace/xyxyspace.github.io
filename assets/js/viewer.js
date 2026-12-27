@@ -44,7 +44,7 @@ window.XYViewer = function(projects, hooks){
     $('.about').textContent = p.about || ''; $('.about').hidden = !p.about;
     $('.result b').textContent = p.resultTitle || 'What happened'; $('.result span').textContent = p.result || ''; $('.result').hidden = !p.result;
     $('.award').textContent = p.note || ''; $('.award').hidden = !p.note;
-    $('.did span').textContent = p.did || ''; $('.did').hidden = !p.did; $('.by').textContent = p.by || ''; $('.by').hidden = !p.by;
+    $('.did span').textContent = p.did || ''; $('.did').hidden = !p.did; $('.by').textContent = p.by || ''; $('.by').hidden = !p.by; $('.tip').textContent = p.tip || ''; $('.tip').hidden = !p.tip;
     var links = p.links || [];
     $('.links').replaceChildren.apply($('.links'), links.map(function(l){ var a = make('a', '', l[0]); a.href = l[1];
       if (/^https/.test(l[1])){ a.target = '_blank'; a.rel = 'noopener'; a.append(' ↗'); }

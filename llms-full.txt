@@ -10,7 +10,7 @@ She works in English and Mandarin Chinese and is open to freelance projects, cre
 
 ## Experience
 
-- Senior Creative (casual), La Trobe University, Melbourne, 2025 to now
+- Creative (casual), La Trobe University, Melbourne, 2025 to now
 - Graphic Design Manager, Transsion / Infinix, Shanghai and Africa, 2024 to 2025
 - Art Director, Saatchi & Saatchi Shanghai, 2021 to 2024
 - Junior Creative, Wieden+Kennedy Shanghai, 2020
@@ -34,7 +34,9 @@ https://xyxyspace.github.io/work/rehearsal/
 
 Drop Pegman anywhere on Google Maps and talk to an AI local, in 37 languages. It started in Cairo, where I said “good morning” in Arabic about 800 times. A safe place to mess up before you do it for real.
 
-What I did: Idea, design and build, on my own.
+What I did: Concept, product design and development, on my own.
+
+Built with Gemini and Google AI Studio.
 
 Winner · Best of AI Studio, Cloud Run Hackathon
 
@@ -164,7 +166,7 @@ A letter you can hear, 2026 · Interactive · International
 
 I wanted to give my friends songs, so I made typing feel like playing the piano. Every keystroke becomes a chord. Every pause leaves a little space. Even the words you delete leave a trace. Your friend hears the song first, and sees the message at the end.
 
-What I did: Idea, design and build.
+What I did: Concept, interaction design and development.
 
 ### Air Swimming
 
@@ -174,9 +176,9 @@ Put your head in the water, 2026 · Interactive · International
 
 I was learning how to relax. On the ferry to Geelong, I met some people who told me the secret: put your head in the water. It’s different, it’s totally different. But I couldn’t swim. So I made a sea on land. You don’t have to look good in it. Just swim, swim, swim, any way you like.
 
-What I did: Idea, design and build.
+What I did: Concept, motion interaction design and development.
 
-Inspired by BTS’s “SWIM” video too. It asks for your camera, and the picture stays on your own device.
+Also inspired by BTS’s “SWIM”. Built with Claude.
 
 Since then: I learned to swim this year. For real, in water.
 

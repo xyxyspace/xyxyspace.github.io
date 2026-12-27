@@ -71,12 +71,29 @@ async function saveLetterToSupabase(payload){
  const rows=await supabaseRequest('/rest/v1/letters',{
    method:'POST',
    headers:{Prefer:'return=representation'},
-   body:JSON.stringify({payload})
+   body:JSON.stringify({payload}),
+   signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined
  });
  if(!rows||!rows[0]||!rows[0].id)throw new Error('Letter saved, but no id was returned.');
  return rows[0].id;
 }
-async function makeLetterURL(){const payload=makeLetterPayload(),id=await saveLetterToSupabase(payload);return basePageURL()+'?letter='+encodeURIComponent(id)}
+// When the database is asleep the letter travels inside the link itself: longer, but it never expires.
+async function squeeze(bytes,Stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new Stream('deflate-raw'))).arrayBuffer())}
+async function packLetter(payload){
+ if(typeof CompressionStream==='undefined')return '#letter='+encodePayload(payload);
+ let bin='';for(const b of await squeeze(new TextEncoder().encode(JSON.stringify(payload)),CompressionStream))bin+=String.fromCharCode(b);
+ return '#z='+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+async function unpackLetter(hash){
+ if(hash.startsWith('#letter='))return decodePayload(hash.slice(8));
+ const bytes=Uint8Array.from(atob(hash.slice(3).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+ return JSON.parse(new TextDecoder().decode(await squeeze(bytes,DecompressionStream)));
+}
+async function makeLetterURL(){
+ const payload=makeLetterPayload();
+ try{return basePageURL()+'?letter='+encodeURIComponent(await saveLetterToSupabase(payload))}
+ catch(err){console.warn('Database unavailable, putting the letter in the link.',err);return basePageURL()+await packLetter(payload)}
+}
 function isProbablyMobile(){
  return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(navigator.maxTouchPoints&&navigator.maxTouchPoints>1&&Math.min(screen.width,screen.height)<900);
 }
@@ -144,7 +161,7 @@ async function shareLetter(){
    else await copyCurrentLetterLink();
  }catch(err){
    console.error(err);
-   statusEl.textContent='Could not save the letter. Check Supabase table / RLS settings or local network access.';
+   statusEl.textContent='Could not save the letter. Please try again.';
    shareBox.style.display='block';
    shareBox.innerHTML=`<button class="share-close" type="button" onclick="hideSharePanel()" aria-label="Close">×</button><h3>Could not save.</h3><p>${esc(err.message||err)}</p>`;
  }finally{
@@ -173,13 +190,13 @@ async function init(){
      console.error(err);
      composerView.style.display='block';
      letterView.style.display='none';
-     statusEl.textContent='This letter could not be opened. Check the link, Supabase settings, or local network access.';
+     statusEl.textContent='This letter could not be opened right now. Check the link, or try again later.';
    }
    return;
  }
  const hash=location.hash||'';
- if(hash.startsWith('#letter=')){
-   try{showLetter(decodePayload(hash.slice(8)));resetLetter()}
+ if(hash.startsWith('#letter=')||hash.startsWith('#z=')){
+   try{showLetter(await unpackLetter(hash));resetLetter()}
    catch(err){composerView.style.display='block';letterView.style.display='none';statusEl.textContent='This letter link could not be opened.'}
  }else{
    composerView.style.display='block';

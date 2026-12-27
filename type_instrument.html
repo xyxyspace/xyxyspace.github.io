@@ -63,19 +63,16 @@ async function supabaseRequest(path,options={}){
  try{json=text?JSON.parse(text):null}catch(e){json=text}
  if(!res.ok){
    const msg=(json&&json.message)||text||('Supabase request failed: '+res.status);
-   throw new Error(msg);
+   throw Object.assign(new Error(msg),{status:res.status});
  }
  return json;
 }
+// The database only answers these two questions (tools/letters.sql): keep this letter, and open the letter with this id.
+function askDatabase(name,args){return supabaseRequest('/rest/v1/rpc/'+name,{method:'POST',body:JSON.stringify(args),signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined})}
 async function saveLetterToSupabase(payload){
- const rows=await supabaseRequest('/rest/v1/letters',{
-   method:'POST',
-   headers:{Prefer:'return=representation'},
-   body:JSON.stringify({payload}),
-   signal:AbortSignal.timeout?AbortSignal.timeout(8000):undefined
- });
- if(!rows||!rows[0]||!rows[0].id)throw new Error('Letter saved, but no id was returned.');
- return rows[0].id;
+ const id=await askDatabase('save_letter',{letter:payload});
+ if(!id)throw new Error('Letter saved, but no id was returned.');
+ return id;
 }
 // When the database is asleep the letter travels inside the link itself: longer, but it never expires.
 async function squeeze(bytes,Stream){return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new Stream('deflate-raw'))).arrayBuffer())}
@@ -172,10 +169,15 @@ async function shareLetter(){
 function startOver(){currentLetterURL='';input.value='';prevValue='';score.innerHTML='';shareBox.style.display='none';syllableBuffer='';perfEvents=[];perfStart=null;lastPerfTime=0;composing=false;compositionPreview='';compositionSounded=false;compositionKeyPlayed=false;skipNextAddedSound=false;stateLabel.textContent='ready';token('start over','export','fresh page');statusEl.textContent='Started over. Write a fresh letter.';input.focus()}beginBtn.onclick=begin;shareLetterBtn.onclick=shareLetter;startOverBtn.onclick=startOver;
 let LETTER=null;function showLetter(payload){LETTER=payload;composerView.style.display='none';letterView.style.display='block';writeBackBtn.href=(payload.settings&&payload.settings.replyUrl)||location.href.split('#')[0];letterMeta.textContent=`${((payload.duration||0)/1000).toFixed(1)}s · ${(payload.events||[]).length} gestures`}function resetLetter(){replayTimeouts.forEach(clearTimeout);replayTimeouts=[];letterStage.innerHTML='';replaySyllable='';replayNodes=[];replayEditCursor=document.createElement('span');replayEditCursor.className='cursor';replayEditCursor.textContent='|';letterStage.appendChild(replayEditCursor)}function nodeAt(pos){return replayNodes[pos]||replayEditCursor}function moveCursor(pos){letterStage.insertBefore(replayEditCursor,nodeAt(pos))}function makeMaskedNode(ch){if(ch==='\n'){const br=document.createElement('br');br.className='line-break';br.dataset.secret='\n';return br}const span=document.createElement('span');span.className='char masked slow-hidden';span.dataset.secret=ch;span.textContent=/\s/.test(ch)?ch:'•';return span}function insertReplayText(pos,text,withSound=true){let p=clamp(pos,0,replayNodes.length);moveCursor(p);[...text].forEach((ch,i)=>{const node=makeMaskedNode(ch);letterStage.insertBefore(node,replayEditCursor);replayNodes.splice(p,0,node);p++;moveCursor(p);if(withSound)replayTimeouts.push(setTimeout(()=>playReplayChar(ch),i*38))})}function deleteReplayText(pos,count){let p=clamp(pos,0,replayNodes.length);moveCursor(p);for(let i=0;i<count;i++){const target=replayNodes[p];if(!target)break;replayNodes.splice(p,1);if(target.tagName==='BR')target.remove();else{target.classList.add('deleted');target.textContent='×';replayTimeouts.push(setTimeout(()=>{if(target.parentNode)target.remove()},620))}}playDelete(false)}function playReplayChar(ch){if(ch==='\n'){replayRelease();return}if(ch===' '){replayRelease();noise(.06,.035,{freq:2000,q:5});return}if(/[1-7]/.test(ch)){playDigit(ch,false);return}if(/[,.;:!?，。！？、…]/.test(ch)){const p=ch==='。'?'.':ch==='，'?',':ch==='？'?'?':ch==='！'?'!':ch;replayRelease();playPunct(p,false);return}const idx=chordIndex(ch);if(idx!==null){replaySyllable+=ch.toLowerCase();playChord(idx,1,false)}else noise(.025,.018,{freq:1600,q:3})}function playReplayCompositionChar(ch){const idx=chordIndex(ch);if(idx!==null){replaySyllable+=ch.toLowerCase();playChord(idx,1,false)}else{const deg=(String(ch).codePointAt(0)%7)+1;playDigit(String(deg),false)}}function replayRelease(){const s=replaySyllable.toLowerCase().replace(/[^a-zv]/g,'');if(!s)return;const deg=degreeFromSyllable(s),freq=nf(scale[deg-1]);tone(freq,.52+Math.min(.35,s.length*.035),{gain:.24,type:'sine',filter:2800,glideTo:s.length>4?1.06:1,attack:.018});if(s.length>=4)tone(freq*2,.35,{gain:.055,type:'sine',filter:3600,delay:.055,noPartial:true});replaySyllable=''}function replayEvent(ev){const code=ev[1],pos=Number(ev[2]||0),val=ev[3];if(code==='i')insertReplayText(pos,String(val||''),true);else if(code==='j')insertReplayText(pos,String(val||''),false);else if(code==='d')deleteReplayText(pos,Number(val||1));else if(code==='c')playReplayCompositionChar(String(val||''));else if(code==='r'){replaySyllable=String(val||'');replayRelease()}else if(code==='z')tone(nf('C4')*.5,.55,{gain:.055,type:'sine',filter:900,glideTo:.97})}function finalReveal(){const chars=[...letterStage.querySelectorAll('.char[data-secret]')];chars.forEach((el,i)=>replayTimeouts.push(setTimeout(()=>{el.textContent=el.dataset.secret;el.classList.remove('masked','slow-hidden','deleted');el.classList.add('revealed')},i*26)))}async function playLetter(){if(!LETTER)return;await unlockAudio();resetLetter();playLetterBtn.textContent='Playing...';const events=LETTER.events||[];events.forEach(ev=>replayTimeouts.push(setTimeout(()=>replayEvent(ev),ev[0])));replayTimeouts.push(setTimeout(()=>{finalReveal();playLetterBtn.textContent='Replay Letter'},(LETTER.duration||0)+1200))}playLetterBtn.onclick=playLetter;resetLetterBtn.onclick=resetLetter;
 async function loadLetterById(id){
- const rows=await supabaseRequest('/rest/v1/letters?select=payload&id=eq.'+encodeURIComponent(id)+'&limit=1',{method:'GET'});
- const row=Array.isArray(rows)?rows[0]:null;
- if(!row||!row.payload)throw new Error('Letter not found.');
- showLetter(row.payload);
+ let payload;
+ try{payload=await askDatabase('get_letter',{letter_id:id})}
+ catch(err){
+   if(err.status!==404)throw err;   // 404: tools/letters.sql has not been run yet, so ask the old way
+   const rows=await supabaseRequest('/rest/v1/letters?select=payload&id=eq.'+encodeURIComponent(id)+'&limit=1');
+   payload=rows&&rows[0]&&rows[0].payload;
+ }
+ if(!payload)throw new Error('Letter not found.');
+ showLetter(payload);
  resetLetter();
 }
 async function init(){

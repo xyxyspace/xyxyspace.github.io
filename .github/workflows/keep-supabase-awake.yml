@@ -1,5 +1,5 @@
 # Supabase pauses free projects that are too quiet. Its docs say a few database requests a day are usually enough,
-# so this reads the Type Instrument letters table six times a day. (Once every 3 days was not enough.)
+# so this looks for a letter that doesn't exist, six times a day. (Once every 3 days was not enough.)
 # It can't wake a project that is already paused: for that, press Restore in the Supabase dashboard.
 # GitHub turns schedules off after 60 days without a commit, and emails first. Turn it back on in the Actions tab.
 name: Keep Supabase awake
@@ -22,10 +22,11 @@ jobs:
         env:
           SUPABASE_URL: https://jpwmsukdlsmgajiteejp.supabase.co
           SUPABASE_KEY: sb_publishable_aiggzLya-rjiyn3H-0rxpg_7P9AyVif   # the same public key type_instrument.html already uses
-        # The answer is thrown away: these logs are public, and a letter's id is enough to open it.
+        # Goes through get_letter (tools/letters.sql), because nobody can read the table itself. Nothing is written to these public logs.
         run: |
           curl --fail --silent --show-error --output /dev/null --max-time 30 --retry 3 --retry-delay 20 --retry-all-errors \
-            "$SUPABASE_URL/rest/v1/letters?select=id&limit=1" \
+            "$SUPABASE_URL/rest/v1/rpc/get_letter" \
+            -H "Content-Type: application/json" --data '{"letter_id":"00000000-0000-0000-0000-000000000000"}' \
             -H "apikey: $SUPABASE_KEY" \
             -H "Authorization: Bearer $SUPABASE_KEY" \
           || { echo "::error::Supabase did not answer. If the project is paused, open the Supabase dashboard and press Restore."; exit 1; }

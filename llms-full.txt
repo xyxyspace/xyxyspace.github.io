@@ -172,7 +172,7 @@ https://xyxyspace.github.io/work/air-swimming/
 
 No water needed, 2026 · Interactive · International
 
-Stand up, step back, and swim. Your camera turns you into a swimmer made of dots, in a sea made of dots. Inspired by the video for BTS’s “SWIM”.
+BTS’s “SWIM” video is very simple, but nice. So I made a sea you can swim in, at home. Warm up a little, step back, and enjoy the swim.
 
 What I did: Idea, design and build.
 

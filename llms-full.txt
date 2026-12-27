@@ -170,13 +170,13 @@ What I did: Idea, design and build.
 
 https://xyxyspace.github.io/work/air-swimming/
 
-No water needed, 2026 · Interactive · International
+Put your head in the water, 2026 · Interactive · International
 
-BTS’s “SWIM” video is very simple, but nice. So I made a sea you can swim in, at home. Warm up a little, step back, and enjoy the swim.
+I was learning how to relax. On the ferry to Geelong, I met some people who told me the secret: put your head in the water. It’s different, it’s totally different. But I couldn’t swim. So I made a sea on land. You don’t have to look good in it, or even look like yourself. But you’ll know it’s you.
 
 What I did: Idea, design and build.
 
-It asks for your camera. The picture stays on your own device.
+Inspired by BTS’s “SWIM” video too. It asks for your camera, and the picture stays on your own device.
 
 ### Infinix: HOT 60 Series
 

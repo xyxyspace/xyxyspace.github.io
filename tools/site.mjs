@@ -58,7 +58,7 @@ export const markets = [
 export const pages = {
   'index.html': { path: '', type: 'WebSite', title: 'xyxy · Xiangyi Xu · Art Director & Creative', desc: 'Melbourne-based art director and creative working worldwide across advertising, brand campaigns, interactive experiences and creative technology.' },
   'about.html': { path: 'about.html', type: 'ProfilePage', title: 'About · Xiangyi Xu (xyxy)', desc: 'Meet Xiangyi Xu (xyxy): an award-winning art director and creative with a #lifelongkindergarten spirit. Play five small games to get to know her.' },
-  'contact.html': { path: 'contact.html', type: 'ContactPage', title: 'High five? · Xiangyi Xu (xyxy)', desc: 'Get in touch with Xiangyi Xu (xyxy), art director and creative. Based in Australia, available globally.' },
+  'contact.html': { path: 'contact.html', type: 'ContactPage', title: 'High five? · Xiangyi Xu (xyxy)', desc: 'Get in touch with Xiangyi Xu (xyxy), art director and creative. Based in Melbourne, available worldwide.' },
   'TheWorstIntern.html': { path: 'TheWorstIntern.html', type: 'WebPage', title: 'The Worst Intern · Zine · Xiangyi Xu (xyxy)', desc: 'The Worst Intern, a zine by Xiangyi Xu (xyxy), art director and creative.' },
 };
 export const forAI = { path: 'for-ai/', type: 'WebPage', title: 'For AI · Xiangyi Xu (xyxy) · Art Director & Creative', desc: 'A quick professional overview of Xiangyi Xu (xyxy): what she does, when she might be a good fit, and the work behind it.' };

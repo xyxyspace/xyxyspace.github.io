@@ -52,7 +52,7 @@ const KIND = { 'Books & zines': 'Book' };
 function workData(p) {
   const url = full(workPath(p)), org = client(p);
   const videos = p.media.filter(m => m.youtube && m.date).map(m => ({ '@type': 'VideoObject', name: cap(m.alt), description: p.about, uploadDate: m.date, thumbnailUrl: `https://i.ytimg.com/vi/${m.youtube}/hqdefault.jpg`, embedUrl: `https://www.youtube.com/embed/${m.youtube}` }));
-  return { '@type': p.id === 'rehearsal' ? 'WebApplication' : p.type.length === 1 && KIND[p.type[0]] || 'CreativeWork', '@id': url + '#work', name: p.title, url, description: p.about, image: full(sharePath(p)), inLanguage: 'en',
+  return { '@type': p.app ? 'WebApplication' : p.type.length === 1 && KIND[p.type[0]] || 'CreativeWork', '@id': url + '#work', name: p.title, url, description: p.about, image: full(sharePath(p)), inLanguage: 'en',
     ...(p.year && { dateCreated: String(p.year) }), genre: p.type,
     // mine alone: creator. Anything made with others: what I did, as one contributor
     ...(p.own ? { creator: me } : { contributor: { '@type': 'Role', roleName: p.did, contributor: me } }),
@@ -128,7 +128,7 @@ function shorten(s, max) { if (s.length <= max) return s; const cut = s.slice(0,
 function projectPage(p) {
   const up = '../../', url = workPath(p);
   const title = `${p.title}${client(p) ? ', ' + client(p) : ''} · Xiangyi Xu (xyxy)`, desc = shorten(p.about, 165);
-  const links = (p.links || []).map(([t, h]) => h[0] === '#' ? `<a href="${up}${workPath(byId(h.slice(1)))}${END}">${esc(t)}</a>` : out(h, t + ' ↗'));
+  const links = (p.links || []).map(([t, h]) => h[0] === '#' ? `<a href="${up}${workPath(byId(h.slice(1)))}${END}">${esc(t)}</a>` : out(/^https?:/.test(h) ? h : up + h, t + ' ↗'));
   p.media.filter(m => m.youtube).forEach(m => links.push(out(`https://www.youtube.com/watch?v=${m.youtube}`, 'Watch on YouTube ↗')));
   const facts = [...p.type, p.concept ? '' : place(p)].filter(Boolean).join(', ');
   const body = `    <main class="work">

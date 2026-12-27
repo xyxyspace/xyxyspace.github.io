@@ -156,6 +156,28 @@ What I did: Conceived, directed and edited. My first time directing.
 
 With filmmakers Kate Lefoe and Hannah Moore.
 
+### Type Instrument
+
+https://xyxyspace.github.io/work/type-instrument/
+
+A letter you can hear, 2026 · Interactive · International
+
+I wanted to give my friends songs, so I made typing feel like playing the piano. Every keystroke becomes a chord. Every pause leaves a little space. Even the words you delete leave a trace. Your friend hears the song first, and sees the message at the end.
+
+What I did: Idea, design and build.
+
+### Air Swimming
+
+https://xyxyspace.github.io/work/air-swimming/
+
+No water needed, 2026 · Interactive · International
+
+Stand up, step back, and swim. Your camera turns you into a swimmer made of dots, in a sea made of dots. Inspired by the video for BTS’s “SWIM”.
+
+What I did: Idea, design and build.
+
+It asks for your camera. The picture stays on your own device.
+
 ### Infinix: HOT 60 Series
 
 https://xyxyspace.github.io/work/infinix-hot-60/

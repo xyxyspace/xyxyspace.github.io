@@ -4,14 +4,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta charset="UTF-8">
     <!-- build:head -->
-    <meta name="description" content="Get in touch with Xiangyi Xu (xyxy), art director and creative. Based in Australia, available globally.">
+    <meta name="description" content="Get in touch with Xiangyi Xu (xyxy), art director and creative. Based in Melbourne, available worldwide.">
     <meta name="author" content="Xiangyi Xu (xyxy)">
     <title>High five? · Xiangyi Xu (xyxy)</title>
     <link rel="canonical" href="https://xyxyspace.github.io/contact.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="xyxy · Xiangyi Xu">
     <meta property="og:title" content="High five? · Xiangyi Xu (xyxy)">
-    <meta property="og:description" content="Get in touch with Xiangyi Xu (xyxy), art director and creative. Based in Australia, available globally.">
+    <meta property="og:description" content="Get in touch with Xiangyi Xu (xyxy), art director and creative. Based in Melbourne, available worldwide.">
     <meta property="og:url" content="https://xyxyspace.github.io/contact.html">
     <meta property="og:image" content="https://xyxyspace.github.io/assets/share/xyxy.png">
     <meta property="og:image:width" content="1200">
@@ -46,12 +46,20 @@
       <h1 class="unseen">High five?</h1>
       <img src="assets/img/highfive.gif" alt="A hand-drawn high five" width="1280" height="800">
       <div>
-        <p>Based in Australia. Available globally. <a class="whole" href="mailto:xyxyspace@gmail.com">Drop me an email.</a> Let’s connect the dots.</p>
+        <p>Based in Melbourne. Available worldwide.</p>
+        <p><a class="whole" href="mailto:xyxyspace@gmail.com">Drop me an email</a>, or <span class="whole"><button type="button" id="copy">copy the address</button>.</span> I’m also on <a href="https://www.linkedin.com/in/xyxyspace/" target="_blank" rel="noopener">LinkedIn</a>. Let’s connect the dots.</p>
         <p>Or <a href="type_instrument.html">write a letter you can hear</a>, to me or to anyone.</p>
-        <p>I’m on <a href="https://www.linkedin.com/in/xyxyspace/" target="_blank" rel="noopener">LinkedIn</a> at work, and on <a href="https://www.instagram.com/xyxy_kon/" target="_blank" rel="noopener">Instagram</a> after.</p>
         <p>I don’t drink coffee, but I’m happy to meet :-D</p>
       </div>
     </main>
+    <script>
+      // the address is only in the email link, so a computer without a mail app can still use it
+      document.getElementById('copy').onclick = function(){
+        var b = this, mail = document.querySelector('.hi [href^="mailto:"]').href.slice(7);
+        function say(t){ b.textContent = t; setTimeout(function(){ b.textContent = 'copy the address'; }, 2600); }
+        if (navigator.clipboard) navigator.clipboard.writeText(mail).then(function(){ say('copied, thank you'); }, function(){ say(mail); }); else say(mail);
+      };
+    </script>
     <!-- build:footer -->
     <footer class="end wrap">
       <span>© <i>2026</i> xyxy and her space</span>

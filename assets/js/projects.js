@@ -21,6 +21,7 @@
    For the project's own page, /work/<slug>/, and for search and AI:
    slug     = its address. Never change it once it is online
    own      = I made all of it myself. personal = no client, but not all mine. concept = never launched
+   app      = something you can use, not just look at
    org      = the client's proper name, only if `client` above says something longer
    fit      = which needs on /for-ai/ it answers; the list is in tools/site.mjs
    date     = on a YouTube film, the day it was published
@@ -36,7 +37,7 @@
   function sticker(n, alt){ return pic('vans-' + n + '.gif', 500, 500, alt); }
 
   window.XY_PROJECTS = [
-  { id:'rehearsal', slug:'rehearsal', own:true, fit:['learning','culture','ai','product'],
+  { id:'rehearsal', slug:'rehearsal', own:true, app:true, fit:['learning','culture','ai','product'],
     title:'Rehearsal', note:'Winner · Best of AI Studio, Cloud Run Hackathon', year:2025, type:['Interactive'], where:'Everywhere else', place:[1,0,54,0],
     cover:[{ video:'assets/cases/rehearsal-loop.mp4', poster:'assets/cases/rehearsal-poster.jpg', w:1280, h:720, alt:'Dropping the yellow Pegman into a street to start a conversation' }], pair:['Google Maps','the fear of speaking'],
     about:'Drop Pegman anywhere on Google Maps and talk to an AI local, in 37 languages. It started in Cairo, where I said “good morning” in Arabic about 800 times. A safe place to mess up before you do it for real.',
@@ -124,22 +125,35 @@
     did:'Conceived, directed and edited. My first time directing.', by:'With filmmakers Kate Lefoe and Hannah Moore.',
     media:[{ youtube:'itYcwFh0dp0', date:'2020-01-24', w:1280, h:720, alt:'Happiness: the film' }], caseUrl:'Happiness.html' },
 
+  { id:'type-instrument', slug:'type-instrument', own:true, app:true, fit:['culture','play','product'],
+    title:'Type Instrument', client:'A letter you can hear', year:2026, type:['Interactive'], where:'Everywhere else', place:[6,6,46,0],
+    cover:[{ video:'assets/cases/type-loop.mp4', poster:'assets/cases/type-poster.jpg', w:1188, h:750, alt:'A letter being typed, every key turning into a chord below it' }], pair:['typing','composing'],
+    about:'I wanted to give my friends songs, so I made typing feel like playing the piano. Every keystroke becomes a chord. Every pause leaves a little space. Even the words you delete leave a trace. Your friend hears the song first, and sees the message at the end.',
+    did:'Idea, design and build.',
+    media:[{ video:'assets/cases/type-loop.mp4', poster:'assets/cases/type-poster.jpg', loop:true, w:1188, h:750, alt:'A letter being typed, every key turning into a chord below it' }], links:[['Write a letter','type_instrument.html'], ['How it started, on Instagram','https://www.instagram.com/reel/Ddx1hzvNVYv/']] },
+  { id:'air-swimming', slug:'air-swimming', own:true, app:true, fit:['culture','play'],
+    title:'Air Swimming', client:'No water needed', year:2026, type:['Interactive'], where:'Everywhere else', place:[6,62,34,96],
+    cover:[{ video:'assets/cases/swim-loop.mp4', poster:'assets/cases/swim-poster.jpg', w:1280, h:720, alt:'A swimmer made of dots, moving their arms through a sea of dots as birds fly by' }], pair:['swimming','staying dry'],
+    about:'Stand up, step back, and swim. Your camera turns you into a swimmer made of dots, in a sea made of dots. Inspired by the video for BTS’s “SWIM”.',
+    did:'Idea, design and build.', by:'It asks for your camera. The picture stays on your own device.',
+    media:[{ video:'assets/cases/swim-loop.mp4', poster:'assets/cases/swim-poster.jpg', loop:true, w:1280, h:720, alt:'A swimmer made of dots, moving their arms through a sea of dots as birds fly by' }], links:[['Go for a swim','swim.html'], ['Watch me swim, on Instagram','https://www.instagram.com/reel/DWTSQ_rjUCm/']] },
+
   { id:'infinix', slug:'infinix-hot-60', fit:['launch','cultures','overseas'],
-    title:'HOT 60 Series', client:'Infinix', year:2025, type:['Film & TVC'], where:'Everywhere else', place:[6,5,22,120],
+    title:'HOT 60 Series', client:'Infinix', year:2025, type:['Film & TVC'], where:'Everywhere else', place:[7,5,22,120],
     cover:[{ video:'assets/img/slim3.mp4', poster:'assets/img/home/infinix.webp', w:720, h:1280, crop:'1/1', alt:'A phone slides out of a house of cards, and nothing falls' }], pair:['a phone','the meaning of thin'],
     about:'One phone, many countries, many languages. So we used none. A bookmark, a paper balloon, a house of cards: you see how thin it is, wherever you are.',
     did:'Art direction. Made as a social module any market could pick up and post, especially the ones without a production team of their own.',
     by:'Produced by an external studio.',
     media:[{ video:'assets/img/slim3.mp4', loop:true, w:720, h:1280, alt:'House of cards' }, { video:'assets/img/slim1.mp4', loop:true, w:720, h:1280, alt:'Bookmark' }, { video:'assets/img/slim2.mp4', loop:true, w:720, h:1280, alt:'Paper balloons' }], caseUrl:'slim.html' },
   { id:'summer', slug:'porsche-life-is-short', fit:['artcopy'],
-    title:'Life Is Short, Days Are Long', client:'Porsche', year:2022, type:['Campaigns & outdoor','Film & TVC'], where:'China', place:[6,38,58,0],
+    title:'Life Is Short, Days Are Long', client:'Porsche', year:2022, type:['Campaigns & outdoor','Film & TVC'], where:'China', place:[7,38,58,0],
     cover:[pic('projects/summer-red.jpg',1500,1000,'A glowing billboard on a dark building, the sunset behind the car stretched into lines')], pair:['a summer day','a longer moment'],
     about:'How do you make summer more summer? Stretch it. Moments pulled into long lines, until a short season feels long. On billboards, and in film.',
     did:'Art direction and copywriting, including my first line in English.',
     media:[pic('projects/summer-red.jpg',1500,1000,'Billboard: sunset'), pic('projects/summer-green.jpg',1500,1000,'Billboard: forest'), pic('projects/summer-blue.jpg',1500,1000,'Billboard: sea'), pic('projects/summer-line.jpg',1600,808,'Life is short. Days are long.'), pic('projects/summer-car.jpg',1600,891,'Key visual'), { video:'assets/img/summer-1.mp4', w:1920, h:1080, alt:'The film' }], caseUrl:'summer.html' },
 
   { id:'liene', slug:'liene-nyu', fit:['education'],
-    title:'Stick, Explore, Welcome to NYU', client:'Liene', year:2026, type:['Campaigns & outdoor','Branding & graphics'], where:'United States', place:[7,0,24,60],
+    title:'Stick, Explore, Welcome to NYU', client:'Liene', year:2026, type:['Campaigns & outdoor','Branding & graphics'], where:'United States', place:[8,0,24,60],
     cover:[pic('liene-kv.jpg',1800,1000,'Cut-paper lettering beside a campus map covered in stickers')], pair:['a sticker printer','a first day at NYU'],
     about:'A real booth on campus, built around a free NYU map and a sticker kit. Students made theirs on the spot, the printer showed off live, and everybody got lost a little less.',
     did:'Led creative direction and delivered every key visual, from the booth’s signage to maps, stickers and social.',
@@ -147,13 +161,13 @@
     media:[pic('liene-kv.jpg',1800,1000,'Key visual'), pic('projects/liene-booth.jpg',1800,1350,'The booth at NYU Welcome: the campaign wall, maps and stickered merch, with two people talking in front'), pic('liene-story.jpg',1080,1920,'Social story with photographs from the day'), pic('liene-poster.jpg',1024,1280,'Poster')],
     links:[['See the booth on Instagram','https://www.instagram.com/reel/Dc-xztLNFNB/']], caseUrl:'liene.html' },
   { id:'outdoors', slug:'outdoors-a-to-z', own:true, fit:['culture'],
-    small:true, title:'Outdoors A to Z', client:'Travel zine', year:2018, type:['Books & zines'], where:'Australia', place:[7,34,30,0],
+    small:true, title:'Outdoors A to Z', client:'Travel zine', year:2018, type:['Books & zines'], where:'Australia', place:[8,34,30,0],
     cover:[pic('outdoors/intro.webp',1482,2048,'A small yellow zine hanging from a clip',{ crop:'3/4', pos:'50% 72%' }), pic('outdoors/intro-detail.webp',2000,2048,'Its first page up close, handwritten: From 9/3/2018 to 12/3/2018, I took an intro trip',{ crop:'3/4', pos:'48% 50%' })], pair:['the alphabet','four days outdoors'],
     about:'Four days outdoors, by someone who isn’t sporty.',
     by:'Sold at the Melbourne Art Book Fair.',
     media:[{ flip:Array.from({ length:17 }, function(_, i){ return IMG + 'outdoors/page-' + i + '.jpg'; }), w:840, h:1400, alt:'The whole zine, turning its own pages' }, pic('outdoors/intro-detail.webp',2000,2048,'The introduction up close: a trip from 9 to 12 March 2018'), pic('outdoors/volleyball-gear.webp',1482,2048,'A volleyball net between two trees, and a camper loaded with labelled gear',{ crop:'3/5' }), pic('outdoors/croissant.webp',2000,2048,'C: The breakfast for the first morning is croissants!'), pic('outdoors/wasps-group.webp',1482,2048,'Wasps, and a group photograph',{ crop:'3/5' })] },
   { id:'flyline', slug:'porsche-fly-line-bangs', concept:true,
-    title:'Fly-line Bangs', client:'Porsche, concept', year:2024, type:['Campaigns & outdoor'], where:'China', place:[7,70,26,90],
+    title:'Fly-line Bangs', client:'Porsche, concept', year:2024, type:['Campaigns & outdoor'], where:'China', place:[8,70,26,90],
     cover:[pic('home/flyline.jpg',960,540,'A sharply cut fringe with the words Fly-line Bangs')], pair:['Porsche','fashion'],
     about:'In many markets, Porsche is a classic you inherit. In China, it’s a fashion icon first. So we took the famous line of the 911, from roof to tail, and turned it into a haircut, with Shanghai Fashion Week in mind.',
     did:'Started the idea. Led concept, visual story and copy.',
@@ -161,13 +175,13 @@
     caseUrl:'Fly-lineBangs.html' },
 
   { id:'google-earth', slug:'google-earth-book', personal:true, fit:['culture'],
-    title:'My Journey to the Centre of Google Earth', client:'Book', year:2018, type:['Books & zines'], where:'Australia', place:[8,10,24,30],
+    title:'My Journey to the Centre of Google Earth', client:'Book', year:2018, type:['Books & zines'], where:'Australia', place:[9,10,24,30],
     cover:[pic('home/google-earth.jpg',912,684,'White paperback standing upright')], pair:['an essay','the way you read it'],
     about:'An essay by Simon Sellars, printed the way I actually read it: falling asleep, checking my phone, waiting for messages. Sold at the 2018 Melbourne Art Book Fair.',
     did:'Everything but the essay.', by:'Made in Stuart Geddes’ studio at RMIT. Essay republished with permission.',
     media:[pic('project-10-0.jpg',912,684,'The cover'), pic('project-10-1.gif',2039,1650,'Falling asleep while reading'), pic('project-10-2.gif',2039,1650,'Waiting for messages')], caseUrl:'PostDigitalBook.html' },
   { id:'porsche-911', slug:'porsche-911-60th',
-    title:'Nobody Needs It, Everybody Wants It', client:'Porsche', year:2023, type:['Film & TVC'], where:'China', place:[8,58,34,0],
+    title:'Nobody Needs It, Everybody Wants It', client:'Porsche', year:2023, type:['Film & TVC'], where:'China', place:[9,58,34,0],
     cover:[pic('projects/porsche-911.jpg',1500,937,'An orange Porsche 911 in front of a vintage bus')], pair:['a 60th birthday','a new audience'],
     about:'The 911 turned 60, but in China a 60th birthday doesn’t sell a car. So we went back to a line from the brand’s own DNA and told the story in reverse: all the reasons nobody needs a 911, which is why everybody wants one.',
     did:'Came up with the reverse storytelling, and led the art direction.',
@@ -178,5 +192,5 @@
   // Opening a project changes the address to /work/<slug>/, so every path has to be a full one
   var tag = typeof document !== 'undefined' && document.currentScript, root = tag && /^http/.test(tag.src) ? new URL('../../', tag.src).href : '';
   function full(o){ ['src', 'video', 'poster', 'motion'].forEach(function(k){ if (o[k]) o[k] = root + o[k]; }); if (o.flip) o.flip = o.flip.map(function(f){ return root + f; }); (o.stack || []).forEach(full); }
-  window.XY_PROJECTS.forEach(function(p){ if (root) p.cover.concat(p.media).forEach(full); p.url = root ? root + 'work/' + p.slug + '/' + (window.XY_INDEX || '') : '#' + p.id; });
+  window.XY_PROJECTS.forEach(function(p){ if (root) p.cover.concat(p.media).forEach(full); if (root) (p.links || []).forEach(function(l){ if (!/^(https?:|#)/.test(l[1])) l[1] = root + l[1]; }); p.url = root ? root + 'work/' + p.slug + '/' + (window.XY_INDEX || '') : '#' + p.id; });
 })();

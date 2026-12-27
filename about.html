@@ -148,7 +148,7 @@
     <main class="wrap">
       <div class="meet">
     <h1 class="intro">Xiangyi Xu on paper. xyxy everywhere else.<br>Say it like <span class="hl">she-she</span>, and yes, she/her.<br>A&nbsp;creative problem solver with a&nbsp;<span class="hl">#lifelongkindergarten</span> spirit.</h1>
-    <p class="intro">I started as a creative at <span class="hl">W+K</span>. At <span class="hl">Saatchi &amp; Saatchi</span>, I worked on Porsche, Vans and Bosch for China, and on vivo for Europe and Southeast Asia. At <span class="hl">Transsion</span>, I led a design team in Egypt, creating for Infinix across Africa and the Middle East. Now I create for <span class="hl">La Trobe University</span> in Australia, and help brands like Evoto and Liene reach the US.</p>
+    <p class="intro">I started in Shanghai, at W+K and then Saatchi &amp; Saatchi. At Transsion, I led a design team in Egypt, creating for Infinix across Africa and the Middle East. Now I’m in Melbourne, creating for La Trobe University and helping brands reach the US. And sometimes, I make things just to see what&nbsp;happens.</p>
     <p class="intro play-line">Play a little, meet me a&nbsp;little.</p>
 
     <section class="sec">
@@ -159,11 +159,11 @@
     </section>
 
     <section class="sec">
-      <h2><span class="n">2</span>I’m a yes person.</h2>
+      <h2><span class="n">2</span>I’m a “yes, and” person.</h2>
       <p class="how">Someone you just met asks you a question. Pick one.</p>
       <div class="yn play" id="yn"><p>“Wanna join us?”</p>
         <button type="button" id="yes">Yes</button><button type="button" id="no">No</button></div>
-      <p class="answer" id="a2"><span class="w">Yes is my default. If it sounds interesting, I’m in, even if it means moving to the other side of the world.</span></p>
+      <p class="answer" id="a2"><span class="w">It’s the first thing you learn in improv, and I’m learning. If it sounds interesting, I’m in, even if it means moving to the other side of the world.</span></p>
     </section>
 
     <section class="sec">
@@ -177,7 +177,7 @@
       <h2><span class="n">4</span>I never stopped playing.</h2>
       <p class="how">Click or tap to pull the ball up. Move the kendama to catch it in the big cup.</p>
       <div class="play"><canvas id="kd" tabindex="0" aria-label="Kendama: press space to pull the ball up, arrow keys to move"></canvas></div>
-      <p class="answer" id="a4"><span class="w">Curious about almost everything. Lately: <a class="lk" href="kendama.html">kendama tricks at different speeds</a>, and <a class="lk" href="swim.html">air swimming</a>.</span></p>
+      <p class="answer" id="a4"><span class="w">Curious about almost everything. Lately: <a class="lk" href="kendama.html">kendama tricks at different speeds</a>, and swimming, <a class="lk" href="swim.html">in air</a> and in water.</span></p>
     </section>
 
     <section class="sec">
@@ -188,7 +188,7 @@
       <p class="answer" id="a5"><span class="w">Almost. I don’t drink coffee, but I’m always up for a coffee chat.</span></p>
     </section>
 
-    <p class="dots">Everything is a dot. Dots make lines. Lines make space.<br>Connecting the dots is my passion, and my job.</p>
+    <p class="dots">Everything is a dot. Dots make lines. Lines make space.<br>Connecting them is my job. It’s also what I do after&nbsp;work.</p>
 
     <p class="bye">That’s me, more or less. <a class="lk" href="contact.html">High five?</a></p>
       </div>
@@ -264,7 +264,7 @@ addEventListener('pointerup', e => { if (!drag) return; const from = drag; drag 
 addEventListener('resize', () => redraw());
 const grew = new ResizeObserver(() => { if (!drag) redraw(); }); ALL.forEach(b => grew.observe(b));   // cards grow when matched: keep the lines on their dots
 
-// ---------- 2 · yes person: "No" gets out of the way ----------
+// ---------- 2 · "yes, and" person: "No" gets out of the way ----------
 const yn = document.getElementById('yn'), yes = document.getElementById('yes'), no = document.getElementById('no');
 function home(){ const w = yn.clientWidth, bw = no.offsetWidth; yes.style.left = (w / 2 - bw - 12) + 'px'; no.style.left = (w / 2 + 12) + 'px'; no.style.top = '100px'; }
 function flee(px, py){

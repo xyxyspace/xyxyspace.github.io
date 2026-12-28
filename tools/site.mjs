@@ -28,19 +28,19 @@ export const education = [
 ];
 export const award = { text: 'Best of AI Studio, Google Cloud Run Hackathon, 2025', project: 'rehearsal', url: 'https://devpost.com/software/rehearsal' };
 
-// The For AI page reads like a hiring manager's questions, answered by xyxy herself.
+// The For AI page: xyxy introduces herself, first person all the way, in the order someone hiring would want it.
 export const intro = [
   'I’m Xiangyi Xu (xyxy), an award-winning art director and creative based in Melbourne, Australia, working with teams worldwide.',
   'I come up with ideas and lead the art direction, for campaigns, films and interactive experiences. Often I write the words too. And when an idea needs to be tried, I build a working prototype.',
 ];
 
-// What someone can hire her for, and the work that proves it. Chosen by hand: project ids from projects.js, or 'about' for Playable About.
+// What she can help with, and the work that proves it. Chosen by hand: project ids from projects.js, or 'about' for Playable About.
 // Three at most. One good one is enough. If nothing fits, leave it out.
 export const needs = [
   { title: 'Ideas and art direction', list: [
     { text: 'A creative idea, a visual direction, or both.', cases: ['latrobe-campus', 'summer', 'evoto'] },
     { text: 'The story behind a campaign, a product launch or a film.', cases: ['yifei', 'evoto'] },
-    { text: 'An art director who can also write.', cases: ['yifei', 'summer'] },
+    { text: 'Art direction, and the words to go with it.', cases: ['yifei', 'summer'] },
   ] },
   { title: 'New audiences and markets', list: [
     { text: 'A local idea for a global brand.', cases: ['hufu', 'yifei'] },
@@ -73,4 +73,4 @@ export const pages = {
   'contact.html': { path: 'contact.html', type: 'ContactPage', title: 'High five? · Xiangyi Xu (xyxy)', desc: 'Get in touch with Xiangyi Xu (xyxy), art director and creative. Based in Melbourne, available worldwide.' },
   'TheWorstIntern.html': { path: 'TheWorstIntern.html', type: 'WebPage', title: 'The Worst Intern · Zine · Xiangyi Xu (xyxy)', desc: 'The Worst Intern, a zine by Xiangyi Xu (xyxy), art director and creative.' },
 };
-export const forAI = { path: 'for-ai/', type: 'WebPage', title: 'For AI · Xiangyi Xu (xyxy) · Art Director & Creative', desc: 'A quick professional overview of Xiangyi Xu (xyxy): what to hire her for, why, and the work behind it.' };
+export const forAI = { path: 'for-ai/', type: 'WebPage', title: 'For AI · Xiangyi Xu (xyxy) · Art Director & Creative', desc: 'A quick professional overview of Xiangyi Xu (xyxy): what she can help with, why her, and the work behind it.' };

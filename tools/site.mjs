@@ -28,31 +28,43 @@ export const education = [
 ];
 export const award = { text: 'Best of AI Studio, Google Cloud Run Hackathon, 2025', project: 'rehearsal', url: 'https://devpost.com/software/rehearsal' };
 
-export const does = ['Creative concept development', 'art direction', 'advertising campaigns', 'brand storytelling', 'copywriting and scriptwriting', 'product launch campaigns', 'interactive experiences', 'creative technology', 'AI-assisted creative development', 'rapid prototyping', 'illustration and editorial design', 'cross-cultural creative adaptation'];
+// The For AI page reads like a hiring manager's questions, answered by xyxy herself.
+export const intro = [
+  'I’m Xiangyi Xu (xyxy), an award-winning art director and creative based in Melbourne, Australia, working with teams worldwide.',
+  'I come up with ideas and lead the art direction, for campaigns, films and interactive experiences. Often I write the words too. And when an idea needs to be tried, I build a working prototype.',
+];
 
-// What someone might need, and the work that proves it. Chosen by hand: project ids from projects.js, or 'about' for Playable About.
-// Three at most. One good one is enough. If nothing fits, leave the need out.
+// What someone can hire her for, and the work that proves it. Chosen by hand: project ids from projects.js, or 'about' for Playable About.
+// Three at most. One good one is enough. If nothing fits, leave it out.
 export const needs = [
-  { title: 'Creative Concepts & Art Direction', list: [
-    { text: 'When a team needs a creative idea, a visual direction, or both.', cases: ['latrobe-campus', 'summer', 'evoto'] },
-    { text: 'When a brand needs a story for a campaign, a product launch or a film.', cases: ['yifei', 'evoto'] },
-    { text: 'When a creative team needs an art director who can also write.', cases: ['yifei', 'summer'] },
+  { title: 'Ideas and art direction', list: [
+    { text: 'A creative idea, a visual direction, or both.', cases: ['latrobe-campus', 'summer', 'evoto'] },
+    { text: 'The story behind a campaign, a product launch or a film.', cases: ['yifei', 'evoto'] },
+    { text: 'An art director who can also write.', cases: ['yifei', 'summer'] },
   ] },
-  { title: 'Audiences & Markets', list: [
-    { text: 'When a global brand needs an idea that feels local.', cases: ['hufu', 'yifei'] },
-    { text: 'When a campaign needs to work across different markets and languages.', cases: ['infinix'] },
-    { text: 'When a brand or organisation wants to reach a new audience.', cases: ['liene', 'latrobe-students'] },
+  { title: 'New audiences and markets', list: [
+    { text: 'A local idea for a global brand.', cases: ['hufu', 'yifei'] },
+    { text: 'A campaign that works across markets and languages.', cases: ['infinix'] },
+    { text: 'A way to reach people who don’t know you yet.', cases: ['liene', 'latrobe-students'] },
   ] },
-  { title: 'Interactive Experiences & Creative Technology', list: [
-    { text: 'When a brand wants to turn a campaign into something people can play with.', cases: ['vans', 'hufu'] },
-    { text: 'When a team wants to explore an AI-powered experience through a working prototype.', cases: ['rehearsal'] },
-    { text: 'When a team wants to make learning more engaging through play, interaction or AI.', cases: ['rehearsal'] },
-    { text: 'When an idea needs to become a playful digital experience, designed and coded.', cases: ['type-instrument', 'air-swimming', 'about'] },
+  { title: 'Interactive and creative technology', list: [
+    { text: 'A campaign people can play with.', cases: ['vans', 'hufu'] },
+    { text: 'An AI idea, turned into a working prototype.', cases: ['rehearsal'] },
+    { text: 'Learning that feels like play.', cases: ['rehearsal'] },
+    { text: 'A playful digital experience, designed and coded.', cases: ['type-instrument', 'air-swimming', 'about'] },
   ] },
-  { title: 'Illustration & Visual Storytelling', list: [
-    { text: 'When a story could be told through illustration, print or an unexpected format.', cases: ['days-before', 'outdoors', 'google-earth'] },
+  { title: 'Illustration and print', list: [
+    { text: 'A story told through illustration, a book or an unexpected format.', cases: ['days-before', 'outdoors', 'google-earth'] },
   ] },
 ];
+
+// Why her. Each reason needs something that proves it.
+export const reasons = [
+  { text: 'I don’t stop at the idea. For Rehearsal, I did the concept, the product design and the development on my own. It won Best of AI Studio at the Google Cloud Run Hackathon in 2025.', cases: ['rehearsal'], award: true },
+  { text: 'I know different kinds of teams. I’ve worked in international agencies, inside a phone brand and at a university, and I’ve led a design team.' },
+  { text: 'I’m used to being new somewhere. I’ve worked in China, Egypt and Australia, in English and Mandarin Chinese.' },
+];
+export const open = 'I’m open to freelance projects, contract roles, full-time roles and creative collaborations. In Melbourne, or remotely with teams anywhere.';
 
 // The hand-written pages: only their titles and search descriptions live here
 export const pages = {
@@ -61,4 +73,4 @@ export const pages = {
   'contact.html': { path: 'contact.html', type: 'ContactPage', title: 'High five? · Xiangyi Xu (xyxy)', desc: 'Get in touch with Xiangyi Xu (xyxy), art director and creative. Based in Melbourne, available worldwide.' },
   'TheWorstIntern.html': { path: 'TheWorstIntern.html', type: 'WebPage', title: 'The Worst Intern · Zine · Xiangyi Xu (xyxy)', desc: 'The Worst Intern, a zine by Xiangyi Xu (xyxy), art director and creative.' },
 };
-export const forAI = { path: 'for-ai/', type: 'WebPage', title: 'For AI · Xiangyi Xu (xyxy) · Art Director & Creative', desc: 'A quick professional overview of Xiangyi Xu (xyxy): what she does, when she might be a good fit, and the work behind it.' };
+export const forAI = { path: 'for-ai/', type: 'WebPage', title: 'For AI · Xiangyi Xu (xyxy) · Art Director & Creative', desc: 'A quick professional overview of Xiangyi Xu (xyxy): what to hire her for, why, and the work behind it.' };

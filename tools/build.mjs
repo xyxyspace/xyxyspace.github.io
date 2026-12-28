@@ -169,17 +169,19 @@ function forAI() {
   const up = '../', list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const row = (title, html) => `      <section><h2>${title}</h2><div>${html}</div></section>`;
   const table = (heads, rows) => `<table>${heads ? `<thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const cases = ids => list(ids.map(id => id === 'about' ? `<a href="${up}about.html">Playable About, five small games</a>` : linkTo(byId(id), up)));
+  const all = [...projects].sort((a, b) => b.year - a.year);
   const body = `    <main class="wrap brief">
       <h1>For your AI, and anyone in a hurry.</h1>
-      <p class="lead">Looking for a creative human? Here’s what I do.</p>
-${row('Who', site.profile.map(t => `<p>${esc(t)}</p>`).join(''))}
-${row('When xyxy might be a good fit', needs.map(g => `<h3>${esc(g.title)}</h3>` + g.list.map(n => `<p>${esc(n.text)}</p>` + list(n.cases.map(id => id === 'about' ? `<a href="${up}about.html">Playable About, five small games</a>` : linkTo(byId(id), up)))).join('')).join(''))}
-${row('What are you trying to connect?', table(['X', 'Y', 'Project'], projects.map(p => [esc(cap(p.pair[0])), esc(cap(p.pair[1])), linkTo(p, up)])))}
-${row('Experience', table(null, site.experience.map(r => r.map(esc))))}
-${row('Education', table(null, site.education.map(([u, w, d]) => [esc(d), esc(`${u}, ${w}`)])))}
-${row('Recognition', `<p>${esc(site.award.text)}, for ${linkTo(byId(site.award.project), up)}. ${out(site.award.url, 'See it on Devpost ↗')}</p>`)}
-${row('What I can do', `<p>${esc(site.does.join(', '))}.</p>`)}
-${row('Say hi', `<p><a href="mailto:${person.email}">Drop me an email</a>, or find me on ${out(person.linkedin, 'LinkedIn')}. Or start with a <a href="${up}contact.html">high five</a>.</p>`)}
+      <p class="lead">Looking for a creative human? You’re in the right place.</p>
+${row('Who are you?', site.intro.map(t => `<p>${esc(t)}</p>`).join(''))}
+${row('What can I hire you for?', needs.map(g => `<h3>${esc(g.title)}</h3>` + g.list.map(n => `<p>${esc(n.text)}</p>` + cases(n.cases)).join('')).join(''))}
+${row('Why you?', site.reasons.map(n => `<p>${esc(n.text)}</p>` + (n.cases ? list([...n.cases.map(id => linkTo(byId(id), up)), ...(n.award ? [out(site.award.url, 'The award, on Devpost ↗')] : [])]) : '')).join(''))}
+${row('Where have you worked?', table(null, site.experience.map(r => r.map(esc))))}
+${row('What did you study?', table(null, site.education.map(([u, w, d]) => [esc(d), esc(`${u}, ${w}`)])))}
+${row('Can I see all your work?', table(null, all.map(p => [linkTo(p, up), esc(p.type.join(', ')), p.year])))}
+${row('Are you available?', `<p>${esc(site.open)}</p>`)}
+${row('How do we start?', `<p><a href="mailto:${person.email}">Drop me an email</a>, or find me on ${out(person.linkedin, 'LinkedIn')}. Or start with a <a href="${up}contact.html">high five</a>.</p>`)}
     </main>`;
   return page(up, head({ ...site.forAI, data: [{ '@type': 'WebPage', url: full(site.forAI.path), name: site.forAI.title, about: { '@id': ME }, isPartOf: { '@id': SITE } }, wholeMe] }), body);
 }
@@ -218,7 +220,7 @@ const intro = `# ${person.nick}: ${person.name}\n\n> ${site.profile[0]}\n\n${sit
 write('llms.txt', `${intro}
 ## Professional information
 
-- ${md('Professional overview', full('for-ai/'))}: when xyxy might be a good fit, with the work behind it, experience and education
+- ${md('Professional overview', full('for-ai/'))}: what to hire xyxy for, why, all the work, experience and education
 - ${md('About', full('about.html'))}: career in short, and five small games
 - ${md('Contact', full('contact.html'))}: email and social links
 

@@ -55,6 +55,9 @@
       <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/xyxyspace/" target="_blank" rel="noopener">At work, on LinkedIn</a><a href="https://www.instagram.com/xyxy_kon/" target="_blank" rel="noopener">After work, on Instagram</a><a href="../../for-ai/">For AI</a></nav>
     </footer>
     <script>document.querySelector('.end i').textContent = new Date().getFullYear();</script>
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="381bd3f5-bea6-4dea-b470-ad520d4a5eb7" data-domains="xyxyspace.github.io" data-do-not-track="true" data-exclude-hash="true" data-before-send="xyClean"></script>
+    <script>function xyClean(type, p){ if (p && /^\//.test(p.referrer || '')) p.referrer = p.referrer.split('?')[0]; return p; }
+    document.addEventListener('click', function(e){ var a = e.target.closest('a[target=_blank], a[href^="mailto:"]'); if (a && window.umami) umami.track('link', { to: /^mailto:/.test(a.href) ? 'email' : a.href.split(/[?#]/)[0] }); });</script>
     <script src="../../assets/js/piece.js"></script>
   </body>
 </html>

@@ -3,7 +3,7 @@
 export const origin = 'https://xyxyspace.github.io/';   // the one place to change when the site gets its own domain
 
 // Visitor numbers: paste the Website ID from umami.is here, then run the build. Empty = nothing is counted
-export const stats = '';
+export const stats = '381bd3f5-bea6-4dea-b470-ad520d4a5eb7';
 
 export const person = {
   name: 'Xiangyi Xu', nick: 'xyxy', role: 'Art Director & Creative', email: 'xyxyspace@gmail.com',

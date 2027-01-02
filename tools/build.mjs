@@ -169,7 +169,7 @@ function card(p, i) {
 }
 
 // ---- /for-ai/
-const linkTo = (p, up) => `<a href="${up}${workPath(p)}${END}">${esc(client(p) ? client(p) + ', ' + p.title : p.title)}</a>${p.concept ? ` (${esc(p.client)})` : ''}`;
+const linkTo = (p, up) => `<a href="${up}${workPath(p)}${END}">${esc(client(p) && client(p) !== p.title ? client(p) + ', ' + p.title : p.title)}</a>${p.concept ? ` (${esc(p.client)})` : ''}`;
 function forAI() {
   const up = '../', list = a => `<ul>${a.map(x => `<li>${x}</li>`).join('')}</ul>`;
   const row = (title, html) => `      <section><h2>${title}</h2><div>${html}</div></section>`;

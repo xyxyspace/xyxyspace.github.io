@@ -8,12 +8,12 @@ export const stats = '381bd3f5-bea6-4dea-b470-ad520d4a5eb7';
 export const person = {
   name: 'Xiangyi Xu', nick: 'xyxy', role: 'Art Director & Creative', email: 'xyxyspace@gmail.com',
   linkedin: 'https://www.linkedin.com/in/xyxyspace/', instagram: 'https://www.instagram.com/xyxy_kon/', github: 'https://github.com/xyxyspace',
-  knows: ['Art Direction', 'Advertising', 'Creative Concept Development', 'Brand Storytelling', 'Interactive Design', 'Creative Technology', 'AI Prototyping', 'Cross-cultural Communication', 'Illustration'],
+  knows: ['Art Direction', 'Advertising', 'Creative Concept Development', 'Brand Identity', 'Brand Storytelling', 'Interactive Design', 'Creative Technology', 'AI Prototyping', 'Cross-cultural Communication', 'Illustration'],
 };
 
 export const profile = [
   'Xiangyi Xu (xyxy) is an award-winning art director and creative based in Melbourne, Australia, working with teams worldwide.',
-  'Her work spans advertising campaigns, brand storytelling, interactive experiences and creative technology. She develops creative concepts, leads art direction and builds working prototypes to explore new ideas.',
+  'Her work spans advertising campaigns, brand identity, brand storytelling, interactive experiences and creative technology. She develops creative concepts, leads art direction and builds working prototypes to explore new ideas.',
   'With experience across international creative agencies, consumer technology and higher education, she brings a cross-cultural perspective to her work.',
   'She works in English and Mandarin Chinese and is open to freelance projects, creative collaborations, contract roles and full-time opportunities.',
 ];
@@ -34,7 +34,7 @@ export const award = { text: 'Best of AI Studio, Google Cloud Run Hackathon, 202
 // The For AI page: xyxy introduces herself, first person all the way, in the order someone hiring would want it.
 export const intro = [
   'I’m Xiangyi Xu (xyxy), an award-winning art director and creative based in Melbourne, Australia, working with teams worldwide.',
-  'I come up with ideas and lead the art direction, for campaigns, films and interactive experiences. Often I write the words too. And when an idea needs to be tried, I build a working prototype.',
+  'I come up with ideas and lead the art direction, for campaigns, brands, films and interactive experiences. Often I write the words too. And when an idea needs to be tried, I build a working prototype.',
 ];
 
 // What she can help with, and the work that proves it. Chosen by hand: project ids from projects.js, or 'about' for Playable About.
@@ -44,10 +44,11 @@ export const needs = [
     { text: 'A creative idea, a visual direction, or both.', cases: ['latrobe-campus', 'summer', 'evoto'] },
     { text: 'The story behind a campaign, a product launch or a film.', cases: ['yifei', 'evoto'] },
     { text: 'Art direction, and the words to go with it.', cases: ['yifei', 'summer'] },
+    { text: 'An idea for a pitch.', cases: ['vivo'] },
   ] },
   { title: 'New audiences and markets', list: [
     { text: 'A local idea for a global brand.', cases: ['hufu', 'yifei'] },
-    { text: 'A campaign that works across markets and languages.', cases: ['infinix', 'latrobe-short', 'vivo'] },
+    { text: 'A campaign that works across markets and languages.', cases: ['infinix', 'latrobe-short'] },
     { text: 'A way to reach people who don’t know you yet.', cases: ['liene', 'latrobe-students'] },
   ] },
   { title: 'Interactive and creative technology', list: [
@@ -57,7 +58,9 @@ export const needs = [
     { text: 'A playful digital experience, designed and coded.', cases: ['type-instrument', 'air-swimming', 'about'] },
   ] },
   { title: 'Branding, illustration and print', list: [
-    { text: 'A brand identity, from the logo to the characters.', cases: ['goat-farm', 'chadan'] },
+    { text: 'A brand identity, from the logo to the whole system.', cases: ['chadan', 'goat-farm'] },
+    { text: 'Characters and illustration with a bit of humour.', cases: ['goat-farm', 'snatches', 'drawn-in'] },
+    { text: 'Social stories, made for the phone.', cases: ['keep-scrolling'] },
     { text: 'A story told through illustration, a book or an unexpected format.', cases: ['days-before', 'outdoors', 'google-earth'] },
   ] },
 ];

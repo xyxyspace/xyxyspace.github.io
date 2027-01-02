@@ -119,7 +119,7 @@
     title:'Xiangyi and 2501', client:'Book', city:'Shanghai', year:2022, type:['Books & zines'], place:[5,25,20,72], half:true,
     cover:[pic('home/2501.jpg',1300,975,'Matching cream book cover with a small photograph of a room')], pair:['a room','Shanghai'],
     about:'My first home in Shanghai, after moving back from Melbourne. Same question, new room.',
-    did:'Writing, pictures, editing and layout.',
+    did:'Writing, pictures, editing, layout and making the book.',
     media:book('2501','Xiangyi and 2501'), caseUrl:'2501.html', links:[['Five years earlier: Xiangyi and Her Window','#her-window']] },
 
   { id:'vans', slug:'vans-family', org:'Vans',
@@ -221,7 +221,7 @@
   { id:'outdoors', slug:'outdoors-a-to-z', own:true,
     small:true, title:'Outdoors A to Z', client:'Travel zine', year:2018, type:['Books & zines'], where:'Australia', place:[11,34,30,0],
     cover:[pic('outdoors/intro.webp',1482,2048,'A small yellow zine hanging from a clip',{ crop:'3/4', pos:'50% 72%' }), pic('outdoors/intro-detail.webp',2000,2048,'Its first page up close, handwritten: From 9/3/2018 to 12/3/2018, I took an intro trip',{ crop:'3/4', pos:'48% 50%' })], pair:['the alphabet','four days outdoors'],
-    about:'Four days outdoors, by someone who isn’t sporty.', did:'Writing, drawing and layout, all by hand.',
+    about:'Four days outdoors, by someone who isn’t sporty.', did:'Writing, drawing and layout. Printed and handmade.',
     by:'Sold at the Melbourne Art Book Fair.',
     media:[{ flip:Array.from({ length:17 }, function(_, i){ return IMG + 'outdoors/page-' + i + '.jpg'; }), w:840, h:1400, alt:'The whole zine, turning its own pages' }, pic('outdoors/intro-detail.webp',2000,2048,'The introduction up close: a trip from 9 to 12 March 2018'), pic('outdoors/volleyball-gear.webp',1482,2048,'A volleyball net between two trees, and a camper loaded with labelled gear',{ crop:'3/5' }), pic('outdoors/croissant.webp',2000,2048,'C: The breakfast for the first morning is croissants!'), pic('outdoors/wasps-group.webp',1482,2048,'Wasps, and a group photograph',{ crop:'3/5' })] },
 
@@ -244,7 +244,7 @@
     title:'My Journey to the Centre of Google Earth', client:'Book', year:2018, type:['Books & zines'], where:'Australia', place:[12,42,18,80],
     cover:[pic('home/google-earth.jpg',912,684,'White paperback standing upright')], pair:['an essay','the way you read it'],
     about:'An essay by Simon Sellars, printed the way I actually read it: falling asleep, checking my phone, waiting for messages. Sold at the 2018 Melbourne Art Book Fair.',
-    did:'Editorial concept, layout and making the book.', by:'Made in Stuart Geddes’ studio at RMIT. Essay republished with permission.',
+    did:'Editorial concept and layout. Self-published.', by:'Made in Stuart Geddes’ studio at RMIT. Essay republished with permission.',
     media:[pic('project-10-0.jpg',912,684,'The cover'), pic('project-10-1.gif',2039,1650,'Falling asleep while reading'), pic('project-10-2.gif',2039,1650,'Waiting for messages')], caseUrl:'PostDigitalBook.html' },
 
   { id:'porsche-911', slug:'porsche-911-60th',

@@ -4,6 +4,7 @@
 // Sources: assets/js/projects.js (projects) and tools/site.mjs (everything else about xyxy).
 import { readFileSync as read, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import vm from 'node:vm';
@@ -12,6 +13,8 @@ import * as site from './site.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), PREVIEW = process.argv.includes('--preview'), END = PREVIEW ? 'index.html' : '';
 const box = { window: {} }; vm.runInNewContext(read(join(ROOT, 'assets/js/projects.js'), 'utf8'), box);
 const { origin, person, needs } = site, projects = JSON.parse(JSON.stringify(box.window.XY_PROJECTS));
+// a short code after each stylesheet and script, made from what is in it: change the file and every browser fetches the new one
+const fresh = html => html.replace(/((?:href|src)="(?:\.\.\/)*)(assets\/(?:css|js)\/[\w.-]+\.(?:css|js))(?:\?v=\w+)?"/g, (_, a, file) => `${a}${file}?v=${createHash('md5').update(read(join(ROOT, file))).digest('hex').slice(0, 8)}"`);
 const write = (f, s) => { mkdirSync(dirname(join(ROOT, f)), { recursive: true }); writeFileSync(join(ROOT, f), s); };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cap = s => s[0].toUpperCase() + s.slice(1), full = p => encodeURI(origin + p);
@@ -205,8 +208,8 @@ ${row('Say hi', `<p>${esc(site.open)}</p><p><a href="mailto:${person.email}">Dro
 
 // ---- write it all
 for (const d of existsSync(join(ROOT, 'work')) ? readdirSync(join(ROOT, 'work')) : []) if (!slugs.has(d)) { console.log('removed old page work/' + d); rmSync(join(ROOT, 'work', d), { recursive: true }); }
-projects.forEach(p => write(workPath(p) + 'index.html', projectPage(p)));
-write('for-ai/index.html', forAI());
+projects.forEach(p => write(workPath(p) + 'index.html', fresh(projectPage(p))));
+write('for-ai/index.html', fresh(forAI()));
 
 for (const [file, g] of Object.entries(site.pages)) {
   let html = read(join(ROOT, file), 'utf8');
@@ -216,7 +219,7 @@ for (const [file, g] of Object.entries(site.pages)) {
   put('head', '\n    ' + head({ ...g, data }) + (PREVIEW && file === 'index.html' ? `\n    <script>window.XY_INDEX = 'index.html';</script>` : '') + '\n    ');
   put('footer', '\n    ' + footer('') + '\n    ');
   if (file === 'index.html') put('work', '\n        ' + projects.map(card).join('\n        ') + '\n      ');
-  write(file, html);
+  write(file, fresh(html));
 }
 // the older case pages stay online, and point search engines to the project's new page
 for (const p of projects) if (p.caseUrl) {

@@ -10,6 +10,7 @@ She works in English and Mandarin Chinese and is open to freelance projects, cre
 
 ## Experience
 
+- Creative, xyxy, 2025 to now. Project-based work with international brands and agency partners, including campaigns across markets, and helping brands reach new audiences in the US and beyond.
 - Creative (casual), La Trobe University, Melbourne, 2025 to now
 - Graphic Design Manager, Transsion / Infinix, Shanghai and Africa, 2024 to 2025
 - Art Director, Saatchi & Saatchi Shanghai, 2021 to 2024
@@ -54,18 +55,6 @@ Final artwork by the La Trobe design production team.
 
 Since then: It began as one short project. Many steps later, we’re still working together, on and off.
 
-### Evoto: Your Standard, Our Standard
-
-https://xyxyspace.github.io/work/evoto-launch-film/
-
-Evoto, 2026 · Film & TVC · United States
-
-A launch film for photographers, made with photographers. They’d love to spend less time retouching, but it’s still their name on the photo. So the promise is simple: saving time shouldn’t mean lowering your standards. Premiered at Evoto’s product launch.
-
-What I did: Art direction and copywriting, from concept to delivery in two weeks.
-
-With Peter Hurley, Mark Wallace and Lindsay Adler.
-
 ### Days Before Getting Hired
 
 https://xyxyspace.github.io/work/days-before-getting-hired/
@@ -79,6 +68,18 @@ What I did: Everything: stories, illustration, zines, and my first website, code
 The website is an archive now, no longer updated.
 
 Since then: Another Chinese international student found it useful, and translated it for their own WeChat account.
+
+### Evoto: Your Standard, Our Standard
+
+https://xyxyspace.github.io/work/evoto-launch-film/
+
+Evoto, 2026 · Film & TVC · United States
+
+A launch film for photographers, made with photographers. They’d love to spend less time retouching, but it’s still their name on the photo. So the promise is simple: saving time shouldn’t mean lowering your standards. Premiered at Evoto’s product launch.
+
+What I did: Art direction and copywriting, from concept to delivery in two weeks.
+
+With Peter Hurley, Mark Wallace and Lindsay Adler.
 
 ### ChaDan Land
 
@@ -106,6 +107,56 @@ What I did: Concept and art direction of the key visuals.
 
 This is my creative draft. It was then shot for real, with the final design by the design team.
 
+### Air Swimming
+
+https://xyxyspace.github.io/work/air-swimming/
+
+Put your head in the water, 2026 · Interactive · International
+
+“Put your head in the water,” someone told me on the ferry to Geelong. I couldn’t swim yet, so I made a sea on land. Step in front of your camera and you’re in: when you move, the swimmer on screen moves too. You don’t have to look good. Just swim, any way you like.
+
+What I did: Concept, motion interaction design and development.
+
+Also inspired by BTS’s “SWIM”. Built with Claude.
+
+Since then: I learned to swim in 2026. For real, in water.
+
+### Porsche: Match the Hu-fu
+
+https://xyxyspace.github.io/work/porsche-hufu/
+
+Porsche, 2022 · Interactive, Branding & graphics · China
+
+Macan means tiger, and 2022 was the Year of the Tiger. A good excuse to bring back the hu-fu, a bronze tiger in two halves: in ancient China, you matched them to command an army. We turned it into a game and a New Year gift box. Match the halves, unlock your fortune.
+
+What I did: Came up with the idea and how the game works, led the art direction, and designed the New Year gift box.
+
+What happened: 2.5 times the interactions of the year before.
+
+### Type Instrument
+
+https://xyxyspace.github.io/work/type-instrument/
+
+A letter you can hear, 2026 · Interactive · International
+
+I wanted to give my friends songs, so I made a letter you can play. As you type, your words turn into music. Every pause leaves a little space, and even the words you delete leave a trace. Your friend hears it first, and reads it at the end.
+
+What I did: Concept, interaction design and development.
+
+Built with Codex.
+
+### Signal × VicHealth: Happiness
+
+https://xyxyspace.github.io/work/happiness/
+
+Signal × VicHealth, 2020 · Film & TVC · Australia
+
+What could a gender equal future look like? A short film made in three days, screened at Signal and Bunjil Place Plaza until 2022.
+
+What I did: Conceived, directed and edited. My first time directing.
+
+With filmmakers Kate Lefoe and Hannah Moore.
+
 ### Porsche: Yifei Ye: Dreamers. On.
 
 https://xyxyspace.github.io/work/porsche-yifei-ye/
@@ -116,15 +167,17 @@ One global campaign. Each market told a story about chasing a dream. In China, o
 
 What I did: Developed the concept, wrote the script and led the art direction. Refined the wording with our copywriter. The new concept was approved in one round.
 
-### RMIT University: Snatches
+### La Trobe University: In Short, Study at La Trobe University
 
-https://xyxyspace.github.io/work/rmit-snatches/
+https://xyxyspace.github.io/work/la-trobe-in-short/
 
-RMIT, 2020 · Branding & graphics · Australia
+La Trobe University, 2025 · Campaigns & outdoor · International
 
-When RMIT’s night of short works moved online in 2020, a keyboard felt like the right stage. Each key is a little story from a year spent behind screens. Yes, toilet paper too.
+Choosing a university often starts with a chat with someone you trust. So I made that chat the ad. It’s one template for international students everywhere: each market swaps in its own language and its own chat app, and the idea stays the same. The version shown here is for China.
 
-What I did: Idea and illustration, for the poster, social media and the T-shirt.
+What I did: The original idea, the template and the art direction.
+
+What happened: Chosen by La Trobe for its international markets.
 
 ### Xiangyi and Her Window
 
@@ -194,67 +247,27 @@ What I did: Logo, character design, illustration and brand guidelines.
 
 The goats’ names and personalities came from the farm. The mug, bag, cup and sign are mock-ups.
 
-### La Trobe University: In Short, Study at La Trobe University
+### The Dog That Chases the Moon
 
-https://xyxyspace.github.io/work/la-trobe-in-short/
+https://xyxyspace.github.io/work/the-dog-that-chases-the-moon/
 
-La Trobe University, 2025 · Campaigns & outdoor · International
+Music video, 2020 · Film & TVC · China
 
-Choosing a university often starts with a chat with someone you trust. So I made that chat the ad. It’s one template for international students everywhere: each market swaps in its own language and its own chat app, and the idea stays the same. The version shown here is for China.
+We’re always chasing something, and we forget to look up. Maybe the moon has been there the whole time. So I invited the people around me into a game, and it became the video for a song by Qilong Ma.
 
-What I did: The original idea, the template and the art direction.
+What I did: Came up with the idea and the story, directed the shoot and oversaw the edit.
 
-What happened: Chosen by La Trobe for its international markets.
+Made with BingLun. I didn’t do the cinematography or the post-production.
 
-### Porsche: Match the Hu-fu
+### Porsche: Life Is Short, Days Are Long
 
-https://xyxyspace.github.io/work/porsche-hufu/
+https://xyxyspace.github.io/work/porsche-life-is-short/
 
-Porsche, 2022 · Interactive, Branding & graphics · China
+Porsche, 2022 · Campaigns & outdoor, Film & TVC · China
 
-Macan means tiger, and 2022 was the Year of the Tiger. A good excuse to bring back the hu-fu, a bronze tiger in two halves: in ancient China, you matched them to command an army. We turned it into a game and a New Year gift box. Match the halves, unlock your fortune.
+How do you make summer more summer? Stretch it. Moments pulled into long lines, until a short season feels long. On billboards, and in film.
 
-What I did: Came up with the idea and how the game works, led the art direction, and designed the New Year gift box.
-
-What happened: 2.5 times the interactions of the year before.
-
-### Signal × VicHealth: Happiness
-
-https://xyxyspace.github.io/work/happiness/
-
-Signal × VicHealth, 2020 · Film & TVC · Australia
-
-What could a gender equal future look like? A short film made in three days, screened at Signal and Bunjil Place Plaza until 2022.
-
-What I did: Conceived, directed and edited. My first time directing.
-
-With filmmakers Kate Lefoe and Hannah Moore.
-
-### Type Instrument
-
-https://xyxyspace.github.io/work/type-instrument/
-
-A letter you can hear, 2026 · Interactive · International
-
-I wanted to give my friends songs, so I made a letter you can play. As you type, your words turn into music. Every pause leaves a little space, and even the words you delete leave a trace. Your friend hears it first, and reads it at the end.
-
-What I did: Concept, interaction design and development.
-
-Built with Codex.
-
-### Air Swimming
-
-https://xyxyspace.github.io/work/air-swimming/
-
-Put your head in the water, 2026 · Interactive · International
-
-“Put your head in the water,” someone told me on the ferry to Geelong. I couldn’t swim yet, so I made a sea on land. Step in front of your camera and you’re in: when you move, the swimmer on screen moves too. You don’t have to look good. Just swim, any way you like.
-
-What I did: Concept, motion interaction design and development.
-
-Also inspired by BTS’s “SWIM”. Built with Claude.
-
-Since then: I learned to swim in 2026. For real, in water.
+What I did: Art direction and copywriting, including my first line in English.
 
 ### Infinix: HOT 60 Series
 
@@ -268,39 +281,27 @@ What I did: Art direction. Made as a social module any market could pick up and 
 
 Produced by an external studio.
 
-### Porsche: Life Is Short, Days Are Long
+### RMIT University: Snatches
 
-https://xyxyspace.github.io/work/porsche-life-is-short/
+https://xyxyspace.github.io/work/rmit-snatches/
 
-Porsche, 2022 · Campaigns & outdoor, Film & TVC · China
+RMIT, 2020 · Branding & graphics · Australia
 
-How do you make summer more summer? Stretch it. Moments pulled into long lines, until a short season feels long. On billboards, and in film.
+When RMIT’s night of short works moved online in 2020, a keyboard felt like the right stage. Each key is a little story from a year spent behind screens. Yes, toilet paper too.
 
-What I did: Art direction and copywriting, including my first line in English.
+What I did: Idea and illustration, for the poster, social media and the T-shirt.
 
-### Liene: Stick, Explore, Welcome to NYU
+### RMIT Design Archives: Save Spaceship Earth
 
-https://xyxyspace.github.io/work/liene-nyu/
+https://xyxyspace.github.io/work/save-spaceship-earth/
 
-Liene, 2026 · Campaigns & outdoor, Branding & graphics · United States
+Exhibition, RMIT Design Archives, 2018 · Interactive · Australia
 
-A real booth on campus, built around a free NYU map and a sticker kit. Students made theirs on the spot, the printer showed off live, and everybody got lost a little less.
+In 1971, the Jigsaw Factory, an Australian design studio, turned big ideas into play for children. Our exhibition borrowed that spirit for the environment. The problem feels too big, so we made it something you can sit down at, touch and talk about.
 
-What I did: Led creative direction and delivered every key visual, from the booth’s signage to maps, stickers and social.
+What I did: Helped shape the overall idea, and worked with the installation teams on direction and planning. The dinner table started with my concept.
 
-What happened: 62.6K Instagram impressions from four posts, 2.5 times the estimate.
-
-### Outdoors A to Z
-
-https://xyxyspace.github.io/work/outdoors-a-to-z/
-
-Travel zine, 2018 · Books & zines · Australia
-
-Four days outdoors, by someone who isn’t sporty.
-
-What I did: Writing, drawing and layout. Printed and handmade.
-
-Sold at the Melbourne Art Book Fair.
+Curated by students of RMIT’s Master of Communication Design, with the RMIT Design Archives.
 
 ### Fly-line Bangs (Porsche, concept)
 
@@ -323,6 +324,42 @@ Two very different briefs, one way in: turn an idea into a small world people ca
 What I did: Illustration and layout.
 
 IKEA was a pitch by the team at Wieden+Kennedy Shanghai.
+
+### Ellie Slide (Brand identity, proposal)
+
+https://xyxyspace.github.io/work/ellie-slide/
+
+Brand identity, proposal, 2023 · Branding & graphics
+
+People in Xinyang, China, share a childhood memory: an elephant slide. I redrew it in pixels, as a brand for the local community. Old memory, new things to do with it: a mug, an event, or a real slide again.
+
+What I did: Brand strategy, identity and guidelines.
+
+This was a proposal. It didn’t go further.
+
+### Outdoors A to Z
+
+https://xyxyspace.github.io/work/outdoors-a-to-z/
+
+Travel zine, 2018 · Books & zines · Australia
+
+Four days outdoors, by someone who isn’t sporty.
+
+What I did: Writing, drawing and layout. Printed and handmade.
+
+Sold at the Melbourne Art Book Fair.
+
+### Liene: Stick, Explore, Welcome to NYU
+
+https://xyxyspace.github.io/work/liene-nyu/
+
+Liene, 2026 · Campaigns & outdoor, Branding & graphics · United States
+
+A real booth on campus, built around a free NYU map and a sticker kit. Students made theirs on the spot, the printer showed off live, and everybody got lost a little less.
+
+What I did: Led creative direction and delivered every key visual, from the booth’s signage to maps, stickers and social.
+
+What happened: 62.6K Instagram impressions from four posts, 2.5 times the estimate.
 
 ### My Journey to the Centre of Google Earth
 

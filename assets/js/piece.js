@@ -12,6 +12,13 @@
     });
   }
 
+  // films on YouTube: our own picture first, the player on the click
+  rail.querySelectorAll('[data-youtube]').forEach(function(a){ a.addEventListener('click', function(e){
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); var f = document.createElement('iframe');
+    f.title = a.getAttribute('aria-label').replace('Play: ', ''); f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.youtube + '?rel=0&playsinline=1&autoplay=1'; a.parentNode.style.background = '#000'; setTimeout(function(){ a.replaceWith(f); f.focus(); });
+  }); });
+
   // opened from the homepage, then refreshed: Back only changes the address, so load what belongs there
   var here = location.pathname; addEventListener('popstate', function(){ if (location.pathname !== here) location.reload(); });
 

@@ -46,7 +46,7 @@
       </div>
       <div class="info more">
         <p>I’m <a href="../../about.html">Xiangyi Xu (xyxy)</a>, an art director and creative based in Melbourne, Australia.</p>
-        <div><p class="did"><b>More dots</b></p><ul><li><a href="../../work/outdoors-a-to-z/">Outdoors A to Z</a>, Travel zine</li><li><a href="../../work/google-earth-book/">My Journey to the Centre of Google Earth</a>, Book</li><li><a href="../../work/rehearsal/">Rehearsal</a></li></ul></div>
+        <div><p class="did"><b>More dots</b></p><ul><li><a href="../../work/save-spaceship-earth/">Save Spaceship Earth</a>, Exhibition, RMIT Design Archives</li><li><a href="../../work/outdoors-a-to-z/">Outdoors A to Z</a>, Travel zine</li><li><a href="../../work/google-earth-book/">My Journey to the Centre of Google Earth</a>, Book</li></ul></div>
         <div class="links"><a href="../../">All work</a></div>
       </div>
     </main>
@@ -56,8 +56,20 @@
     </footer>
     <script>document.querySelector('.end i').textContent = new Date().getFullYear();</script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="381bd3f5-bea6-4dea-b470-ad520d4a5eb7" data-domains="xyxyspace.github.io" data-do-not-track="true" data-exclude-hash="true" data-before-send="xyClean"></script>
-    <script>function xyClean(type, p){ if (p && /^\//.test(p.referrer || '')) p.referrer = p.referrer.split('?')[0]; return p; }
-    document.addEventListener('click', function(e){ var a = e.target.closest('a[target=_blank], a[href^="mailto:"]'); if (a && window.umami) umami.track('link', { to: /^mailto:/.test(a.href) ? 'email' : a.href.split(/[?#]/)[0] }); });</script>
+    <script>
+      // what is sent: page views and clicks on links that lead away. Closing a project is not a new visit to the homepage
+      var xySeen = false;
+      function xyClean(type, p){
+        if (!p) return p; if (/^\//.test(p.referrer || '')) p.referrer = p.referrer.split('?')[0];
+        if (type === 'event' && !p.name){ var home = new URL(p.url, location.href).pathname === '/'; if (home && xySeen) return; xySeen = true; }
+        return p;
+      }
+      document.addEventListener('click', function(e){
+        var a = e.target.closest('a[target=_blank], a[href^="mailto:"], a[href*="type_instrument.html"], a[href*="swim.html"]'); if (!a || !window.umami) return;
+        var to = a.href.split(/[?#]/)[0], play = /(type_instrument|swim)\.html$/.test(to);
+        umami.track(play ? 'try' : 'link', { to: /^mailto:/.test(to) ? 'email' : to });
+      });
+    </script>
     <script src="../../assets/js/piece.js"></script>
   </body>
 </html>

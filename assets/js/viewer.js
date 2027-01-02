@@ -45,7 +45,7 @@ window.XYViewer = function(projects, hooks){
     $('.result b').textContent = p.resultTitle || 'What happened'; $('.result span').textContent = p.result || ''; $('.result').hidden = !p.result;
     $('.award').textContent = p.note || ''; $('.award').hidden = !p.note;
     $('.did span').textContent = p.did || ''; $('.did').hidden = !p.did; $('.by').textContent = p.by || ''; $('.by').hidden = !p.by; $('.tip').textContent = p.tip || ''; $('.tip').hidden = !p.tip;
-    var links = p.links || [];
+    var links = (p.links || []).concat(p.media.filter(function(m){ return m.youtube; }).map(function(m){ return ['Watch on YouTube', 'https://www.youtube.com/watch?v=' + m.youtube]; }));
     $('.links').replaceChildren.apply($('.links'), links.map(function(l){ var a = make('a', '', l[0]); a.href = l[1];
       if (/^https/.test(l[1])){ a.target = '_blank'; a.rel = 'noopener'; a.append(' ↗'); }
       var other = l[1][0] === '#' && projects.filter(function(x){ return x.id === l[1].slice(1); })[0];

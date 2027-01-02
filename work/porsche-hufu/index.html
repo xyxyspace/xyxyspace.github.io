@@ -30,19 +30,19 @@
     <main class="work">
       <p class="wrap dots">I connect the dots between <span>a German sports car</span> and <span>Chinese New Year</span>.</p>
       <div class="bar"><h1>Match the Hu-fu</h1><span class="what">Porsche, 2022</span></div>
-      <div class="rail" tabindex="0" role="group" aria-label="Project pictures. Drag, scroll or use the arrow keys.">
-        <figure class="item" style="--r:1.5513;--nh:818px"><img src="../../assets/img/tiger-0.jpg" width="1269" height="818" alt="The original: a bronze hu-fu"></figure>
+      <div class="rail caps" tabindex="0" role="group" aria-label="Project pictures. Drag, scroll or use the arrow keys.">
+        <figure class="item" style="--r:1.7778;--nh:1080px"><img src="../../assets/img/tiger-4.jpg" width="1920" height="1080" alt="Two illustrated tigers, each leaping over a Porsche Macan"></figure>
+        <figure class="item" style="--r:1.5513;--k:0.6;--nh:818px"><img src="../../assets/img/tiger-0.jpg" width="1269" height="818" alt="A real hu-fu: a bronze tiger with gold characters along its back"><figcaption>Reference: a real hu-fu</figcaption></figure>
         <figure class="item" style="--r:1.3333;--nh:720px"><video src="../../assets/cases/macan-loop.mp4" aria-label="The game on a phone" playsinline controls preload="metadata" muted loop data-loop><a href="../../assets/cases/macan-loop.mp4">The game on a phone</a></video></figure>
         <figure class="item" style="--r:1.7778;--nh:1080px"><img src="../../assets/img/tiger-1.jpg" width="1920" height="1080" alt="Game screens" loading="lazy"></figure>
         <figure class="item" style="--r:1.7778;--nh:1080px"><img src="../../assets/img/tiger-2.jpg" width="1920" height="1080" alt="Six tiger cards" loading="lazy"></figure>
-        <figure class="item" style="--r:1.7778;--nh:1080px"><img src="../../assets/img/tiger-4.jpg" width="1920" height="1080" alt="Tiger illustrations" loading="lazy"></figure>
         <figure class="item" style="--r:1.7778;--nh:1080px"><img src="../../assets/img/tiger-3.jpg" width="1920" height="1080" alt="New Year gift box" loading="lazy"></figure>
       </div>
       <div class="progress" aria-hidden="true" hidden><i></i></div>
       <div class="info">
         <div><p>Macan means tiger, and 2022 was the Year of the Tiger. A good excuse to bring back the hu-fu, a bronze tiger in two halves: in ancient China, you matched them to command an army. We turned it into a game and a New Year gift box. Match the halves, unlock your fortune.</p><p class="result"><b>What happened</b> 2.5 times the interactions of the year before.</p></div>
         <div><p class="did"><b>What I did</b> Came up with the idea and how the game works, led the art direction, and designed the New Year gift box.</p></div>
-        <div class="links"><span class="by">Interactive, Branding &amp; graphics, China</span></div>
+        <div class="links"><a href="https://en.wikipedia.org/wiki/Tiger_tally" target="_blank" rel="noopener">What is a hu-fu? ↗</a><span class="by">Interactive, Branding &amp; graphics, China</span></div>
       </div>
       <div class="info more">
         <p>I’m <a href="../../about.html">Xiangyi Xu (xyxy)</a>, an art director and creative based in Melbourne, Australia.</p>
@@ -56,8 +56,20 @@
     </footer>
     <script>document.querySelector('.end i').textContent = new Date().getFullYear();</script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="381bd3f5-bea6-4dea-b470-ad520d4a5eb7" data-domains="xyxyspace.github.io" data-do-not-track="true" data-exclude-hash="true" data-before-send="xyClean"></script>
-    <script>function xyClean(type, p){ if (p && /^\//.test(p.referrer || '')) p.referrer = p.referrer.split('?')[0]; return p; }
-    document.addEventListener('click', function(e){ var a = e.target.closest('a[target=_blank], a[href^="mailto:"]'); if (a && window.umami) umami.track('link', { to: /^mailto:/.test(a.href) ? 'email' : a.href.split(/[?#]/)[0] }); });</script>
+    <script>
+      // what is sent: page views and clicks on links that lead away. Closing a project is not a new visit to the homepage
+      var xySeen = false;
+      function xyClean(type, p){
+        if (!p) return p; if (/^\//.test(p.referrer || '')) p.referrer = p.referrer.split('?')[0];
+        if (type === 'event' && !p.name){ var home = new URL(p.url, location.href).pathname === '/'; if (home && xySeen) return; xySeen = true; }
+        return p;
+      }
+      document.addEventListener('click', function(e){
+        var a = e.target.closest('a[target=_blank], a[href^="mailto:"], a[href*="type_instrument.html"], a[href*="swim.html"]'); if (!a || !window.umami) return;
+        var to = a.href.split(/[?#]/)[0], play = /(type_instrument|swim)\.html$/.test(to);
+        umami.track(play ? 'try' : 'link', { to: /^mailto:/.test(to) ? 'email' : to });
+      });
+    </script>
     <script src="../../assets/js/piece.js"></script>
   </body>
 </html>

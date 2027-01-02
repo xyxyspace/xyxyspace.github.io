@@ -20,6 +20,7 @@ export const profile = [
 
 // Dates as in the CV of March 2026. La Trobe is kept simple here on purpose; the CV says Senior Creative
 export const experience = [
+  ['xyxy', 'Creative', '2025 to now', 'Project-based work with international brands and agency partners, including campaigns across markets, and helping brands reach new audiences in the US and beyond.'],
   ['La Trobe University, Melbourne', 'Creative (casual)', '2025 to now'],
   ['Transsion / Infinix, Shanghai and Africa', 'Graphic Design Manager', '2024 to 2025'],
   ['Saatchi & Saatchi Shanghai', 'Art Director', '2021 to 2024'],
@@ -44,21 +45,23 @@ export const needs = [
     { text: 'A creative idea, a visual direction, or both.', cases: ['latrobe-campus', 'summer', 'evoto'] },
     { text: 'The story behind a campaign, a product launch or a film.', cases: ['yifei', 'evoto'] },
     { text: 'Art direction, and the words to go with it.', cases: ['yifei', 'summer'] },
+    { text: 'A short film, from the idea to the edit.', cases: ['happiness', 'moon'] },
     { text: 'An idea for a pitch.', cases: ['vivo'] },
   ] },
   { title: 'New audiences and markets', list: [
     { text: 'A local idea for a global brand.', cases: ['hufu', 'yifei'] },
     { text: 'A campaign that works across markets and languages.', cases: ['infinix', 'latrobe-short'] },
-    { text: 'A way to reach people who don’t know you yet.', cases: ['liene', 'latrobe-students'] },
+    { text: 'A way to reach people who don’t know you yet.', cases: ['evoto', 'latrobe-students'] },
   ] },
   { title: 'Interactive and creative technology', list: [
     { text: 'A campaign people can play with.', cases: ['vans', 'hufu'] },
+    { text: 'An exhibition people can take part in.', cases: ['spaceship'] },
     { text: 'An AI idea, turned into a working prototype.', cases: ['rehearsal'] },
     { text: 'Learning that feels like play.', cases: ['rehearsal'] },
     { text: 'A playful digital experience, designed and coded.', cases: ['type-instrument', 'air-swimming', 'about'] },
   ] },
   { title: 'Branding, illustration and print', list: [
-    { text: 'A brand identity, from the logo to the whole system.', cases: ['chadan', 'goat-farm'] },
+    { text: 'A brand identity, from the logo to the whole system.', cases: ['chadan', 'goat-farm', 'ellie'] },
     { text: 'Characters and illustration with a bit of humour.', cases: ['goat-farm', 'snatches', 'drawn-in'] },
     { text: 'Social stories, made for the phone.', cases: ['keep-scrolling'] },
     { text: 'A story told through illustration, a book or an unexpected format.', cases: ['days-before', 'outdoors', 'google-earth'] },

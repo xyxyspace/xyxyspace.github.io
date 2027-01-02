@@ -16,7 +16,7 @@ const write = (f, s) => { mkdirSync(dirname(join(ROOT, f)), { recursive: true })
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cap = s => s[0].toUpperCase() + s.slice(1), full = p => encodeURI(origin + p);
 const out = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-const byId = id => projects.find(p => p.id === id), workPath = p => `work/${p.slug}/`;
+const byYoutube = y => projects.find(p => p.media.some(m => m.youtube === y)), byId = id => projects.find(p => p.id === id), workPath = p => `work/${p.slug}/`;
 const place = p => p.where && p.where !== 'Everywhere else' ? p.where : p.where ? 'International' : '';
 // `client` doubles as "what it is" when there was no client
 const client = p => p.personal || p.concept || (p.own && !p.org) ? '' : p.org || p.client || '';
@@ -86,8 +86,20 @@ function head({ title, desc, path, image = 'assets/share/xyxy.png', og = 'websit
 // visitor numbers, with Umami: only when site.stats has an id. Never on the letter or the camera pages, they don't use this footer
 const counter = !site.stats || PREVIEW ? '' : `
     <script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(site.stats)}" data-domains="${new URL(origin).hostname}" data-do-not-track="true" data-exclude-hash="true" data-before-send="xyClean"></script>
-    <script>function xyClean(type, p){ if (p && /^\\//.test(p.referrer || '')) p.referrer = p.referrer.split('?')[0]; return p; }
-    document.addEventListener('click', function(e){ var a = e.target.closest('a[target=_blank], a[href^="mailto:"]'); if (a && window.umami) umami.track('link', { to: /^mailto:/.test(a.href) ? 'email' : a.href.split(/[?#]/)[0] }); });</script>`;
+    <script>
+      // what is sent: page views and clicks on links that lead away. Closing a project is not a new visit to the homepage
+      var xySeen = false;
+      function xyClean(type, p){
+        if (!p) return p; if (/^\\//.test(p.referrer || '')) p.referrer = p.referrer.split('?')[0];
+        if (type === 'event' && !p.name){ var home = new URL(p.url, location.href).pathname === '/'; if (home && xySeen) return; xySeen = true; }
+        return p;
+      }
+      document.addEventListener('click', function(e){
+        var a = e.target.closest('a[target=_blank], a[href^="mailto:"], a[href*="type_instrument.html"], a[href*="swim.html"]'); if (!a || !window.umami) return;
+        var to = a.href.split(/[?#]/)[0], play = /(type_instrument|swim)\\.html$/.test(to);
+        umami.track(play ? 'try' : 'link', { to: /^mailto:/.test(to) ? 'email' : to });
+      });
+    </script>`;
 const footer = up => `<footer class="end wrap">
       <span>© <i>${new Date().getFullYear()}</i> xyxy and her space</span>
       <nav aria-label="Elsewhere">${out(person.linkedin, 'At work, on LinkedIn')}${out(person.instagram, 'After work, on Instagram')}<a href="${up}for-ai/${END}">For AI</a></nav>
@@ -122,7 +134,8 @@ function item(m, i, up) {
   let style = `--r:${+r.toFixed(4)}`, cls = 'item', inner; if (m.size) style += `;--k:${m.size}`;
   if (m.stack) inner = `<div class="stack">${m.stack.map(s => img(s, up, late)).join('')}</div>`;
   else if (m.flip) inner = `<img src="${up}${m.flip[0]}" width="${m.w}" height="${m.h}" alt="${esc(m.alt)}" data-flip="${esc(m.flip.map(f => up + f).join(' '))}" data-ms="${m.ms || 1300}">`;
-  else if (m.youtube) { cls += ' film'; style += `;background-image:url(https://i.ytimg.com/vi/${m.youtube}/hqdefault.jpg)`; inner = `<iframe src="https://www.youtube-nocookie.com/embed/${m.youtube}?rel=0&amp;playsinline=1" title="${esc(m.alt)}" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`; }
+  else if (m.youtube) { cls += ' film'; const c = byYoutube(m.youtube).cover[0];   // our own picture first. YouTube loads on the click, as it sometimes refuses to (see piece.js)
+    inner = `<a class="play" href="https://www.youtube.com/watch?v=${m.youtube}" data-youtube="${m.youtube}" target="_blank" rel="noopener" aria-label="Play: ${esc(m.alt)}"><img src="${up}${c.poster || c.src}" alt=""><span aria-hidden="true">Play</span></a>`; }
   else if (m.video) { if (m.loop) style += `;--nh:${m.h}px`; else cls += ' film';
     inner = `<video src="${up}${esc(m.video)}" aria-label="${esc(m.alt)}"${m.poster ? ` poster="${up}${esc(m.poster)}"` : ''} playsinline controls preload="metadata"${m.loop ? ' muted loop data-loop' : ''}><a href="${up}${esc(m.video)}">${esc(m.alt)}</a></video>`; }
   else { style += `;--nh:${m.h}px`; inner = img(m, up, late); }
@@ -182,7 +195,7 @@ function forAI() {
 ${row('Who I am', site.intro.map(t => `<p>${esc(t)}</p>`).join(''))}
 ${row('What I can help you with', needs.map(g => `<h3>${esc(g.title)}</h3>` + g.list.map(n => `<p>${esc(n.text)}</p>` + cases(n.cases)).join('')).join(''))}
 ${row('Why me', site.reasons.map(n => `<p>${esc(n.text)}</p>` + (n.cases ? list([...n.cases.map(id => linkTo(byId(id), up)), ...(n.award ? [out(site.award.url, 'The award, on Devpost ↗')] : [])]) : '')).join(''))}
-${row('Where I’ve worked', table(null, site.experience.map(r => r.map(esc))))}
+${row('Where I’ve worked', table(null, site.experience.map(([o, r, y, about]) => [esc(o) + (about ? `<small>${esc(about)}</small>` : ''), esc(r), esc(y)])))}
 ${row('What I studied', table(null, site.education.map(([u, w, d]) => [esc(d), esc(`${u}, ${w}`)])))}
 ${row('All my work', table(null, all.map(p => [linkTo(p, up), esc(p.type.join(', ')), esc(p.when || p.year || '')])))}
 ${row('Say hi', `<p>${esc(site.open)}</p><p><a href="mailto:${person.email}">Drop me an email</a>, or find me on ${out(person.linkedin, 'LinkedIn')}. Or start with a <a href="${up}contact.html">high five</a>.</p>`)}${site.stats ? '\n' + row('Privacy', '<p>This site counts visits with Umami: which pages are opened, which links are clicked, and where visitors come from. No cookies, no names. Your letters and your camera are never part of it.</p>') : ''}
@@ -239,7 +252,7 @@ ${groups.map(([t, f]) => `## ${t}\n\n${projects.filter(f).map(p => `- ${md(name(
 write('llms-full.txt', `${intro}
 ## Experience
 
-${site.experience.map(([o, r, y]) => `- ${r}, ${o}, ${y}`).join('\n')}
+${site.experience.map(([o, r, y, about]) => `- ${r}, ${o}, ${y}${about ? `. ${about}` : ''}`).join('\n')}
 
 ## Education
 

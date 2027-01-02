@@ -82,7 +82,7 @@
   column('Order', [['', 'My favourites first'], ['new', 'Newest first']], function(x){ return byYear === !!x; }, function(){ return true; }, function(x){ byYear = !!x; });
   function arrange(){
     rows = ALL.filter(function(p){ return fits(p, type, where); });
-    if (byYear) rows.sort(function(a, b){ return b.year - a.year; });
+    if (byYear) rows.sort(function(a, b){ return (b.year || 0) - (a.year || 0); });
     var plain = !type && !where && !byYear;
     grid.classList.toggle('sorted', !plain); held = false;
     grid.replaceChildren.apply(grid, rows.map(function(p){ return p.card; }));

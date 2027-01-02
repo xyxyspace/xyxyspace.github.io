@@ -44,7 +44,7 @@ export const needs = [
   ] },
   { title: 'New audiences and markets', list: [
     { text: 'A local idea for a global brand.', cases: ['hufu', 'yifei'] },
-    { text: 'A campaign that works across markets and languages.', cases: ['infinix'] },
+    { text: 'A campaign that works across markets and languages.', cases: ['infinix', 'latrobe-short'] },
     { text: 'A way to reach people who don’t know you yet.', cases: ['liene', 'latrobe-students'] },
   ] },
   { title: 'Interactive and creative technology', list: [
@@ -53,7 +53,8 @@ export const needs = [
     { text: 'Learning that feels like play.', cases: ['rehearsal'] },
     { text: 'A playful digital experience, designed and coded.', cases: ['type-instrument', 'air-swimming', 'about'] },
   ] },
-  { title: 'Illustration and print', list: [
+  { title: 'Branding, illustration and print', list: [
+    { text: 'A brand identity, from the logo to the characters.', cases: ['goat-farm', 'chadan'] },
     { text: 'A story told through illustration, a book or an unexpected format.', cases: ['days-before', 'outdoors', 'google-earth'] },
   ] },
 ];

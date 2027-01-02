@@ -19,7 +19,7 @@ const out = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopene
 const byId = id => projects.find(p => p.id === id), workPath = p => `work/${p.slug}/`;
 const place = p => p.where && p.where !== 'Everywhere else' ? p.where : p.where ? 'International' : '';
 // `client` doubles as "what it is" when there was no client
-const client = p => p.own || p.personal || p.concept ? '' : p.org || p.client || '';
+const client = p => p.personal || p.concept || (p.own && !p.org) ? '' : p.org || p.client || '';
 const what = p => [p.client, p.city, p.year].filter(Boolean).join(', ');
 
 // ---- stop on mistakes that would publish something broken
@@ -130,7 +130,7 @@ function related(p) {
 function shorten(s, max) { if (s.length <= max) return s; const cut = s.slice(0, max), end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? ')); return end > max * .4 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…'; }
 function projectPage(p) {
   const up = '../../', url = workPath(p);
-  const title = `${p.title}${client(p) ? ', ' + client(p) : ''} · Xiangyi Xu (xyxy)`, desc = shorten(p.about, 165);
+  const title = `${p.title}${client(p) && client(p) !== p.title ? ', ' + client(p) : ''} · Xiangyi Xu (xyxy)`, desc = shorten(p.about, 165);
   const links = (p.links || []).map(([t, h]) => h[0] === '#' ? `<a href="${up}${workPath(byId(h.slice(1)))}${END}">${esc(t)}</a>` : out(/^https?:/.test(h) ? h : up + h, t + ' ↗'));
   p.media.filter(m => m.youtube).forEach(m => links.push(out(`https://www.youtube.com/watch?v=${m.youtube}`, 'Watch on YouTube ↗')));
   const facts = [...p.type, p.concept ? '' : place(p)].filter(Boolean).join(', ');
@@ -179,7 +179,7 @@ ${row('What I can help you with', needs.map(g => `<h3>${esc(g.title)}</h3>` + g.
 ${row('Why me', site.reasons.map(n => `<p>${esc(n.text)}</p>` + (n.cases ? list([...n.cases.map(id => linkTo(byId(id), up)), ...(n.award ? [out(site.award.url, 'The award, on Devpost ↗')] : [])]) : '')).join(''))}
 ${row('Where I’ve worked', table(null, site.experience.map(r => r.map(esc))))}
 ${row('What I studied', table(null, site.education.map(([u, w, d]) => [esc(d), esc(`${u}, ${w}`)])))}
-${row('All my work', table(null, all.map(p => [linkTo(p, up), esc(p.type.join(', ')), p.year])))}
+${row('All my work', table(null, all.map(p => [linkTo(p, up), esc(p.type.join(', ')), p.year || ''])))}
 ${row('Say hi', `<p>${esc(site.open)}</p><p><a href="mailto:${person.email}">Drop me an email</a>, or find me on ${out(person.linkedin, 'LinkedIn')}. Or start with a <a href="${up}contact.html">high five</a>.</p>`)}
     </main>`;
   return page(up, head({ ...site.forAI, data: [{ '@type': 'WebPage', url: full(site.forAI.path), name: site.forAI.title, about: { '@id': ME }, isPartOf: { '@id': SITE } }, wholeMe] }), body);
@@ -212,7 +212,7 @@ const urls = ['', 'about.html', 'contact.html', 'for-ai/', ...projects.map(workP
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${full(u)}</loc></url>`).join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /works-old.html\nDisallow: /works-grid.html\n\nSitemap: ${origin}sitemap.xml\n`);
 
-const md = (t, u) => `[${t}](${u})`, name = p => (client(p) ? client(p) + ': ' : '') + p.title + (p.concept ? ` (${p.client})` : '');
+const md = (t, u) => `[${t}](${u})`, name = p => (client(p) && client(p) !== p.title ? client(p) + ': ' : '') + p.title + (p.concept ? ` (${p.client})` : '');
 const groups = [['Brand and campaign work', p => client(p) && client(p) !== 'La Trobe University' && !p.type.includes('Interactive')], ['Education and culture', p => client(p) === 'La Trobe University'], ['Interactive and creative technology', p => p.type.includes('Interactive') && !p.type.includes('Books & zines')], ['Independent publishing and illustration', p => p.type.includes('Books & zines')], ['Concepts', p => p.concept]];
 const missed = projects.filter(p => groups.filter(g => g[1](p)).length !== 1); if (missed.length) throw Error('llms.txt: no single group for ' + missed.map(p => p.id));
 const intro = `# ${person.nick}: ${person.name}\n\n> ${site.profile[0]}\n\n${site.profile.slice(1).join('\n\n')}\n`;
@@ -223,7 +223,7 @@ write('llms.txt', `${intro}
 - ${md('About', full('about.html'))}: career in short, and five small games
 - ${md('Contact', full('contact.html'))}: email and social links
 
-${groups.map(([t, f]) => `## ${t}\n\n${projects.filter(f).map(p => `- ${md(name(p), full(workPath(p)))} (${p.year}): ${shorten(p.about, 230)}`).join('\n')}`).join('\n\n')}
+${groups.map(([t, f]) => `## ${t}\n\n${projects.filter(f).map(p => `- ${md(name(p), full(workPath(p)))}${p.year ? ` (${p.year})` : ''}: ${shorten(p.about, 230)}`).join('\n')}`).join('\n\n')}
 
 ## Elsewhere
 

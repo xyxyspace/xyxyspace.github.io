@@ -40,7 +40,7 @@ window.XYViewer = function(projects, hooks){
     stopTurning();
     rail.replaceChildren.apply(rail, p.media.map(function(m, i){ return item(m, i, clicked); }));
     rail.classList.toggle('one', p.media.length === 1); rail.classList.toggle('little', !!p.small); rail.classList.toggle('caps', p.media.some(function(m){ return m.cap; })); rail.scrollLeft = 0;
-    $('h2').textContent = p.title; $('.what').textContent = [p.client, p.city, p.year].filter(Boolean).join(', ');
+    $('h2').textContent = p.title; $('.what').textContent = [p.client, p.city, p.when || p.year].filter(Boolean).join(', ');
     $('.about').textContent = p.about || ''; $('.about').hidden = !p.about;
     $('.result b').textContent = p.resultTitle || 'What happened'; $('.result span').textContent = p.result || ''; $('.result').hidden = !p.result;
     $('.award').textContent = p.note || ''; $('.award').hidden = !p.note;

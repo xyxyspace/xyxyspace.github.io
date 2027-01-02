@@ -32,7 +32,7 @@ https://xyxyspace.github.io/work/rehearsal/
 
 2025 · Interactive · International
 
-Drop Pegman anywhere on Google Maps and talk to an AI local, in 37 languages. It started in Cairo, where I said “good morning” in Arabic about 800 times. A safe place to mess up before you do it for real.
+Pick anywhere on Google Maps and practise a real conversation with an AI local before you go, in 37 languages. It started in Cairo, where saying “good morning” in Arabic only got me so far. A safe space to get things wrong before you do it for real.
 
 What I did: Concept, product design and development, on my own.
 
@@ -40,7 +40,7 @@ Built with Gemini and Google AI Studio.
 
 Winner · Best of AI Studio, Cloud Run Hackathon
 
-### La Trobe University: 18,707 Steps
+### La Trobe University: Steps Do the Talking
 
 https://xyxyspace.github.io/work/la-trobe-18707-steps/
 
@@ -60,7 +60,7 @@ https://xyxyspace.github.io/work/evoto-launch-film/
 
 Evoto, 2026 · Film & TVC · United States
 
-A launch film for photographers, made with photographers. Because saving time shouldn’t mean lowering your standards. Premiered at Evoto’s product launch.
+A launch film for photographers, made with photographers. They’d love to spend less time retouching, but it’s still their name on the photo. So the promise is simple: saving time shouldn’t mean lowering your standards. Premiered at Evoto’s product launch.
 
 What I did: Art direction and copywriting, from concept to delivery in two weeks.
 
@@ -80,15 +80,19 @@ The website is an archive now, no longer updated.
 
 Since then: Another Chinese international student found it useful, and translated it for their own WeChat account.
 
-### Porsche: Yifei Ye: Dreamers. On.
+### ChaDan Land
 
-https://xyxyspace.github.io/work/porsche-yifei-ye/
+https://xyxyspace.github.io/work/chadan-land/
 
-Porsche, 2023 · Film & TVC · China
+Brand identity, 2026 · Branding & graphics · China
 
-One global campaign. Each market told a story about chasing a dream. In China, ours was about racing driver Yifei Ye, at a race most people there hardly knew. So instead of talking about dreams, I started with plain curiosity. Le Mans is 24 hours long. What do you think about for 24 hours?
+ChaDan is a career community in China, built around real conversations about work. With more classes, content and events, it needed a brand that could hold them all together. I turned the C and the D into two faces in conversation. Taken apart, they become a system that frames people, stories and ideas.
 
-What I did: Developed the concept, wrote the script and led the art direction. Refined the wording with our copywriter. The new concept was approved in one round.
+What I did: Logo, brand guidelines, event poster and newspaper.
+
+Event photos by Plug and Play China.
+
+Now: Rolling out across ChaDan’s online channels and events.
 
 ### La Trobe University: Picture Your Future
 
@@ -102,6 +106,26 @@ What I did: Concept and art direction of the key visuals.
 
 This is my creative draft. It was then shot for real, with the final design by the design team.
 
+### Porsche: Yifei Ye: Dreamers. On.
+
+https://xyxyspace.github.io/work/porsche-yifei-ye/
+
+Porsche, 2023 · Film & TVC · China
+
+One global campaign. Each market told a story about chasing a dream. In China, ours was about racing driver Yifei Ye. Not everyone follows endurance racing, so I started with a question anyone would ask. Le Mans is 24 hours long. What do you think about for 24 hours?
+
+What I did: Developed the concept, wrote the script and led the art direction. Refined the wording with our copywriter. The new concept was approved in one round.
+
+### RMIT University: Snatches
+
+https://xyxyspace.github.io/work/rmit-snatches/
+
+RMIT, 2020 · Branding & graphics · Australia
+
+When RMIT’s night of short works moved online in 2020, a keyboard felt like the right stage. Each key is a little story from a year spent behind screens. Yes, toilet paper too.
+
+What I did: Idea and illustration, for the poster, social media and the T-shirt.
+
 ### Xiangyi and Her Window
 
 https://xyxyspace.github.io/work/xiangyi-and-her-window/
@@ -110,7 +134,7 @@ Book, Melbourne, 2017 · Books & zines
 
 Where I lived as a student in Melbourne. A small book about how a place shapes you, and how you learn to live in it.
 
-What I did: Everything.
+What I did: Writing, pictures, editing, layout and making the book.
 
 ### Xiangyi and 2501
 
@@ -120,9 +144,9 @@ Book, Shanghai, 2022 · Books & zines
 
 My first home in Shanghai, after moving back from Melbourne. Same question, new room.
 
-What I did: Everything.
+What I did: Writing, pictures, editing and layout.
 
-### Vans: Check, Double Check
+### Vans: Checkerboard Memory Game
 
 https://xyxyspace.github.io/work/vans-family/
 
@@ -134,13 +158,37 @@ What I did: Led the look and designed the UI/UX. Came up with the chat sticker i
 
 All illustrations drawn by the external illustrator.
 
+### vivo: Empower Every Perspective
+
+https://xyxyspace.github.io/work/vivo-empower-every-perspective/
+
+vivo, 2022 · Campaigns & outdoor · International
+
+Every camera campaign promises a better picture. What if the best picture of a concert belonged to everyone? For vivo’s X70 Pro+, we proposed a film made from everybody’s view of the same night, from backstage to the street outside. Tag vivo on Instagram, and your view joins the story. Made for Europe and Southeast Asia.
+
+What I did: Idea and art direction.
+
+Words with our copywriter.
+
+What happened: We won the pitch. The film was never shot, so this is a concept demo, rebuilt from our deck with reference photos.
+
+### Porsche: Keep Scrolling
+
+https://xyxyspace.github.io/work/porsche-keep-scrolling/
+
+Porsche, 2021 · Branding & graphics · China
+
+WeChat stories are read one thumb at a time, so I let the scroll tell the story. Three of them for Porsche: the Moby Dick, a famous Le Mans race car, an April Fools’ Day teaser for the Taycan, and the GTS range.
+
+What I did: Design, layout and animation, from the first frame to the last scroll.
+
 ### Mietropolis Farm
 
 https://xyxyspace.github.io/work/mietropolis-farm/
 
 Brand identity, 2025 · Branding & graphics · China
 
-A brand for a farm of little black goats, planned as a weekend getaway for families, with a café and its own goat’s milk. I turned three goats into characters for kids to love and for visitors to take photos with. They carry the whole brand, from the logo to the coffee cup.
+A farm of little black goats, planned as a weekend getaway for families. Instead of putting a goat on the logo and stopping there, I turned three of them into the brand’s own cast. Each has a personality, and together they give the farm a voice, from the sign to the coffee cup.
 
 What I did: Logo, character design, illustration and brand guidelines.
 
@@ -152,11 +200,11 @@ https://xyxyspace.github.io/work/la-trobe-in-short/
 
 La Trobe University, 2025 · Campaigns & outdoor · International
 
-One campaign idea for international students, made to work in every market. Many of them choose a university by listening to people they know, so I turned the ad into a chat between friends. I designed it as a template: every market keeps the idea, and swaps in its own chat app and language. The version shown here is for China.
+Choosing a university often starts with a chat with someone you trust. So I made that chat the ad. It’s one template for international students everywhere: each market swaps in its own language and its own chat app, and the idea stays the same. The version shown here is for China.
 
 What I did: The original idea, the template and the art direction.
 
-What happened: La Trobe bought the idea for its international markets.
+What happened: Chosen by La Trobe for its international markets.
 
 ### Porsche: Match the Hu-fu
 
@@ -164,11 +212,11 @@ https://xyxyspace.github.io/work/porsche-hufu/
 
 Porsche, 2022 · Interactive, Branding & graphics · China
 
-A hu-fu is a bronze tiger in two halves. Match them and you command the army. Macan means tiger, and it was the Year of the Tiger, so we made it a game: match the halves, unlock your fortune.
+Macan means tiger, and 2022 was the Year of the Tiger. A good excuse to bring back the hu-fu, a bronze tiger in two halves: in ancient China, you matched them to command an army. We turned it into a game and a New Year gift box. Match the halves, unlock your fortune.
 
 What I did: Came up with the idea and how the game works, led the art direction, and designed the New Year gift box.
 
-What happened: 2.5 times the interactions of the year before. The client was so happy, they sent us a gift.
+What happened: 2.5 times the interactions of the year before.
 
 ### Signal × VicHealth: Happiness
 
@@ -176,7 +224,7 @@ https://xyxyspace.github.io/work/happiness/
 
 Signal × VicHealth, 2020 · Film & TVC · Australia
 
-What could a gender equal future look like? A short film made in three days. It got the loudest response at its premiere, and screened at Signal and Bunjil Place Plaza until 2022.
+What could a gender equal future look like? A short film made in three days, screened at Signal and Bunjil Place Plaza until 2022.
 
 What I did: Conceived, directed and edited. My first time directing.
 
@@ -188,7 +236,7 @@ https://xyxyspace.github.io/work/type-instrument/
 
 A letter you can hear, 2026 · Interactive · International
 
-I wanted to give my friends songs, so I made typing feel like playing the piano. Every keystroke becomes a chord. Every pause leaves a little space. Even the words you delete leave a trace. Your friend hears the song first, and sees the message at the end.
+I wanted to give my friends songs, so I made a letter you can play. As you type, your words turn into music. Every pause leaves a little space, and even the words you delete leave a trace. Your friend hears it first, and reads it at the end.
 
 What I did: Concept, interaction design and development.
 
@@ -200,13 +248,13 @@ https://xyxyspace.github.io/work/air-swimming/
 
 Put your head in the water, 2026 · Interactive · International
 
-I was learning how to relax. On the ferry to Geelong, I met some people who told me the secret: put your head in the water. It’s different, it’s totally different. But I couldn’t swim. So I made a sea on land. You don’t have to look good in it. Just swim, swim, swim, any way you like.
+“Put your head in the water,” someone told me on the ferry to Geelong. I couldn’t swim yet, so I made a sea on land. Step in front of your camera and you’re in: when you move, the swimmer on screen moves too. You don’t have to look good. Just swim, any way you like.
 
 What I did: Concept, motion interaction design and development.
 
 Also inspired by BTS’s “SWIM”. Built with Claude.
 
-Since then: I learned to swim this year. For real, in water.
+Since then: I learned to swim in 2026. For real, in water.
 
 ### Infinix: HOT 60 Series
 
@@ -230,54 +278,6 @@ How do you make summer more summer? Stretch it. Moments pulled into long lines, 
 
 What I did: Art direction and copywriting, including my first line in English.
 
-### vivo: Empower Every Perspective
-
-https://xyxyspace.github.io/work/vivo-empower-every-perspective/
-
-vivo, 2022 · Campaigns & outdoor · International
-
-Every phone brand talks about its camera. Our pitch for the X70 Pro+ was about the people holding it. At a concert, everyone takes a different photo, and no single one tells the whole story. Put them all together, and you feel like you were there. The idea follows one night from backstage to the street outside. Tag vivo on Instagram, and your photo becomes part of it. Made for Europe and Southeast Asia.
-
-What I did: Idea and art direction.
-
-Words with our copywriter. This was a pitch, so the film was never shot. The demo is rebuilt from our deck, with reference photos.
-
-What happened: We won the pitch.
-
-### RMIT University: Snatches
-
-https://xyxyspace.github.io/work/rmit-snatches/
-
-RMIT, 2020 · Branding & graphics · Australia
-
-Snatches is a night of short pieces made by RMIT students. In 2020 it moved online, like everything else. So the poster became a keyboard, and every key is a little story from that year. Yes, toilet paper too.
-
-What I did: Idea and illustration, for the poster, social media and the T-shirt.
-
-### ChaDan Land
-
-https://xyxyspace.github.io/work/chadan-land/
-
-Brand identity, 2026 · Branding & graphics · China
-
-ChaDan is an online community in China that helps people find the career path that suits them. As it grew, it needed a more professional look. I built the brand around two letters: the C and the D are two faces in conversation, and they also stand for career development. Taken apart, they frame videos, covers and posters.
-
-What I did: Logo, brand guidelines, event poster and newspaper.
-
-Event photos by Plug and Play China.
-
-Now: Rolling out across ChaDan’s online channels and events.
-
-### Porsche: Keep Scrolling
-
-https://xyxyspace.github.io/work/porsche-keep-scrolling/
-
-Porsche, 2021 · Branding & graphics · China
-
-Long-scroll stories for Porsche’s WeChat in China, designed to be read with one thumb. They cover the Moby Dick, a famous Le Mans race car, an April Fools’ Day teaser for the Taycan, and the GTS range. The motion makes you stop. The design keeps you going.
-
-What I did: Design, layout and animation, from the first frame to the last scroll.
-
 ### Liene: Stick, Explore, Welcome to NYU
 
 https://xyxyspace.github.io/work/liene-nyu/
@@ -298,6 +298,8 @@ Travel zine, 2018 · Books & zines · Australia
 
 Four days outdoors, by someone who isn’t sporty.
 
+What I did: Writing, drawing and layout, all by hand.
+
 Sold at the Melbourne Art Book Fair.
 
 ### Fly-line Bangs (Porsche, concept)
@@ -306,7 +308,7 @@ https://xyxyspace.github.io/work/porsche-fly-line-bangs/
 
 Porsche, concept, 2024 · Campaigns & outdoor
 
-In many markets, Porsche is a classic you inherit. In China, it’s a fashion icon first. So we took the famous line of the 911, from roof to tail, and turned it into a haircut, with Shanghai Fashion Week in mind.
+The 911 has a line everyone knows, from roof to tail. We turned it into a haircut, as a concept for Shanghai Fashion Week.
 
 What I did: Started the idea. Led concept, visual story and copy.
 
@@ -314,9 +316,9 @@ What I did: Started the idea. Led concept, visual story and copy.
 
 https://xyxyspace.github.io/work/drawn-in/
 
-Illustration posters, 2025 · Branding & graphics · China
+Illustration posters, 2020 and 2025 · Branding & graphics · China
 
-Illustrated posters for different clients: a Chinese New Year pitch for IKEA, and a series of career classes for ChaDan.
+Two very different briefs, one way in: turn an idea into a small world people can step into. For IKEA, it was playing at home over Chinese New Year. For ChaDan, it was making job hunting, asking for a raise and networking feel a little less scary.
 
 What I did: Illustration and layout.
 
@@ -330,7 +332,7 @@ Book, 2018 · Books & zines · Australia
 
 An essay by Simon Sellars, printed the way I actually read it: falling asleep, checking my phone, waiting for messages. Sold at the 2018 Melbourne Art Book Fair.
 
-What I did: Everything but the essay.
+What I did: Editorial concept, layout and making the book.
 
 Made in Stuart Geddes’ studio at RMIT. Essay republished with permission.
 
@@ -340,7 +342,7 @@ https://xyxyspace.github.io/work/porsche-911-60th/
 
 Porsche, 2023 · Film & TVC · China
 
-The 911 turned 60, but in China a 60th birthday doesn’t sell a car. So we went back to a line from the brand’s own DNA and told the story in reverse: all the reasons nobody needs a 911, which is why everybody wants one.
+For the 911’s 60th anniversary in China, we went back to one of the brand’s own lines and told the story backwards: all the reasons nobody needs a 911, which is why everybody wants one.
 
 What I did: Came up with the reverse storytelling, and led the art direction.
 

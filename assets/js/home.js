@@ -20,7 +20,7 @@
     ['row', 'col', 'span', 'drop'].forEach(function(k, n){ a.style.setProperty('--' + k, p.place[n] + (k === 'col' ? 1 : 0)); });
     if (p.half) a.classList.add('half'); else if (p.place[2] < 36) a.classList.add('small'); if (p.place[1] > 30) a.classList.add('right');
     p.cover.forEach(function(c){ art.append(picture(c, i)); });
-    cap.append(el('span', 'name', p.title), el('span', 'year', p.year || ''));
+    cap.append(el('span', 'name', p.title), el('span', 'year', p.when || p.year || ''));
     if (p.client) cap.append(el('span', 'sub', p.client)); if (p.note) cap.append(el('span', 'sub note', p.note));
     a.append(art, cap);
     a.addEventListener('click', function(e){ if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); viewer.open(p); });

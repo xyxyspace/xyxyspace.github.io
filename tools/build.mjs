@@ -20,7 +20,7 @@ const byId = id => projects.find(p => p.id === id), workPath = p => `work/${p.sl
 const place = p => p.where && p.where !== 'Everywhere else' ? p.where : p.where ? 'International' : '';
 // `client` doubles as "what it is" when there was no client
 const client = p => p.personal || p.concept || (p.own && !p.org) ? '' : p.org || p.client || '';
-const what = p => [p.client, p.city, p.year].filter(Boolean).join(', ');
+const what = p => [p.client, p.city, p.when || p.year].filter(Boolean).join(', ');
 
 // ---- stop on mistakes that would publish something broken
 const slugs = new Set();
@@ -56,7 +56,7 @@ function workData(p) {
   const url = full(workPath(p)), org = client(p);
   const videos = p.media.filter(m => m.youtube && m.date).map(m => ({ '@type': 'VideoObject', name: cap(m.alt), description: p.about, uploadDate: m.date, thumbnailUrl: `https://i.ytimg.com/vi/${m.youtube}/hqdefault.jpg`, embedUrl: `https://www.youtube.com/embed/${m.youtube}` }));
   return { '@type': p.app ? 'WebApplication' : p.type.length === 1 && KIND[p.type[0]] || 'CreativeWork', '@id': url + '#work', name: p.title, url, description: p.about, image: full(sharePath(p)), inLanguage: 'en',
-    ...(p.year && { dateCreated: String(p.year) }), genre: p.type,
+    ...(p.year && { dateCreated: p.when ? p.when.match(/\d{4}/)[0] + '/' + p.year : String(p.year) }), genre: p.type,
     // mine alone: creator. Anything made with others: what I did, as one contributor
     ...(p.own ? { creator: me } : { contributor: { '@type': 'Role', roleName: p.did, contributor: me } }),
     ...(org && { sourceOrganization: org.split(' × ').map(name => ({ '@type': 'Organization', name })) }), ...(p.concept && { creativeWorkStatus: 'Concept' }),
@@ -83,11 +83,16 @@ function head({ title, desc, path, image = 'assets/share/xyxy.png', og = 'websit
     <meta name="twitter:card" content="summary_large_image">
     ${ld(data)}`;
 }
+// visitor numbers, with Umami: only when site.stats has an id. Never on the letter or the camera pages, they don't use this footer
+const counter = !site.stats || PREVIEW ? '' : `
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="${esc(site.stats)}" data-domains="${new URL(origin).hostname}" data-do-not-track="true" data-exclude-hash="true" data-before-send="xyClean"></script>
+    <script>function xyClean(type, p){ if (p && /^\\//.test(p.referrer || '')) p.referrer = p.referrer.split('?')[0]; return p; }
+    document.addEventListener('click', function(e){ var a = e.target.closest('a[target=_blank], a[href^="mailto:"]'); if (a && window.umami) umami.track('link', { to: /^mailto:/.test(a.href) ? 'email' : a.href.split(/[?#]/)[0] }); });</script>`;
 const footer = up => `<footer class="end wrap">
       <span>© <i>${new Date().getFullYear()}</i> xyxy and her space</span>
       <nav aria-label="Elsewhere">${out(person.linkedin, 'At work, on LinkedIn')}${out(person.instagram, 'After work, on Instagram')}<a href="${up}for-ai/${END}">For AI</a></nav>
     </footer>
-    <script>document.querySelector('.end i').textContent = new Date().getFullYear();</script>`;
+    <script>document.querySelector('.end i').textContent = new Date().getFullYear();</script>${counter}`;
 const page = (up, headHTML, body, script = '') => `<!DOCTYPE html>
 <html lang="en">
   <!-- Written by tools/build.mjs. Changes made here are lost the next time it runs. -->
@@ -160,7 +165,7 @@ function card(p, i) {
   const [row, col, span, drop] = p.place, cls = ['card', p.half ? 'half' : span < 36 ? 'small' : '', col > 30 ? 'right' : ''].filter(Boolean).join(' ');
   const pics = p.cover.map(c => { const css = [c.crop && `aspect-ratio:${c.crop}`, c.pos && `object-position:${c.pos}`].filter(Boolean).join(';');
     return `<img src="${esc(c.poster || c.src)}" width="${c.w}" height="${c.h}" alt="${esc(c.alt)}"${css ? ` style="${css}"` : ''}${i > 1 ? ' loading="lazy"' : ''}>`; }).join('');
-  return `<a class="${cls}" href="${workPath(p)}${END}" style="--row:${row};--col:${col + 1};--span:${span};--drop:${drop}"><span class="art">${pics}</span><span class="cap"><span class="name">${esc(p.title)}</span><span class="year">${p.year || ''}</span>${p.client ? `<span class="sub">${esc(p.client)}</span>` : ''}${p.note ? `<span class="sub note">${esc(p.note)}</span>` : ''}</span></a>`;
+  return `<a class="${cls}" href="${workPath(p)}${END}" style="--row:${row};--col:${col + 1};--span:${span};--drop:${drop}"><span class="art">${pics}</span><span class="cap"><span class="name">${esc(p.title)}</span><span class="year">${p.when || p.year || ''}</span>${p.client ? `<span class="sub">${esc(p.client)}</span>` : ''}${p.note ? `<span class="sub note">${esc(p.note)}</span>` : ''}</span></a>`;
 }
 
 // ---- /for-ai/
@@ -179,8 +184,8 @@ ${row('What I can help you with', needs.map(g => `<h3>${esc(g.title)}</h3>` + g.
 ${row('Why me', site.reasons.map(n => `<p>${esc(n.text)}</p>` + (n.cases ? list([...n.cases.map(id => linkTo(byId(id), up)), ...(n.award ? [out(site.award.url, 'The award, on Devpost ↗')] : [])]) : '')).join(''))}
 ${row('Where I’ve worked', table(null, site.experience.map(r => r.map(esc))))}
 ${row('What I studied', table(null, site.education.map(([u, w, d]) => [esc(d), esc(`${u}, ${w}`)])))}
-${row('All my work', table(null, all.map(p => [linkTo(p, up), esc(p.type.join(', ')), p.year || ''])))}
-${row('Say hi', `<p>${esc(site.open)}</p><p><a href="mailto:${person.email}">Drop me an email</a>, or find me on ${out(person.linkedin, 'LinkedIn')}. Or start with a <a href="${up}contact.html">high five</a>.</p>`)}
+${row('All my work', table(null, all.map(p => [linkTo(p, up), esc(p.type.join(', ')), esc(p.when || p.year || '')])))}
+${row('Say hi', `<p>${esc(site.open)}</p><p><a href="mailto:${person.email}">Drop me an email</a>, or find me on ${out(person.linkedin, 'LinkedIn')}. Or start with a <a href="${up}contact.html">high five</a>.</p>`)}${site.stats ? '\n' + row('Privacy', '<p>This site counts visits with Umami: which pages are opened, which links are clicked, and where visitors come from. No cookies, no names. Your letters and your camera are never part of it.</p>') : ''}
     </main>`;
   return page(up, head({ ...site.forAI, data: [{ '@type': 'WebPage', url: full(site.forAI.path), name: site.forAI.title, about: { '@id': ME }, isPartOf: { '@id': SITE } }, wholeMe] }), body);
 }
@@ -223,7 +228,7 @@ write('llms.txt', `${intro}
 - ${md('About', full('about.html'))}: career in short, and five small games
 - ${md('Contact', full('contact.html'))}: email and social links
 
-${groups.map(([t, f]) => `## ${t}\n\n${projects.filter(f).map(p => `- ${md(name(p), full(workPath(p)))}${p.year ? ` (${p.year})` : ''}: ${shorten(p.about, 230)}`).join('\n')}`).join('\n\n')}
+${groups.map(([t, f]) => `## ${t}\n\n${projects.filter(f).map(p => `- ${md(name(p), full(workPath(p)))}${p.year ? ` (${p.when || p.year})` : ''}: ${shorten(p.about, 230)}`).join('\n')}`).join('\n\n')}
 
 ## Elsewhere
 

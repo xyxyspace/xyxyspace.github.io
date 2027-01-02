@@ -2,6 +2,9 @@
 // After any change, run:  node tools/build.mjs
 export const origin = 'https://xyxyspace.github.io/';   // the one place to change when the site gets its own domain
 
+// Visitor numbers: paste the Website ID from umami.is here, then run the build. Empty = nothing is counted
+export const stats = '';
+
 export const person = {
   name: 'Xiangyi Xu', nick: 'xyxy', role: 'Art Director & Creative', email: 'xyxyspace@gmail.com',
   linkedin: 'https://www.linkedin.com/in/xyxyspace/', instagram: 'https://www.instagram.com/xyxy_kon/', github: 'https://github.com/xyxyspace',

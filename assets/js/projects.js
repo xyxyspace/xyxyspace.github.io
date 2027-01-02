@@ -108,7 +108,7 @@
     about:'Macan means tiger, and 2022 was the Year of the Tiger. A good excuse to bring back the hu-fu, a bronze tiger in two halves: in ancient China, you matched them to command an army. We turned it into a game and a New Year gift box. Match the halves, unlock your fortune.',
     did:'Came up with the idea and how the game works, led the art direction, and designed the New Year gift box.',
     result:'2.5 times the interactions of the year before.',
-    media:[pic('tiger-4.jpg',1920,1080,'Two illustrated tigers, each leaping over a Porsche Macan'), pic('tiger-0.jpg',1269,818,'A real hu-fu: a bronze tiger with gold characters along its back',{ size:.6, cap:'Reference: a real hu-fu' }), { video:'assets/cases/macan-loop.mp4', poster:'', loop:true, w:960, h:720, alt:'The game on a phone' }, pic('tiger-1.jpg',1920,1080,'Game screens'), pic('tiger-2.jpg',1920,1080,'Six tiger cards'), pic('tiger-3.jpg',1920,1080,'New Year gift box')], links:[['What is a hu-fu?','https://en.wikipedia.org/wiki/Tiger_tally']], caseUrl:'tiger.html' },
+    media:[pic('tiger-4.jpg',1920,1080,'Two illustrated tigers, each leaping over a Porsche Macan'), pic('tiger-0.jpg',1269,818,'A real hu-fu: a bronze tiger with gold characters along its back',{ size:.6, cap:'Reference: a real hu-fu' }), { video:'assets/cases/macan-loop.mp4', poster:'', loop:true, w:960, h:720, alt:'The game on a phone' }, { video:'assets/cases/porsche-hufu-story.mp4', poster:'assets/img/projects/porsche-hufu-story.jpg', loop:true, w:750, h:1334, alt:'The WeChat story: a bronze tiger, a painted tiger, six cards to swipe and a gift box', cap:'On WeChat' }, pic('tiger-1.jpg',1920,1080,'Game screens'), pic('tiger-2.jpg',1920,1080,'Six tiger cards'), pic('tiger-3.jpg',1920,1080,'New Year gift box')], links:[['What is a hu-fu?','https://en.wikipedia.org/wiki/Tiger_tally'], ['See it on WeChat','https://mp.weixin.qq.com/s/StN4s_Qq_ot8tJ3stDAj7A']], caseUrl:'tiger.html' },
 
   { id:'type-instrument', slug:'type-instrument', own:true, app:true,
     title:'Type Instrument', client:'A letter you can hear', year:2026, type:['Interactive'], where:'Everywhere else', place:[5,0,48,0],
@@ -129,7 +129,7 @@
     cover:[pic('projects/yifei.jpg',1500,641,'A racing driver’s eyes through an open helmet')], pair:['a brand’s spirit','a driver’s story'],
     about:'One global campaign. Each market told a story about chasing a dream. In China, ours was about racing driver Yifei Ye. Not everyone follows endurance racing, so I started with a question anyone would ask. Le Mans is 24 hours long. What do you think about for 24 hours?',
     did:'Developed the concept, wrote the script and led the art direction. Refined the wording with our copywriter. The new concept was approved in one round.',
-    media:[{ video:'assets/img/YYF.mp4', poster:'assets/img/projects/yifei.jpg', w:1920, h:1080, alt:'Yifei Ye: Dreamers. On.' }], caseUrl:'YYF.html' },
+    media:[{ video:'assets/img/YYF.mp4', poster:'assets/img/projects/yifei.jpg', w:1920, h:1080, alt:'Yifei Ye: Dreamers. On.' }], links:[['See it on WeChat','https://mp.weixin.qq.com/s/UzNUp7RnZKhVYKFA70l5kg']], caseUrl:'YYF.html' },
 
   { id:'latrobe-short', slug:'la-trobe-in-short',
     title:'In Short, Study at La Trobe University', client:'La Trobe University', year:2025, type:['Campaigns & outdoor'], where:'Everywhere else', place:[6,6,24,40],
@@ -174,11 +174,11 @@
     media:[pic('projects/vivo-kv.jpg',1880,1070,'Key visual: one concert, put together from dozens of overlapping photos, with two vivo phones in front',{ cap:'Key visual' }), { video:'assets/cases/vivo-perspective.mp4', poster:'assets/img/projects/vivo-moving.jpg', loop:true, w:1280, h:720, alt:'The idea in motion: photos appear one by one, from the dressing room to the stage, the crowd and the street outside, end up inside one phone, and start again', cap:'Concept demo' }, pic('projects/vivo-stories.jpg',1360,1125,'Two phones. In vivo’s story, one photo is tapped and shows a name. The next screen is that person’s own story, with vivo tagged',{ cap:'Instagram stories' })], caseUrl:'vivo.html' },
 
   { id:'keep-scrolling', slug:'porsche-keep-scrolling',
-    title:'Keep Scrolling', client:'Porsche', year:2021, type:['Branding & graphics'], where:'China', place:[8,68,18,60],
+    title:'Keep Scrolling', client:'Porsche', year:2021, when:'2021 to 2023', type:['Branding & graphics'], where:'China', place:[8,68,18,60],
     cover:[pic('projects/porsche-moby.jpg',750,1334,'Moby Dick: a 1978 race car under big blue and red stripes')], pair:['a thumb','a race track'],
-    about:'WeChat stories are read one thumb at a time, so I let the scroll tell the story. Three of them for Porsche: the Moby Dick, a famous Le Mans race car, an April Fools’ Day teaser for the Taycan, and the GTS range.',
-    did:'Design, layout and animation, from the first frame to the last scroll.',
-    media:[{ video:'assets/cases/porsche-moby.mp4', poster:'assets/img/projects/porsche-moby.jpg', loop:true, w:750, h:1334, alt:'Moby Dick: close-ups of a race car, the title, then the whole story from top to bottom', cap:'Moby Dick, the 935/78 race car' }, { video:'assets/cases/porsche-taycan.mp4', poster:'assets/img/projects/porsche-taycan.jpg', loop:true, w:750, h:1334, alt:'A scanner draws a mystery car. Scroll down: it is the Taycan', cap:'April Fools’ Day, the Taycan' }, { video:'assets/cases/porsche-gts.mp4', poster:'assets/img/projects/porsche-gts.jpg', loop:true, w:750, h:1334, alt:'The GTS story, from top to bottom', cap:'The GTS range' }] },
+    about:'WeChat stories are read one thumb at a time, so I let the scroll tell the story. Six of them for Porsche, from a famous Le Mans race car to an astronaut who drove on the moon. You scroll, tap and swipe your way through.',
+    did:'Design, layout and animation, from the first frame to the last scroll.', by:'The rabbit was drawn by an illustrator.',
+    media:[{ video:'assets/cases/porsche-moby.mp4', poster:'assets/img/projects/porsche-moby.jpg', loop:true, w:750, h:1334, alt:'Moby Dick: close-ups of a race car, the title, then the whole story from top to bottom', cap:'Moby Dick, the 935/78 race car' }, { video:'assets/cases/porsche-gts.mp4', poster:'assets/img/projects/porsche-gts.jpg', loop:true, w:750, h:1334, alt:'Photos land on a table, one by one. A tap, and the GTS story rolls out', cap:'The GTS range. Tap, and it rolls out' }, { video:'assets/cases/porsche-gt.mp4', poster:'assets/img/projects/porsche-gt.jpg', loop:true, w:750, h:1334, alt:'Race cars turn from frame to frame, then the GT story scrolls by', cap:'The GT range' }, { video:'assets/cases/porsche-moonwalker.mp4', poster:'assets/img/projects/porsche-moonwalker.jpg', loop:true, w:750, h:1334, alt:'Four buttons light up. Each one compares the moon rover with the Taycan', cap:'A moonwalker tries the Taycan' }, { video:'assets/cases/porsche-taycan.mp4', poster:'assets/img/projects/porsche-taycan.jpg', loop:true, w:750, h:1334, alt:'A scanner draws a mystery car. Scroll down: it is the Taycan', cap:'April Fools’ Day, the Taycan' }, { video:'assets/cases/porsche-rabbit.mp4', poster:'assets/img/projects/porsche-rabbit.jpg', loop:true, w:750, h:1334, alt:'A 911 and a giant rabbit, then a red envelope', cap:'Year of the Rabbit, a red envelope' }] },
 
   { id:'goat-farm', slug:'mietropolis-farm', own:true, org:'Mietropolis Farm',
     title:'Mietropolis Farm', client:'Brand identity', year:2025, type:['Branding & graphics'], where:'China', place:[9,42,54,0],
@@ -199,7 +199,7 @@
     cover:[pic('projects/summer-red.jpg',1500,1000,'A glowing billboard on a dark building, the sunset behind the car stretched into lines')], pair:['a summer day','a longer moment'],
     about:'How do you make summer more summer? Stretch it. Moments pulled into long lines, until a short season feels long. On billboards, and in film.',
     did:'Art direction and copywriting, including my first line in English.',
-    media:[pic('projects/summer-red.jpg',1500,1000,'Billboard: sunset'), pic('projects/summer-green.jpg',1500,1000,'Billboard: forest'), pic('projects/summer-blue.jpg',1500,1000,'Billboard: sea'), pic('projects/summer-line.jpg',1600,808,'Life is short. Days are long.'), pic('projects/summer-car.jpg',1600,891,'Key visual'), { video:'assets/img/summer-1.mp4', w:1920, h:1080, alt:'The film' }], caseUrl:'summer.html' },
+    media:[pic('projects/summer-red.jpg',1500,1000,'Billboard: sunset'), { video:'assets/cases/porsche-summer-story.mp4', poster:'assets/img/projects/porsche-summer-story.jpg', loop:true, w:750, h:1334, alt:'A swipe pulls each summer photo into long lines, and a car drives out of them', cap:'On WeChat: swipe, and summer stretches' }, pic('projects/summer-green.jpg',1500,1000,'Billboard: forest'), pic('projects/summer-blue.jpg',1500,1000,'Billboard: sea'), pic('projects/summer-line.jpg',1600,808,'Life is short. Days are long.'), pic('projects/summer-car.jpg',1600,891,'Key visual'), { video:'assets/img/summer-1.mp4', w:1920, h:1080, alt:'The film' }], links:[['See it on WeChat','https://mp.weixin.qq.com/s/g5GtF3y9aKsBYj5ky7tdtQ']], caseUrl:'summer.html' },
 
   { id:'infinix', slug:'infinix-hot-60',
     title:'HOT 60 Series', client:'Infinix', year:2025, type:['Film & TVC'], where:'Everywhere else', place:[10,70,22,110],
@@ -253,7 +253,7 @@
     media:[{ flip:Array.from({ length:17 }, function(_, i){ return IMG + 'outdoors/page-' + i + '.jpg'; }), w:840, h:1400, alt:'The whole zine, turning its own pages' }, pic('outdoors/intro-detail.webp',2000,2048,'The introduction up close: a trip from 9 to 12 March 2018'), pic('outdoors/volleyball-gear.webp',1482,2048,'A volleyball net between two trees, and a camper loaded with labelled gear',{ crop:'3/5' }), pic('outdoors/croissant.webp',2000,2048,'C: The breakfast for the first morning is croissants!'), pic('outdoors/wasps-group.webp',1482,2048,'Wasps, and a group photograph',{ crop:'3/5' })] },
 
   { id:'liene', slug:'liene-nyu',
-    title:'Stick, Explore, Welcome to NYU', client:'Liene', year:2026, type:['Campaigns & outdoor','Branding & graphics'], where:'United States', place:[13,4,24,60],
+    title:'Stick, Explore, Welcome to NYU', client:'Liene', year:2026, type:['Campaigns & outdoor','Branding & graphics'], where:'United States', place:[13,10,26,0],
     cover:[pic('liene-kv.jpg',1800,1000,'Cut-paper lettering beside a campus map covered in stickers')], pair:['a sticker printer','a first day at NYU'],
     about:'A real booth on campus, built around a free NYU map and a sticker kit. Students made theirs on the spot, the printer showed off live, and everybody got lost a little less.',
     did:'Led creative direction and delivered every key visual, from the booth’s signage to maps, stickers and social.',
@@ -262,14 +262,21 @@
     links:[['See the booth on Instagram','https://www.instagram.com/reel/Dc-xztLNFNB/']], caseUrl:'liene.html' },
 
   { id:'google-earth', slug:'google-earth-book', personal:true,
-    title:'My Journey to the Centre of Google Earth', client:'Book', year:2018, type:['Books & zines'], where:'Australia', place:[13,40,18,80],
+    title:'My Journey to the Centre of Google Earth', client:'Book', year:2018, type:['Books & zines'], where:'Australia', place:[13,58,20,50],
     cover:[pic('home/google-earth.jpg',912,684,'White paperback standing upright')], pair:['an essay','the way you read it'],
     about:'An essay by Simon Sellars, printed the way I actually read it: falling asleep, checking my phone, waiting for messages. It looks like a GIF, but every frame is a page, printed on paper. Sold at the 2018 Melbourne Art Book Fair.',
     did:'Editorial concept and layout. Self-published.', by:'Made in Stuart Geddes’ studio at RMIT. Essay republished with permission.',
     media:[pic('project-10-0.jpg',912,684,'The cover'), pic('project-10-1.gif',2039,1650,'Falling asleep while reading'), pic('project-10-2.gif',2039,1650,'Waiting for messages')], caseUrl:'PostDigitalBook.html' },
 
+  { id:'esquire', slug:'porsche-esquire-718',
+    title:'718 Boxster Style Edition', client:'Porsche and Esquire', org:'Porsche', year:2023, type:['Campaigns & outdoor'], where:'China', place:[14,0,52,0],
+    cover:[pic('projects/esquire-1.jpg',1080,753,'A man jumps high next to a deep pink Porsche, a woman leaning on the door')], pair:['a sports car','a fashion magazine'],
+    about:'The 718 Style Edition brought back a colour from the 90s. So Porsche and Esquire shot the car the way a magazine shoots fashion: on the street by day, in neon by night.',
+    did:'Art direction between Porsche and Esquire: the production brief, choosing the photographer, the shoot, and through to the final retouch.',
+    media:[pic('projects/esquire-1.jpg',1080,753,'A man jumps high next to a deep pink Porsche, a woman leaning on the door'), pic('projects/esquire-2.jpg',1080,753,'Three friends around the open car on a city street'), pic('projects/esquire-3.jpg',1080,753,'A man leaps over the back of the car'), pic('projects/esquire-4.jpg',750,1046,'The open car from above'), pic('projects/esquire-5.jpg',1080,753,'At night, a man in pink trousers jumps over the bonnet'), pic('projects/esquire-6.jpg',750,1046,'The car under a bridge at night, lit in pink'), pic('projects/esquire-7.jpg',1080,753,'The car on a rooftop, the city skyline behind'), pic('projects/esquire-8.jpg',1080,753,'Behind the wheel, in red and blue light')], links:[['See it on WeChat','https://mp.weixin.qq.com/s/C3w9ewmamS60-9tLnAKQVA']] },
+
   { id:'porsche-911', slug:'porsche-911-60th',
-    title:'Nobody Needs It, Everybody Wants It', client:'Porsche', year:2023, type:['Film & TVC'], where:'China', place:[13,66,30,0],
+    title:'Nobody Needs It, Everybody Wants It', client:'Porsche', year:2023, type:['Film & TVC'], where:'China', place:[14,64,32,70],
     cover:[pic('projects/porsche-911.jpg',1500,937,'An orange Porsche 911 in front of a vintage bus')], pair:['a 60th birthday','a new audience'],
     about:'For the 911’s 60th anniversary in China, we went back to one of the brand’s own lines and told the story backwards: all the reasons nobody needs a 911, which is why everybody wants one.',
     did:'Came up with the reverse storytelling, and led the art direction.',

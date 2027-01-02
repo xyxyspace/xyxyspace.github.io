@@ -10,6 +10,8 @@ window.XYViewer = function(projects, hooks){
   function find(){ var id = decodeURIComponent(location.hash.slice(1)), here = location.href.split(/[?#]/)[0]; return projects.filter(function(p){ return p.id === id || p.url === here; })[0] || null; }
 
   // ---- what goes on the rail
+  // a loop plays while you can see it, and starts again from the beginning the next time
+  var inView = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting) v.play().catch(function(){ v.controls = true; }); else { v.pause(); if (v.currentTime) v.currentTime = 0; } }); }, { threshold:.3 });
   function stopTurning(){ turning.forEach(clearInterval); turning = []; }
   function turn(img, list, ms){   // a book turning its own pages, once every page has loaded
     var n = 0, ready = list.map(function(src){ var i = new Image(); i.src = src; return i; });
@@ -27,7 +29,7 @@ window.XYViewer = function(projects, hooks){
       el.src = 'https://www.youtube-nocookie.com/embed/' + m.youtube + '?rel=0&playsinline=1' + (clicked ? '&autoplay=1' : ''); box.classList.add('film'); box.style.backgroundImage = 'url(https://i.ytimg.com/vi/' + m.youtube + '/hqdefault.jpg)';
     } else if (m.video){
       el = make('video'); el.src = m.video; el.playsInline = true; el.setAttribute('aria-label', m.alt); if (m.poster) el.poster = m.poster;
-      if (m.loop){ el.muted = el.loop = true; el.autoplay = !reduce.matches; el.controls = reduce.matches; }
+      if (m.loop){ el.muted = el.loop = true; el.controls = reduce.matches; el.preload = m.poster ? 'none' : 'metadata'; if (!reduce.matches) inView.observe(el); }
       else { el.controls = true; el.preload = i ? 'metadata' : 'auto'; if (!i && clicked) el.autoplay = true; box.classList.add('film'); }
       if (m.loop) box.style.setProperty('--nh', m.h + 'px');
     } else {
@@ -37,7 +39,7 @@ window.XYViewer = function(projects, hooks){
     box.append(el); if (m.cap) box.append(make('figcaption', '', m.cap)); return box;
   }
   function fill(p, clicked){
-    stopTurning();
+    stopTurning(); inView.disconnect();
     rail.replaceChildren.apply(rail, p.media.map(function(m, i){ return item(m, i, clicked); }));
     rail.classList.toggle('one', p.media.length === 1); rail.classList.toggle('little', !!p.small); rail.classList.toggle('caps', p.media.some(function(m){ return m.cap; })); rail.scrollLeft = 0;
     $('h2').textContent = p.title; $('.what').textContent = [p.client, p.city, p.when || p.year].filter(Boolean).join(', ');

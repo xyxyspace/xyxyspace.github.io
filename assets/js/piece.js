@@ -5,7 +5,9 @@
   rail.addEventListener('scroll', progress, { passive:true }); addEventListener('resize', progress); addEventListener('load', progress); progress();
 
   if (!still){
-    rail.querySelectorAll('[data-loop]').forEach(function(v){ v.controls = false; v.muted = true; v.play().catch(function(){ v.controls = true; }); });
+    // a loop plays while you can see it, and starts again from the beginning the next time
+    var inView = new IntersectionObserver(function(es){ es.forEach(function(e){ var v = e.target; if (e.isIntersecting) v.play().catch(function(){ v.controls = true; }); else { v.pause(); if (v.currentTime) v.currentTime = 0; } }); }, { threshold:.3 });
+    rail.querySelectorAll('[data-loop]').forEach(function(v){ v.controls = false; v.muted = true; inView.observe(v); });
     rail.querySelectorAll('[data-flip]').forEach(function(img){
       var list = img.dataset.flip.split(' '), n = 0, ready = list.map(function(src){ var i = new Image(); i.src = src; return i; });
       setInterval(function(){ var next = (n + 1) % list.length; if (!document.hidden && ready[next].complete) img.src = list[n = next]; }, +img.dataset.ms);

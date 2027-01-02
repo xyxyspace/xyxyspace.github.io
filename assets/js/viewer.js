@@ -34,12 +34,12 @@ window.XYViewer = function(projects, hooks){
       el = new Image(m.w, m.h); el.alt = m.alt; el.draggable = false; if (i > 2) el.loading = 'lazy'; el.src = m.src;
       if (m.pos) el.style.objectPosition = m.pos; box.style.setProperty('--nh', m.h + 'px'); box.dataset.zoom = i;
     }
-    box.append(el); return box;
+    box.append(el); if (m.cap) box.append(make('figcaption', '', m.cap)); return box;
   }
   function fill(p, clicked){
     stopTurning();
     rail.replaceChildren.apply(rail, p.media.map(function(m, i){ return item(m, i, clicked); }));
-    rail.classList.toggle('one', p.media.length === 1); rail.classList.toggle('little', !!p.small); rail.scrollLeft = 0;
+    rail.classList.toggle('one', p.media.length === 1); rail.classList.toggle('little', !!p.small); rail.classList.toggle('caps', p.media.some(function(m){ return m.cap; })); rail.scrollLeft = 0;
     $('h2').textContent = p.title; $('.what').textContent = [p.client, p.city, p.year].filter(Boolean).join(', ');
     $('.about').textContent = p.about || ''; $('.about').hidden = !p.about;
     $('.result b').textContent = p.resultTitle || 'What happened'; $('.result span').textContent = p.result || ''; $('.result').hidden = !p.result;

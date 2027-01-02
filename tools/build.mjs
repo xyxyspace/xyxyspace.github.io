@@ -121,7 +121,7 @@ function item(m, i, up) {
   else if (m.video) { if (m.loop) style += `;--nh:${m.h}px`; else cls += ' film';
     inner = `<video src="${up}${esc(m.video)}" aria-label="${esc(m.alt)}"${m.poster ? ` poster="${up}${esc(m.poster)}"` : ''} playsinline controls preload="metadata"${m.loop ? ' muted loop data-loop' : ''}><a href="${up}${esc(m.video)}">${esc(m.alt)}</a></video>`; }
   else { style += `;--nh:${m.h}px`; inner = img(m, up, late); }
-  return `<figure class="${cls}" style="${style}">${inner}</figure>`;
+  return `<figure class="${cls}" style="${style}">${inner}${m.cap ? `<figcaption>${esc(m.cap)}</figcaption>` : ''}</figure>`;
 }
 function related(p) {
   const near = q => q.type.filter(t => p.type.includes(t)).length * 2 + (q.where && q.where === p.where ? 1 : 0) + (client(q) && client(q) === client(p) ? 1 : 0);
@@ -137,7 +137,7 @@ function projectPage(p) {
   const body = `    <main class="work">
       <p class="wrap dots">I connect the dots between <span>${esc(p.pair[0])}</span> and <span>${esc(p.pair[1])}</span>.</p>
       <div class="bar"><h1>${esc(p.title)}</h1><span class="what">${esc(what(p))}</span></div>
-      <div class="rail${p.media.length === 1 ? ' one' : ''}${p.small ? ' little' : ''}" tabindex="0" role="group" aria-label="Project pictures. Drag, scroll or use the arrow keys.">
+      <div class="rail${p.media.length === 1 ? ' one' : ''}${p.small ? ' little' : ''}${p.media.some(m => m.cap) ? ' caps' : ''}" tabindex="0" role="group" aria-label="Project pictures. Drag, scroll or use the arrow keys.">
         ${p.media.map((m, i) => item(m, i, up)).join('\n        ')}
       </div>
       <div class="progress" aria-hidden="true" hidden><i></i></div>

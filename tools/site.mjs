@@ -45,6 +45,7 @@ export const needs = [
     { text: 'A creative idea, a visual direction, or both.', cases: ['latrobe-campus', 'summer', 'evoto'] },
     { text: 'The story behind a campaign, a product launch or a film.', cases: ['yifei', 'evoto'] },
     { text: 'Art direction, and the words to go with it.', cases: ['yifei', 'summer'] },
+    { text: 'Art direction for photo and video productions.', cases: ['esquire'] },
     { text: 'A short film, from the first idea to the shoot.', cases: ['happiness', 'moon'] },
     { text: 'An idea for a pitch.', cases: ['vivo'] },
   ] },

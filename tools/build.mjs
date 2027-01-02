@@ -213,7 +213,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /works-old.html\nDisallow: /works-grid.html\n\nSitemap: ${origin}sitemap.xml\n`);
 
 const md = (t, u) => `[${t}](${u})`, name = p => (client(p) && client(p) !== p.title ? client(p) + ': ' : '') + p.title + (p.concept ? ` (${p.client})` : '');
-const groups = [['Brand and campaign work', p => client(p) && client(p) !== 'La Trobe University' && !p.type.includes('Interactive')], ['Education and culture', p => client(p) === 'La Trobe University'], ['Interactive and creative technology', p => p.type.includes('Interactive') && !p.type.includes('Books & zines')], ['Independent publishing and illustration', p => p.type.includes('Books & zines')], ['Concepts', p => p.concept]];
+const groups = [['Brand and campaign work', p => client(p) && client(p) !== 'La Trobe University' && !p.type.includes('Interactive')], ['Education and culture', p => client(p) === 'La Trobe University'], ['Interactive and creative technology', p => p.type.includes('Interactive') && !p.type.includes('Books & zines')], ['Independent publishing and illustration', p => p.type.includes('Books & zines') || (!client(p) && !p.concept && !p.type.includes('Interactive'))], ['Concepts', p => p.concept]];
 const missed = projects.filter(p => groups.filter(g => g[1](p)).length !== 1); if (missed.length) throw Error('llms.txt: no single group for ' + missed.map(p => p.id));
 const intro = `# ${person.nick}: ${person.name}\n\n> ${site.profile[0]}\n\n${site.profile.slice(1).join('\n\n')}\n`;
 write('llms.txt', `${intro}

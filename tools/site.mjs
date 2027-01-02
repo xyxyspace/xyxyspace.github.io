@@ -44,7 +44,7 @@ export const needs = [
   ] },
   { title: 'New audiences and markets', list: [
     { text: 'A local idea for a global brand.', cases: ['hufu', 'yifei'] },
-    { text: 'A campaign that works across markets and languages.', cases: ['infinix', 'latrobe-short'] },
+    { text: 'A campaign that works across markets and languages.', cases: ['infinix', 'latrobe-short', 'vivo'] },
     { text: 'A way to reach people who don’t know you yet.', cases: ['liene', 'latrobe-students'] },
   ] },
   { title: 'Interactive and creative technology', list: [

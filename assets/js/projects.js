@@ -191,7 +191,7 @@
     title:'The Dog That Chases the Moon', client:'Music video', year:2020, type:['Film & TVC'], where:'China', place:[9,4,30,90],
     cover:[pic('projects/moon.jpg',1280,720,'A woman holding a kite reel inside a round moon, with painted clouds and song lyrics around her')], pair:['a dog','the moon'],
     about:'We’re always chasing something, and we forget to look up. Maybe the moon has been there the whole time. So I invited the people around me into a game, and it became the video for a song by Qilong Ma.',
-    did:'Came up with the idea and the story, directed the shoot and oversaw the edit.', by:'Made with BingLun. I didn’t do the cinematography or the post-production.',
+    did:'Idea, story, casting and directing. I also drew the animation at the end, by hand.', by:'Filmed and edited by BingLun.',
     media:[{ youtube:'S4kg-kKSL5k', date:'2020-12-10', w:1280, h:720, alt:'The Dog That Chases the Moon: the music video' }], caseUrl:'moon.html' },
 
   { id:'summer', slug:'porsche-life-is-short',
@@ -243,7 +243,7 @@
     cover:[pic('home/ellie.jpg',1500,844,'A yellow pixel elephant leaping towards a crowd of elephants')], pair:['an elephant slide','a hometown'],
     about:'People in Xinyang, China, share a childhood memory: an elephant slide. I redrew it in pixels, as a brand for the local community. Old memory, new things to do with it: a mug, an event, or a real slide again.',
     did:'Brand strategy, identity and guidelines.',
-    media:[pic('elephant.008.jpeg',1920,1080,'A yellow pixel elephant leaping towards a crowd of elephants'), pic('elephant.002.jpeg',1920,1080,'The elephant over the Chinese line: slide from childhood to a better tomorrow'), pic('elephant.011.jpeg',1920,1080,'The elephant as a real slide, with people sitting, reading and climbing on it'), pic('elephant.012.jpeg',1920,1080,'The pixel style on a mug and an umbrella'), pic('elephant.013.jpeg',1920,1080,'The elephant up close')], caseUrl:'elephant.html' },
+    media:[pic('elephant.008.jpeg',1920,1080,'A yellow pixel elephant leaping towards a crowd of elephants'), pic('elephant.003.jpeg',1920,1080,'The real elephant slide in Xinyang, next to the pixel elephant it became'), pic('elephant.002.jpeg',1920,1080,'The elephant over the Chinese line: slide from childhood to a better tomorrow'), pic('elephant.011.jpeg',1920,1080,'The elephant as a real slide, with people sitting, reading and climbing on it'), pic('elephant.012.jpeg',1920,1080,'The pixel style on a mug and an umbrella'), pic('elephant.013.jpeg',1920,1080,'The elephant up close')], caseUrl:'elephant.html' },
 
   { id:'outdoors', slug:'outdoors-a-to-z', own:true,
     small:true, title:'Outdoors A to Z', client:'Travel zine', year:2018, type:['Books & zines'], where:'Australia', place:[12,70,26,20],
@@ -264,7 +264,7 @@
   { id:'google-earth', slug:'google-earth-book', personal:true,
     title:'My Journey to the Centre of Google Earth', client:'Book', year:2018, type:['Books & zines'], where:'Australia', place:[13,40,18,80],
     cover:[pic('home/google-earth.jpg',912,684,'White paperback standing upright')], pair:['an essay','the way you read it'],
-    about:'An essay by Simon Sellars, printed the way I actually read it: falling asleep, checking my phone, waiting for messages. Sold at the 2018 Melbourne Art Book Fair.',
+    about:'An essay by Simon Sellars, printed the way I actually read it: falling asleep, checking my phone, waiting for messages. It looks like a GIF, but every frame is a page, printed on paper. Sold at the 2018 Melbourne Art Book Fair.',
     did:'Editorial concept and layout. Self-published.', by:'Made in Stuart Geddes’ studio at RMIT. Essay republished with permission.',
     media:[pic('project-10-0.jpg',912,684,'The cover'), pic('project-10-1.gif',2039,1650,'Falling asleep while reading'), pic('project-10-2.gif',2039,1650,'Waiting for messages')], caseUrl:'PostDigitalBook.html' },
 

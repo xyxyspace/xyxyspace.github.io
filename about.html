@@ -235,8 +235,10 @@
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const show = id => document.getElementById(id).classList.add('show');
-const dprOf = () => Math.min(2, devicePixelRatio || 1);
-function fit(c, ctx, h){ const r = c.getBoundingClientRect(), d = dprOf(); c.width = r.width * d; c.height = (h || r.height) * d; ctx.setTransform(d, 0, 0, d, 0, 0); return [r.width, h || r.height]; }
+const dprOf = () => Math.min(3, devicePixelRatio || 1);
+const TYPE = 'Arial, Helvetica, sans-serif', SOFT = '#686863', TOUCH = matchMedia('(hover: none)').matches;   // words on the canvases: same type as the page
+// the size inside the border, in whole pixels: anything else gets stretched, and the words go soft
+function fit(c, ctx){ const w = c.clientWidth, h = c.clientHeight, d = dprOf(); c.width = Math.round(w * d); c.height = Math.round(h * d); ctx.setTransform(c.width / w, 0, 0, c.height / h, 0, 0); if ('letterSpacing' in ctx) ctx.letterSpacing = '-0.3px'; return [w, h]; }
 
 // ---------- 1 · lucky: match what I did with what happened ----------
 const PAIRS = [
@@ -311,11 +313,11 @@ function draw3(t){
     cx.beginPath(); for (let i = a; i < upto; i++) i > a ? cx.lineTo(...Q[i]) : cx.moveTo(...Q[i]); if (upto === b && sh.close) cx.closePath(); cx.stroke(); });
   if (!fin && n > 0 && !STARTS.includes(n) && mx > -1e3){ cx.globalAlpha = .4; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(...Q[n - 1]); cx.lineTo(mx, my); cx.stroke(); cx.globalAlpha = 1; }
   if (fin) return;
-  cx.font = '700 11px Arial, Helvetica, sans-serif';
+  cx.font = '12px ' + TYPE;
   Q.forEach((q, i) => { const next = i === n;
     if (next){ cx.strokeStyle = '#ec540b'; cx.lineWidth = 2; cx.beginPath(); cx.arc(q[0], q[1], 8 + Math.sin(t * .008) * 2.5, 0, 6.2832); cx.stroke(); }
     cx.fillStyle = i < n ? '#ec540b' : '#202020'; cx.beginPath(); cx.arc(q[0], q[1], 3.5, 0, 6.2832); cx.fill();
-    cx.fillStyle = next ? '#ec540b' : '#a0a0a0'; cx.fillText(String(i + 1), q[0] + 6, q[1] - 6); });
+    cx.fillStyle = next ? '#ec540b' : SOFT; cx.fillText(String(i + 1), q[0] + 6, q[1] - 6); });
 }
 
 // ---------- 4 · play: one pull, one catch ----------
@@ -324,7 +326,7 @@ const KEN_PROF = [[-9, 2.0], [-8.6, 1.75], [-8.0, 1.35], [-7.4, 1.15], [-3, 1.1]
 const SAR_PROF = [[-4.3, 2.6], [-3.9, 2.25], [-3.2, 1.75], [-2.4, 1.5], [0, 1.6], [2.2, 1.45], [3.0, 1.6], [3.6, 1.9], [4.0, 2.1]];
 const SAR = 3.2, BR = 3, STR = 22, KNOT = 1.5;
 const kd = document.getElementById('kd'), kx = kd.getContext('2d');
-let KW = 0, KH = 0, U = 6, ken = { x:0, y:0, tx:0, ty:0 }, ball = { x:0, y:0, vx:0, vy:0, mode:'hang' }, catches = 0, flash = 0, hint = 'click to pull';
+let KW = 0, KH = 0, U = 6, ken = { x:0, y:0, tx:0, ty:0 }, ball = { x:0, y:0, vx:0, vy:0, mode:'hang' }, catches = 0, flash = 0, hint = TOUCH ? 'tap to pull' : 'click to pull';
 function size4(){ [KW, KH] = fit(kd, kx); U = KW < 480 ? 5 : 6; if (!ken.x){ ken.x = ken.tx = KW / 2 - SAR * U; ken.y = ken.ty = KH * .42; ball.x = ken.x + KNOT * U; ball.y = ken.y + STR * U; } }
 const cupTop = () => [ken.x + SAR * U, ken.y - (4.3 + 1.5) * U];   // where the ball's centre sits in the big cup
 const knot = () => [ken.x + KNOT * U, ken.y + 1.1 * U];
@@ -345,13 +347,13 @@ function step4(){
     ball.vy += g; ball.x += ball.vx; ball.y += ball.vy;
     // like a real pull: the ball rises beside the ken and moves over the cup near the top of its flight
     if (ball.vy > -3) ball.x += (cx0 - ball.x) * .12;
-    if (ball.vy > 0 && ball.y >= cy0 && ball.y - ball.vy <= cy0 + 2 && Math.abs(ball.x - cx0) < 2.6 * U){ ball.mode = 'cup'; catches++; flash = 70; hint = 'click to toss again'; if (catches === 1) show('a4'); }
+    if (ball.vy > 0 && ball.y >= cy0 && ball.y - ball.vy <= cy0 + 2 && Math.abs(ball.x - cx0) < 2.6 * U){ ball.mode = 'cup'; catches++; flash = 70; hint = TOUCH ? 'tap to toss again' : 'click to toss again'; if (catches === 1) show('a4'); }
     else if (ball.vy > 0 && ball.y > cy0 + 3 * U) ball.mode = 'hang';
   }
   if (ball.mode === 'hang'){
     // a damped pendulum back to rest under the knot
     ball.vx += ((kx0) - ball.x) * .02; ball.vy += g * .6 + ((ky0 + Ls) - ball.y) * .02; ball.vx *= .93; ball.vy *= .9; ball.x += ball.vx; ball.y += ball.vy;
-    if (!hint && Math.abs(ball.vy) < .3 && Math.abs(ball.y - (ky0 + Ls)) < 6) hint = 'missed it. click to try again';
+    if (!hint && Math.abs(ball.vy) < .3 && Math.abs(ball.y - (ky0 + Ls)) < 6) hint = TOUCH ? 'missed it. tap to try again' : 'missed it. click to try again';
   }
   // the string never stretches
   const dx = ball.x - kx0, dy = ball.y - ky0, d = Math.hypot(dx, dy);
@@ -377,8 +379,8 @@ function step4(){
   kx.fillStyle = '#b84200'; kx.beginPath(); kx.ellipse(ball.x - BR * U * .35, ball.y - BR * U * .45, BR * U * .26, BR * U * .18, -.6, 0, 6.2832); kx.fill();
   kx.fillStyle = 'rgba(255,255,255,.5)'; kx.beginPath(); kx.ellipse(ball.x + BR * U * .38, ball.y - BR * U * .42, BR * U * .2, BR * U * .12, 0, 0, 6.2832); kx.fill();
   kx.textAlign = 'center';
-  if (flash > 0){ flash--; kx.fillStyle = '#ec540b'; kx.font = '900 21px Arial, Helvetica, sans-serif'; kx.fillText(catches > 1 ? 'again!' : 'nice catch', sx, cy0 - BR * U - 16 - (70 - flash) * .3); }
-  if (hint){ kx.fillStyle = '#a0a0a0'; kx.font = '700 14px Arial, Helvetica, sans-serif'; kx.fillText(hint, KW / 2, KH - 16); }
+  if (flash > 0){ flash--; kx.fillStyle = '#ec540b'; kx.font = '22px ' + TYPE; kx.fillText(catches > 1 ? 'again!' : 'nice catch', sx, cy0 - BR * U - 16 - (70 - flash) * .3); }
+  if (hint){ kx.fillStyle = SOFT; kx.font = '16px ' + TYPE; kx.fillText(hint, Math.round(KW / 2), Math.round(KH - 18)); }
   kx.textAlign = 'start';
 }
 
@@ -409,8 +411,8 @@ function draw5(t){
   sx2.fillText(food.e, (food.p[0] + .5) * cell, (food.p[1] + .55) * cell);
   if (coffee) sx2.fillText('☕', (coffee[0] + .5) * cell, (coffee[1] + .55) * cell);
   snake.forEach((s, i) => { sx2.fillStyle = i ? '#ec540b' : '#202020'; sx2.beginPath(); sx2.arc((s[0] + .5) * cell, (s[1] + .5) * cell, cell * (i ? .4 : .45), 0, 6.2832); sx2.fill(); });
-  sx2.font = '900 21px Arial, Helvetica, sans-serif'; sx2.fillStyle = '#ec540b';
-  if (state === 'ready') { sx2.fillStyle = '#a0a0a0'; sx2.font = '700 14px Arial, Helvetica, sans-serif'; sx2.fillText('press an arrow key or swipe to start', SW / 2, SH - 18); }
+  sx2.font = '22px ' + TYPE; sx2.fillStyle = '#ec540b';
+  if (state === 'ready') { sx2.fillStyle = SOFT; sx2.font = '16px ' + TYPE; sx2.fillText(TOUCH ? 'swipe to start' : 'press an arrow key to start', Math.round(SW / 2), Math.round(SH - 20)); }
   if (state === 'over') sx2.fillText(over, SW / 2, SH / 2);
   sx2.textAlign = 'start'; sx2.textBaseline = 'alphabetic';
 }

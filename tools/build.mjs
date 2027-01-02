@@ -198,7 +198,7 @@ ${row('Why me', site.reasons.map(n => `<p>${esc(n.text)}</p>` + (n.cases ? list(
 ${row('Where I’ve worked', table(null, site.experience.map(([o, r, y, about]) => [esc(o) + (about ? `<small>${esc(about)}</small>` : ''), esc(r), esc(y)])))}
 ${row('What I studied', table(null, site.education.map(([u, w, d]) => [esc(d), esc(`${u}, ${w}`)])))}
 ${row('All my work', table(null, all.map(p => [linkTo(p, up), esc(p.type.join(', ')), esc(p.when || p.year || '')])))}
-${row('Say hi', `<p>${esc(site.open)}</p><p><a href="mailto:${person.email}">Drop me an email</a>, or find me on ${out(person.linkedin, 'LinkedIn')}. Or start with a <a href="${up}contact.html">high five</a>.</p>`)}${site.stats ? '\n' + row('Privacy', '<p>This site counts visits with Umami: which pages are opened, which links are clicked, and where visitors come from. No cookies, no names. Your letters and your camera are never part of it.</p>') : ''}
+${row('Say hi', `<p>${esc(site.open)}</p><p><a href="mailto:${person.email}">Drop me an email</a>, or find me on ${out(person.linkedin, 'LinkedIn')}. Or start with a <a href="${up}contact.html">high five</a>.</p>`)}${site.stats ? '\n' + row('Privacy', '<p>I use Umami to count visits: which pages are opened, which links are clicked, and roughly where visitors come from. It helps me see which projects are useful, and to what kind of visitor, so I can make this site better.</p><p>I can see what happens on the site, not who you are. No cookies, no names. Your letters and your camera are never part of it.</p>') : ''}
     </main>`;
   return page(up, head({ ...site.forAI, data: [{ '@type': 'WebPage', url: full(site.forAI.path), name: site.forAI.title, about: { '@id': ME }, isPartOf: { '@id': SITE } }, wholeMe] }), body);
 }
